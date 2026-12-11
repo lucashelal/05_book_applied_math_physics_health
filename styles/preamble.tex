@@ -66,8 +66,13 @@
 \floatplacement{figure}{H}
 
 % Tighten spacing above/below figures and between figure and caption
-\setlength{\intextsep}{0.5cm}
-\setlength{\textfloatsep}{0.5cm}
+\setlength{\intextsep}{0.2cm plus 0.1cm minus 0.1cm}
+\setlength{\floatsep}{0.2cm plus 0.1cm minus 0.1cm}
+\setlength{\textfloatsep}{0.4cm plus 0.1cm minus 0.2cm}
+
+% Remove the extra \parskip that would otherwise be added after a figure caption
+\usepackage{etoolbox}
+\AtEndEnvironment{figure}{\vspace{-0.2cm}}
 \captionsetup{
   justification=centering,
   margin=1cm,
@@ -92,6 +97,10 @@
   patterns, decorations.pathmorphing, decorations.markings,
   3d, perspective, spy, backgrounds
 }
+
+% Size of one TikZ coordinate unit (default 1cm). Lowering it tightens ALL figures
+% without shrinking text or line widths. Figures that set x=/y= themselves keep their own.
+\tikzset{every picture/.append style={x=0.8cm, y=0.8cm}}
 
 % Custom Scientific Color Palette
 \definecolor{medblue}{RGB}{0, 82, 147}
