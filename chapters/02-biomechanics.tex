@@ -151,19 +151,87 @@ Then, we reverse the process to verify the consistency of our calculations. By u
 
 In \textbf{health sciences}, the decomposition of vectors into their components is crucial for analyzing forces, velocities, and other vector quantities acting on the human body. For example, in biomechanics, a force applied in the leg at $90^\circ$ to the horizontal can cause fractures of injuries not in the same direction as the applied force. It could be a longitudinal fracture, for example, over the length of leg bones, which occurs along the axis of the bone rather than perpendicular to it. \textbf{Understanding the vector components of such forces helps in predicting injury patterns and designing protective measures or rehabilitation protocols.}
 
-\begin{figure}
-\centering
-\begin{tikzpicture}
-    % draw a cilinder mimic the leg bone in the horizontal
-    \draw[fill=gray!30] (0,0) ellipse (0.5 and 1.5);
-    \draw[fill=gray!30] (3,0) ellipse (0.5 and 1.5);
-    \draw[fill=gray!30] (-0.5,0) -- (-0.5,3) -- (3.5,3) -- (3.5,0) -- cycle;
-    % draw a force vector applied to the leg
-    \draw[->, thick, red] (1.5,1.5) -- (1.5,3) node[midway, right] {$\mathbf{F}$};
-    % draw the components of the force vector
-    \draw[->, thick, blue] (1.5,1.5) -- (1.5,0) node[midway, right] {$\mathbf{F}_y$};
-    \draw[->, thick, black] (1.5,0) -- (0,0) node[midway, below] {$\mathbf{F}_x$};
-\end{tikzpicture}
-\caption{Schematic of a force $\mathbf{F}$ applied to a long bone (cylinder) and its components $\mathbf{F}_x$ and $\mathbf{F}_y$.}
-\label{fig:force_long_bone}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    scale=1.15,
+    >=Stealth,
+    % Sistema de coordenadas 3D isométrico/oblíquo
+    x={(0.92cm, -0.22cm)},
+    y={(0.38cm, 0.35cm)},
+    z={(0cm, 1cm)},
+    axis/.style={->, thick, black!75},
+    force/.style={->, ultra thick, red!80!black},
+    comp/.style={->, very thick, blue!75!black},
+    proj/.style={dashed, thin, gray!80}
+  ]
+
+    % Parâmetros do cilindro (perna/tíbia)
+    \def\R{1.15}
+    \def\H{4.8}
+
+    % 1. Sombra/Base inferior do cilindro
+    \fill[gray!12] (0,0,0) ellipse ({\R} and {0.42*\R});
+    \draw[thick, black!70] (-\R,0,0) arc (180:360:{\R} and {0.42*\R});
+    \draw[dashed, black!45] (\R,0,0) arc (0:180:{\R} and {0.42*\R});
+
+    % 2. Paredes laterais do cilindro
+    \draw[thick, black!80] (-\R,0,0) -- (-\R,0,\H);
+    \draw[thick, black!80] (\R,0,0) -- (\R,0,\H);
+
+    % 3. Linha de fratura longitudinal propagada (ao longo do eixo z)
+    \draw[very thick, red!75!black, decorate, decoration={zigzag, segment length=5pt, amplitude=1.4pt}]
+      (0.15, -0.95, 0.4) -- (0.15, -0.95, \H);
+    \node[red!75!black, font=\scriptsize\bfseries, align=left, anchor=west]
+      at (\R+0.25, 0, 2.3) {Longitudinal\\fracture plane};
+    \draw[->, thin, red!75!black] (\R+0.2, 0, 2.3) -- (0.22, -0.95, 2.3);
+
+    % 4. Topo do cilindro
+    \fill[gray!8] (0,0,\H) ellipse ({\R} and {0.42*\R});
+    \draw[thick, black!80] (0,0,\H) ellipse ({\R} and {0.42*\R});
+
+    % 5. Ponto de aplicação da força (P) no platô tibial/topo
+    \coordinate (O) at (0, 0, \H);
+    \fill[black] (O) circle (2pt);
+
+    % 6. Eixos cartesianos locais (x, y, z) centrados em O
+    \draw[axis] (O) -- (2.4, 0, \H) node[below right] {$x$ (mediolateral)};
+    \draw[axis] (O) -- (0, 2.4, \H) node[above right] {$y$ (anteroposterior)};
+    \draw[axis] (O) -- (0, 0, \H+2.1) node[above] {$z$ (longitudinal)};
+
+    % 7. Vetor Força resultante F e suas componentes (Fx, Fy, Fz)
+    % Exemplo: carga vertical/oblíqua aplicada de cima para baixo (-z) com excentricidade/ângulo
+    \coordinate (Fx) at (1.55, 0, \H);
+    \coordinate (Fy) at (0, 1.35, \H);
+    \coordinate (Fz) at (0, 0, \H-2.1);
+    \coordinate (Fxy) at (1.55, 1.35, \H);
+    \coordinate (F) at (1.55, 1.35, \H-2.1);
+
+    % Paralelepípedo de decomposição vetorial (linhas tracejadas)
+    \draw[proj] (Fx) -- (Fxy) -- (Fy);
+    \draw[proj] (Fxy) -- (F);
+    \draw[proj] (Fz) -- (1.55, 0, \H-2.1) -- (F);
+    \draw[proj] (Fz) -- (0, 1.35, \H-2.1) -- (F);
+    \draw[proj] (Fx) -- (1.55, 0, \H-2.1);
+    \draw[proj] (Fy) -- (0, 1.35, \H-2.1);
+
+    % Vetores componentes ortogonais (90 graus entre si)
+    \draw[comp] (O) -- (Fx) node[midway, below, font=\small] {$\vec{F}_x$};
+    \draw[comp] (O) -- (Fy) node[midway, left, font=\small] {$\vec{F}_y$};
+    \draw[comp] (O) -- (Fz) node[midway, left, font=\small] {$\vec{F}_z$};
+
+    % Vetor Força Total F
+    \draw[force] (O) -- (F) node[below right, font=\normalsize\bfseries] {$\vec{F}$};
+
+    % 8. Vetor ortogonal (90 graus) radial/hoop stress induzido na parede do cilindro
+    \coordinate (Wall) at (\R, 0, 3.3);
+    \draw[->, very thick, orange!85!black] (Wall) -- (\R+1.15, 0, 3.3)
+      node[right, font=\small, align=left] {$\vec{F}_{\perp}$ ($90^\circ$ radial/hoop)\\transverse splitting force};
+
+    % Símbolo de ângulo reto (90 graus) entre eixo z e F_perp
+    \draw[thin, black] (\R, 0, 3.3+0.25) -- (\R+0.25, 0, 3.3+0.25) -- (\R+0.25, 0, 3.3);
+
+  \end{tikzpicture}
+  \caption{Three-dimensional vector decomposition of an applied load $\vec{F}$ on a cylindrical leg model, illustrating how axial compression ($\vec{F}_z$) and transverse shear components ($\vec{F}_x, \vec{F}_y$) induce an orthogonal ($90^\circ$) hoop/radial splitting stress ($\vec{F}_{\perp}$) leading to a longitudinal fracture.}
+  \label{fig:leg-fracture-3d}
 \end{figure}

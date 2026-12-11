@@ -61,10 +61,20 @@
 \usepackage{array}
 \usepackage{float}
 \usepackage{caption}
-\captionsetup{justification=centering, margin=1cm, font=small}
 
 % Keep figures exactly where they appear in the source (no floating to page top/bottom)
 \floatplacement{figure}{H}
+
+% Tighten spacing above/below figures and between figure and caption
+\setlength{\intextsep}{0.5cm}
+\setlength{\textfloatsep}{0.5cm}
+\captionsetup{
+  justification=centering,
+  margin=1cm,
+  font=small,
+  aboveskip=6pt,
+  belowskip=0pt
+}
 
 % --- Chemistry ---
 \usepackage{chemfig}
@@ -80,7 +90,7 @@
   calc, intersections, angles, quotes,
   arrows.meta, positioning, shapes.geometric,
   patterns, decorations.pathmorphing, decorations.markings,
-  3d, perspective, spy
+  3d, perspective, spy, backgrounds
 }
 
 % Custom Scientific Color Palette
