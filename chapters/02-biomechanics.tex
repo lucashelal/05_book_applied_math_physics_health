@@ -2,15 +2,15 @@
 
 For this section, we will explore movement description, kinematics, and kinetics in the context of human motion, emphasizing the application of mathematical and physical principles to understand and analyze biomechanical phenomena. We will delve into the mathematical modeling of human movement, examining how forces, torques, and motion equations govern the mechanics of the musculoskeletal system, and how these concepts can be applied to optimize performance, prevent injuries, and enhance rehabilitation strategies.
 
-\section{\textbf{Vectors Description}}
+\section{Vectors Description}
 
 To understand biomechanics, it is essential to have a solid grasp of vectors, as they provide a mathematical framework for representing quantities that have both magnitude and direction, such as forces, velocities, and accelerations. Vectors allow us to describe the orientation and movement of body segments, analyze the effects of external forces on the human body, and formulate equations of motion that govern biomechanical systems. By mastering vector representation and operations, we can accurately model and predict the mechanical behavior of the musculoskeletal system under various conditions, facilitating the study of human movement, injury mechanisms, and performance optimization.  
 
-\subsection{\textbf{Vector Conceptualization}}
+\subsection{Vector Conceptualization}
 
 By the definition, a vector is:
 
-\paragraph{\textit{Definition of a Vector}}
+\subsubsection{Definition of a Vector}
 
 A vector is a mathematical entity characterized by having \textbf{magnitude}, \textbf{direction} and \textbf{orientation}, in the $\mathbb{R}^n$ space, where $n$ represents the number of dimensions. Commonly, it is represented as $n = 2$ for planar motion or $n = 3$ for spatial motion, with components along the respective coordinate axes. Mathematically, a vector $\mathbf{v}$ in $\mathbb{R}^n$ can be expressed as:
 \[
@@ -51,7 +51,7 @@ We can postulated the vector is oriented from below to the top and from left to 
 
 Please note that the magnitude of the vector is independent of its direction and orientation. It solely depends on the distance between the initial point $O$ and the terminal point $A$, and it is always a non-negative quantity. In this example, the magnitude of the vector $\mathbf{v}$ is $5$, which corresponds to the Euclidean distance between the points $O(0,0)$ and $A(4,3)$. And it is modular in nature - there is no negative magnitude for a vector. This property is fundamental in vector analysis, as it allows us to quantify the "length" of a vector without ambiguity, regardless of the vector's direction in the coordinate system.
 
-\subsection{\textbf{The Unitary Vector}}
+\subsection{The Unitary Vector}
 
 A unit vector, also known as a direction vector, is a vector that has a magnitude of exactly $1$. It is completely adimensional - it has no meters, Newtons or any other physical units associated with it. The most powerful application of a unit vector is \textbf{to indicate the direction of a vector disregarding its magnitude}. For example, if we have a bussola indicating a cardinal direction by an arrow (vector), the unit vector associated with that arrow would point to the same direction and guide the arrow along that direction, independent of how long or strong the original vector is. Another example, applied to health sciences, would be the representation of a force vector acting in a human muscle. If is it in a joint, the vector will have a specific direction for each moment of the movement. The unit vector has the role \textbf{of capturing and representing this direction independently of the force's magnitude} for each time $t$, allowing us to calculate the variation of a given extremity`s orientation (position) over time, without being influenced by the actual magnitude of the force applied - which will change at minimal magnitude intervals along the movement. 
 
@@ -92,7 +92,7 @@ This representation clearly shows that the unit vector retains the direction of 
 \label{fig:unit_vector}
 \end{figure}
 
-\subsection{\textbf{Decomposition of Vectors}}
+\subsection{Decomposition of Vectors}
 
 The decomposition of a vector involves breaking it down into its components along specified directions, typically along the coordinate axes. Suppose you are walking diagonally across a flat surface. Your movement can be described by a vector $\mathbf{v}$ pointing in the direction of your motion. However, it is important to notice you are either moving horizontally and vertically at the same time in the map. To analyze in-depth your movement, it is useful to decompose the vector $\mathbf{v}$ into its horizontal and vertical components, $\mathbf{v}_x$ and $\mathbf{v}_y$, respectively. This allows us to understand how much of your movement is in each direction and facilitates calculations involving your displacement, velocity, and other related quantities.
 
