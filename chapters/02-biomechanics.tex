@@ -1,0 +1,164 @@
+\section{\textbf{Biomechanics}}
+
+For this section, we will explore movement description, kinematics, and kinetics in the context of human motion, emphasizing the application of mathematical and physical principles to understand and analyze biomechanical phenomena. We will delve into the mathematical modeling of human movement, examining how forces, torques, and motion equations govern the mechanics of the musculoskeletal system, and how these concepts can be applied to optimize performance, prevent injuries, and enhance rehabilitation strategies.
+
+\subsection{\textbf{Vectors Description}}
+
+To understand biomechanics, it is essential to have a solid grasp of vectors, as they provide a mathematical framework for representing quantities that have both magnitude and direction, such as forces, velocities, and accelerations. Vectors allow us to describe the orientation and movement of body segments, analyze the effects of external forces on the human body, and formulate equations of motion that govern biomechanical systems. By mastering vector representation and operations, we can accurately model and predict the mechanical behavior of the musculoskeletal system under various conditions, facilitating the study of human movement, injury mechanisms, and performance optimization.  
+
+\subsubsection{\textbf{Vector Conceptualization}}
+
+By the definition, a vector is:
+
+\paragraph{\textit{Definition of a Vector}}
+
+A vector is a mathematical entity characterized by having \textbf{magnitude}, \textbf{direction} and \textbf{orientation}, in the $\mathbb{R}^n$ space, where $n$ represents the number of dimensions. Commonly, it is represented as $n = 2$ for planar motion or $n = 3$ for spatial motion, with components along the respective coordinate axes. Mathematically, a vector $\mathbf{v}$ in $\mathbb{R}^n$ can be expressed as:
+\[
+\mathbf{v} = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix},
+\]
+where $v_i$ represents the component of the vector along the $i$-th coordinate axis. The magnitude of the vector is given by:
+\[
+\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + \dots + v_n^2}.
+\]
+The direction of the vector is specified by the unit vector:
+\[
+\hat{\mathbf{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|}.
+\]
+
+Let us consider a Cartesian coordinate system in the $\mathbb{R}^2$ space, where a point $A$ = ($x_1,y_1$) represents the position of a particle or the endpoint of a vector, and $O$ = ($x_0,y_0$) represents the origin or the initial point of the vector. Then, we trace a straight line segment connecting $O$ and $A$. And let us consider the point $A$ is on the first quadrant.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+    \draw[->] (0,0) -- (4,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,4) node[above] {$y$};
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (3,2);
+    \draw[->, thick] (O) -- (A) node[midway, above] {$\mathbf{v}$};
+    \node[below left] at (O) {$O(x_0,y_0)$};
+    \node[above right] at (A) {$A(x_1,y_1)$};
+\end{tikzpicture}
+\caption{Vector $\mathbf{v}$ from origin $O$ to point $A$ in the first quadrant of the Cartesian coordinate system.}
+\end{figure}
+
+We can postulated the vector is oriented from below to the top and from left to right. We can also postulate that it has a direction northeast, corresponding to the first quadrant of the Cartesian coordinate system. And the magnitude of the vector can be calculated as the Euclidean distance between the points $O$ and $A$ or using Pythagoras' theorem, if we consider the height of the point $A$ relative to $x$-axis and the horizontal distance relative to $y$-axis. Hypothesizing the point $A$ has coordinates $(x = 4, y = 3)$, therefore, we can apply the Pythagorean theorem to find the magnitude of the vector:
+
+\begin{equation}
+\centering
+|\mathbf{v}| = \sqrt{(4^2 + 3^2)} = \sqrt{(25)}= 5
+\end{equation}
+
+Please note that the magnitude of the vector is independent of its direction and orientation. It solely depends on the distance between the initial point $O$ and the terminal point $A$, and it is always a non-negative quantity. In this example, the magnitude of the vector $\mathbf{v}$ is $5$, which corresponds to the Euclidean distance between the points $O(0,0)$ and $A(4,3)$. And it is modular in nature - there is no negative magnitude for a vector. This property is fundamental in vector analysis, as it allows us to quantify the "length" of a vector without ambiguity, regardless of the vector's direction in the coordinate system.
+
+\subsubsection{The Unitary Vector}
+
+A unit vector, also known as a direction vector, is a vector that has a magnitude of exactly $1$. It is completely adimensional - it has no meters, Newtons or any other physical units associated with it. The most powerful application of a unit vector is \textbf{to indicate the direction of a vector disregarding its magnitude}. For example, if we have a bussola indicating a cardinal direction by an arrow (vector), the unit vector associated with that arrow would point to the same direction and guide the arrow along that direction, independent of how long or strong the original vector is. Another example, applied to health sciences, would be the representation of a force vector acting in a human muscle. If is it in a joint, the vector will have a specific direction for each moment of the movement. The unit vector has the role \textbf{of capturing and representing this direction independently of the force's magnitude} for each time $t$, allowing us to calculate the variation of a given extremity`s orientation (position) over time, without being influenced by the actual magnitude of the force applied - which will change at minimal magnitude intervals along the movement. 
+
+Mathematically, if $\mathbf{v}$ is a vector, its corresponding unit vector $\hat{\mathbf{v}}$ is obtained by dividing the vector by its magnitude:
+\begin{equation}
+\hat{\mathbf{v}} = \frac{\mathbf{v}}{|\mathbf{v}|}
+\end{equation}
+This ensures that $\hat{\mathbf{v}}$ has a magnitude of $1$ while preserving the direction of the original vector $\mathbf{v}$.
+
+For a vector $\mathbf{v}$ with components $(v_x, v_y)$ in a two-dimensional Cartesian coordinate system, the corresponding unit vector $\hat{\mathbf{v}}$ can be expressed as:
+\begin{equation}
+\hat{\mathbf{v}} = \frac{\mathbf{v}}{|\mathbf{v}|} = \frac{(v_x, v_y)}{\sqrt{v_x^2 + v_y^2}} = \left( \frac{v_x}{\sqrt{v_x^2 + v_y^2}}, \frac{v_y}{\sqrt{v_x^2 + v_y^2}} \right)
+\end{equation}
+This representation clearly shows that the unit vector retains the direction of the original vector while having a magnitude of $1$.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\draw[->] (-0.25,0) -- (4.5,0) node[right] {$x$};
+\draw[->] (0,-0.25) -- (0,3.5) node[above] {$y$};
+
+\draw[->, very thick] (0,0) -- (4,3) node[midway, above left] {$\mathbf{v}$};
+\draw[->, very thick, red] (0,0) -- (0.8,0.6) node[midway, below left] {$\hat{\mathbf{v}}$};
+
+\draw[dashed, gray] (4,0) -- (4,3);
+\draw[dashed, gray] (0,3) -- (4,3);
+\draw[dashed, gray] (0.8,0) -- (0.8,0.6);
+\draw[dashed, gray] (0,0.6) -- (0.8,0.6);
+
+\draw[blue] (0,0) -- (4,0) node[midway, below] {$v_x$};
+\draw[blue] (0,0) -- (0,3) node[midway, left] {$v_y$};
+\node[below] at (4,0) {$4$};
+\node[left] at (0,3) {$3$};
+\node[below] at (0.8,0) {$0.8$};
+\node[left] at (0,0.6) {$0.6$};
+\end{tikzpicture}
+\caption{Illustration of a unit vector $\hat{\mathbf{v}}$ corresponding to a vector $\mathbf{v}$. The unit vector retains the direction of the original vector while having a magnitude of $1$.}
+\label{fig:unit_vector}
+\end{figure}
+
+\subsubsection{\textbf{Decomposition of Vectors}}
+
+The decomposition of a vector involves breaking it down into its components along specified directions, typically along the coordinate axes. Suppose you are walking diagonally across a flat surface. Your movement can be described by a vector $\mathbf{v}$ pointing in the direction of your motion. However, it is important to notice you are either moving horizontally and vertically at the same time in the map. To analyze in-depth your movement, it is useful to decompose the vector $\mathbf{v}$ into its horizontal and vertical components, $\mathbf{v}_x$ and $\mathbf{v}_y$, respectively. This allows us to understand how much of your movement is in each direction and facilitates calculations involving your displacement, velocity, and other related quantities.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+\draw[->] (-0.25,0) -- (4.5,0) node[right] {$x$};
+\draw[->] (0,-0.25) -- (0,3.5) node[above] {$y$};
+
+\draw[->, very thick] (0,0) -- (4,3) node[midway, above left] {$\mathbf{v}$};
+\draw[->, very thick, red] (0,0) -- (4,0) node[midway, below] {$\mathbf{v}_x$};
+\draw[->, very thick, red] (0,0) -- (0,3) node[midway, left] {$\mathbf{v}_y$};
+
+\draw[dashed, gray] (4,0) -- (4,3);
+\draw[dashed, gray] (0,3) -- (4,3);
+
+\node[below] at (4,0) {$4$};
+\node[left] at (0,3) {$3$};
+
+% angle of the vector with respect to the horizontal axis
+\draw[->, thick, blue] (0.5,0) arc (0:36.87:0.5);
+\node at (0.7,0.15) {$\theta$};
+\end{tikzpicture}
+\end{figure}
+
+Let us suppose you have a vector $\mathbf{v}$ in a two-dimensional plane, with components along the $x$ and $y$ axes denoted by $\mathbf{v}_x$ and $\mathbf{v}_y$, respectively, being $x = 10$ and $y = 6$. In this case, the horizontal component $\mathbf{v}_x$ has a magnitude of $10$ units, while the vertical component $\mathbf{v}_y$ has a magnitude of $6$ units. These components represent the projection of the vector onto the respective axes, capturing the contribution of the vector in each direction. The vector can be expressed as the sum of its components:
+
+\begin{equation}
+\mathbf{v} = \mathbf{v}_x + \mathbf{v}_y = 10\hat{\mathbf{i}} + 6\hat{\mathbf{j}}
+\end{equation}
+
+The magnitude of the vector $\mathbf{v}$ can be determined using the Pythagorean theorem, given that the components form a right-angled triangle with the vector as the hypotenuse. In this case, the arc tangent of the angle $\theta$ with respect to the horizontal axis gives the direction of the vector relative to the $x$-axis:
+
+% magnitude of the vector
+\begin{equation}
+\lVert \mathbf{v} \rVert = \sqrt{\mathbf{v}_x^2 + \mathbf{v}_y^2} = \sqrt{10^2 + 6^2} = \sqrt{136} \approx 11.66
+\end{equation}
+
+% direction of the vector
+\begin{equation}
+\theta = \arctan\left(\frac{\mathbf{v}_y}{\mathbf{v}_x}\right) = \arctan\left(\frac{6}{10}\right) \approx 30.96^\circ
+\end{equation}
+
+Approximating $30.96^\circ$, we get $\theta \approx 30^\circ$, which is a notable angle in trigonometry. Then, the sine and cosine of this angle can be used to relate the vector components to its magnitude, implying the relationships of 
+
+\begin{equation}
+\mathbf{v}_x = \lVert \mathbf{v} \rVert \cos\theta \approx 11.66 \cos 30^\circ \approx 10
+\end{equation}
+\begin{equation}
+\mathbf{v}_y = \lVert \mathbf{v} \rVert \sin\theta \approx 11.66 \sin 30^\circ \approx 6
+\end{equation}
+
+Then, we reverse the process to verify the consistency of our calculations. By using the magnitude of the vector and the angle $\theta$, we can reconstruct the original components $\mathbf{v}_x$ and $\mathbf{v}_y$. This demonstrates the fundamental relationship between a vector's magnitude, direction, and its Cartesian components, highlighting the interplay between trigonometry and vector decomposition in two-dimensional space.
+
+In \textbf{health sciences}, the decomposition of vectors into their components is crucial for analyzing forces, velocities, and other vector quantities acting on the human body. For example, in biomechanics, a force applied in the leg at $90^\circ$ to the horizontal can cause fractures of injuries not in the same direction as the applied force. It could be a longitudinal fracture, for example, over the length of leg bones, which occurs along the axis of the bone rather than perpendicular to it. \textbf{Understanding the vector components of such forces helps in predicting injury patterns and designing protective measures or rehabilitation protocols.}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+    % draw a cilinder mimic the leg bone in the horizontal
+    \draw[fill=gray!30] (0,0) ellipse (0.5 and 1.5);
+    \draw[fill=gray!30] (3,0) ellipse (0.5 and 1.5);
+    \draw[fill=gray!30] (-0.5,0) -- (-0.5,3) -- (3.5,3) -- (3.5,0) -- cycle;
+    % draw a force vector applied to the leg
+    \draw[->, thick, red] (1.5,1.5) -- (1.5,3) node[midway, right] {$\mathbf{F}$};
+    % draw the components of the force vector
+    \draw[->, thick, blue] (1.5,1.5) -- (1.5,0) node[midway, right] {$\mathbf{F}_y$};
+    \draw[->, thick, black] (1.5,0) -- (0,0) node[midway, below] {$\mathbf{F}_x$};
+\end{tikzpicture}
+\end{figure}
