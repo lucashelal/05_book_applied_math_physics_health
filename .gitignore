@@ -1,0 +1,26 @@
+# Build output and generated PDF
+build/
+*.pdf
+
+# LaTeX auxiliary files (fallback if compiled outside build/)
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# OS files
+.DS_Store
+Thumbs.db

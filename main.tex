@@ -1,0 +1,41 @@
+\documentclass[10pt, a4paper, openany]{book}
+
+% 1. Styles and custom commands
+\input{styles/preamble}
+\input{styles/macros}
+
+% Use unique PDF destinations for repeated page numbers in frontmatter/mainmatter.
+\ifcsname hypersetup\endcsname
+  \hypersetup{hypertexnames=false,plainpages=false}
+\fi
+
+\begin{document}
+
+% 2. Frontmatter (cover, author info/copyright, preface, TOC)
+\frontmatter
+\input{frontmatter/cover}
+\clearpage
+\input{frontmatter/acknowledgments}
+\clearpage
+\input{frontmatter/preface}
+\clearpage
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+
+% 3. Main chapters
+\mainmatter
+\include{chapters/01-introduction}
+\include{chapters/02-biomechanics}
+\include{chapters/03-hemodynamics}
+
+% 4. Backmatter (appendices and bibliography)
+\backmatter
+\include{backmatter/appendices}
+
+\bibliographystyle{plainnat}
+\bibliography{bib/references}
+
+\end{document}

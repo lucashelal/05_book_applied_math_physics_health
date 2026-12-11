@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "GitHub.copilot",
+    "GitHub.copilot-chat",
+    "GitHub.vscode-pull-request-github",
+    "PKief.material-icon-theme",
+    "James-Yu.latex-workshop",
+    "tecosaur.latex-utilities",
+    "Weijie-Zhong.latex-realtime-preview",
+    "ChrisChinchilla.vscode-pandoc",
+    "redhat.vscode-yaml",
+    "REditorSupport.r",
+    "ms-python.python"
+  ]
+}
