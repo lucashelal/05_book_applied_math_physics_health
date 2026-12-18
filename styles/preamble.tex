@@ -26,6 +26,36 @@
 ]
 \setmathfont{latinmodern-math.otf}
 
+% chemistry package for typesetting chemical formulas and reactions
+% Provides commands for writing chemical equations, formulas, and reaction mechanisms in a consistent and visually appealing manner.
+% This package is particularly useful for documenting biochemical reactions, molecular structures, and other chemistry-related content within the context of applied mathematics and physics in health.
+
+\usepackage{chemfig}
+\usepackage{mhchem}
+\usepackage{chemformula}
+
+% useful configuration of chemistry packages (chemfig, mhchem, chemformula)
+% Configure chemfig to use consistent bond lengths and angles
+\setchemfig{bond length=1.2em, angle increment=30}
+
+% Configure chemformula to use consistent spacing and font style for chemical formulas
+\setchemformula{atomsep=1.2em}
+% Ensure consistent font style for chemical formulas in chemformula
+\renewcommand{\ch}[1]{\text{\ensuremath{\mathrm{#1}}}}
+% --- TikZ & Pgfplots Configuration for Chemistry Diagrams ---
+% Ensure consistent scaling and line width for chemical structures drawn with TikZ
+\tikzset{
+  every picture/.style={line width=0.5pt},
+  every node/.style={font=\small}
+}
+% --- Additional TikZ Configuration for Chemistry Diagrams ---
+% Ensure consistent arrow styles and node positioning for reaction mechanisms
+\tikzset{
+  every arrow/.style={-Stealth, line width=0.5pt},
+  every node/.style={font=\small, inner sep=1pt}
+}
+% --- End of Chemistry & TikZ Configuration ---
+
 % --- Page Geometry & Spacing ---
 \usepackage[a4paper, margin=2cm, headheight=14pt]{geometry}
 \usepackage{setspace}
@@ -101,12 +131,97 @@
 % Size of one TikZ coordinate unit (default 1cm). Lowering it tightens ALL figures
 % without shrinking text or line widths. Figures that set x=/y= themselves keep their own.
 \tikzset{every picture/.append style={x=0.8cm, y=0.8cm}}
+\tikzstyle{BField}=[->,line width=2,Bcol]
+\tikzstyle{current}=[->,Icol] %thick,
+\tikzstyle{force}=[->,line width=2,BFcol]
+\tikzstyle{vector}=[->,line width=2,veccol]
+\tikzstyle{thick vector}=[->,line width=2,veccol]
+\tikzstyle{mu vector}=[->,line width=2,mucol]
+\tikzstyle{velocity}=[->,line width=2,veccol]
+\tikzstyle{charge+}=[very thin,draw=black,top color=red!50,bottom color=red!90!black,shading angle=20,circle,inner sep=0.5]
 
+\usepackage{xcolor}
+\colorlet{pinkskin}{pink!25}
+\colorlet{brownskin}{pink!5!brown!45}
+\colorlet{myred}{red!90!black}
+\colorlet{myblue}{blue!90!black}
+\colorlet{mypurple}{blue!50!red!80!black!80}
+\colorlet{Bcol}{violet!90}
+\colorlet{BFcol}{red!60!black}
+\colorlet{veccol}{green!45!black}
+\colorlet{Icol}{blue!70!black}
+\colorlet{mucol}{red!90!black}
+\colorlet{veccol}{green!45!black}
+\colorlet{myred}{red!90!black}
+\colorlet{myblue}{blue!90!black}
+\colorlet{mypurple}{blue!50!red!80!black!80}
+\tikzstyle{vector}=[->,very thick,veccol]
+\usetikzlibrary{arrows.meta}
+\tikzstyle{thin arrow}=[dashed,thin,-{Latex[length=4,width=3]}]
 % Custom Scientific Color Palette
 \definecolor{medblue}{RGB}{0, 82, 147}
 \definecolor{medred}{RGB}{180, 30, 30}
 \definecolor{medteal}{RGB}{0, 128, 128}
 \definecolor{medgray}{RGB}{90, 90, 90}
+\definecolor{cN}{RGB}{0,114,178}
+\definecolor{cT}{RGB}{213,94,0}
+\definecolor{cS}{RGB}{0,140,100}
+\definecolor{cF}{RGB}{204,0,121}
+\definecolor{cN}{RGB}{0,114,178}
+\definecolor{cT}{RGB}{213,94,0}
+\definecolor{cS}{RGB}{0,140,100}
+\definecolor{cF}{RGB}{204,0,121}
+\definecolor{lEpi}{RGB}{255,214,214}
+\definecolor{lDer}{RGB}{252,228,196}
+\definecolor{lAdi}{RGB}{255,246,176}
+\definecolor{lFas}{RGB}{214,228,244}
+\definecolor{lMus}{RGB}{240,176,176}
+\definecolor{cN}{RGB}{0,114,178}
+\definecolor{cS}{RGB}{0,140,100}
+\definecolor{cN}{RGB}{0,114,178}
+\definecolor{cF}{RGB}{204,0,121}
+% ---------------------------------------------------------------------
+% 0.1  COLOR PALETTE   (shared by all panels)
+% ---------------------------------------------------------------------
+\definecolor{cN}{RGB}{0,114,178}    % normal components (n, t_n n, sigma_ii)  - blue
+\definecolor{cT}{RGB}{213,94,0}     % traction vector t                        - orange
+\definecolor{cS}{RGB}{0,140,100}    % shear components (t_s, tau_ij)           - green
+\definecolor{cF}{RGB}{204,0,121}    % force / contact patch                    - magenta
+% tissue layer colors (used only in panel b)
+\definecolor{lEpi}{RGB}{255,214,214}
+\definecolor{lDer}{RGB}{252,228,196}
+\definecolor{lAdi}{RGB}{255,246,176}
+\definecolor{lFas}{RGB}{214,228,244}
+\definecolor{lMus}{RGB}{240,176,176}
+
+\usepackage[outline]{contour} % glow around text
+\usetikzlibrary{patterns,decorations.pathmorphing}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{calc}
+\tikzset{>=latex}
+\contourlength{1.1pt}
+
+\colorlet{mydarkblue}{blue!40!black}
+\colorlet{myblue}{blue!70!black}
+\colorlet{myred}{red!65!black}
+\colorlet{myorange}{orange!90!black!90}
+\colorlet{vcol}{black!45!black}
+\colorlet{watercol}{blue!80!cyan!10!white}
+\colorlet{darkwatercol}{blue!80!cyan!80!black!30!white}
+\colorlet{metalcol}{blue!25!black!30!white}
+\tikzstyle{piston}=[blue!50!black,top color=blue!30,bottom color=blue!50,middle color=blue!20,shading angle=0]
+\tikzstyle{water}=[draw=mydarkblue,rounded corners=0.1,top color=watercol!90,bottom color=watercol!90!black,middle color=watercol!50,shading angle=20]
+\tikzstyle{horizontal water}=[water,top color=watercol!90!black!90,bottom color=watercol!90!black!90,middle color=watercol!80,shading angle=0]
+\tikzstyle{metal}=[draw=metalcol!10!black,rounded corners=0.1,top color=metalcol,bottom color=metalcol!80!black,shading angle=10]
+\tikzstyle{vvec}=[->,black,very thick,vcol,line cap=round]
+\tikzstyle{force}=[->,myred,very thick,line cap=round]
+\tikzstyle{width}=[{Latex[length=4,width=3]}-{Latex[length=4,width=3]}]
+\def\tick#1#2{\draw[thick] (#1)++(#2:0.12) --++ (#2-180:0.24)}
+% ---------------------------------------------------------------------
+% 0.2  HELPER MACROS
+% ---------------------------------------------------------------------
+
 
 % Global TikZ / Pgfplots Styles for 2D/3D Plots & Waveforms
 \tikzset{
@@ -156,13 +271,13 @@
 % --- Chapters & Sections Formatting ---
 \usepackage{titlesec}
 
-% All headings share ONE format, 11pt (body text is 10pt):
-%   numbered   ->  **Level N.**  Title   (bold label ending in a period, title NOT bold)
-%   unnumbered ->  **Title**              (starred versions, e.g. \section*{...}; no label exists)
+% Heading font: 11pt (body text is 10pt)
+%   Chapter & Section (numbered) ->  **Level N.**  Title   (bold label ending in a period, title NOT bold)
+%   Subsection and below         ->  **Title**              (bold title only, no label or number)
 \newcommand{\headingfont}{\normalfont\fontsize{11}{13.2}\selectfont}
 
-% Number every level, down to \subparagraph, so that the label is always shown
-\setcounter{secnumdepth}{5}
+% Number only Chapter (0) and Section (1)
+\setcounter{secnumdepth}{1}
 
 % Chapter (starts on a clean page)
 \titleformat{\chapter}[hang]
@@ -190,11 +305,11 @@
   {}
 \titlespacing*{\section}{0pt}{0.5cm}{0.5cm}
 
-% Subsection
+% Subsection (bold title only, no label/number)
 \titleformat{\subsection}[hang]
-  {\headingfont}
-  {\textbf{Subsection \thesubsection.}}
-  {0.15em}
+  {\headingfont\bfseries}
+  {}
+  {0pt}
   {}
 \titleformat{name=\subsection,numberless}[hang]
   {\headingfont\bfseries}
@@ -203,11 +318,11 @@
   {}
 \titlespacing*{\subsection}{0pt}{0.5cm}{0.5cm}
 
-% Subsubsection
+% Subsubsection (bold title only, no label/number)
 \titleformat{\subsubsection}[hang]
-  {\headingfont}
-  {\textbf{Subsubsection \thesubsubsection.}}
-  {0.15em}
+  {\headingfont\bfseries}
+  {}
+  {0pt}
   {}
 \titleformat{name=\subsubsection,numberless}[hang]
   {\headingfont\bfseries}
@@ -216,11 +331,11 @@
   {}
 \titlespacing*{\subsubsection}{0pt}{0.5cm}{0.5cm}
 
-% Paragraph
+% Paragraph (bold title only, no label/number)
 \titleformat{\paragraph}[hang]
-  {\headingfont}
-  {\textbf{Paragraph \theparagraph.}}
-  {0.15em}
+  {\headingfont\bfseries}
+  {}
+  {0pt}
   {}
 \titleformat{name=\paragraph,numberless}[hang]
   {\headingfont\bfseries}
@@ -229,11 +344,11 @@
   {}
 \titlespacing*{\paragraph}{0pt}{0.5cm}{0.5cm}
 
-% Subparagraph
+% Subparagraph (bold title only, no label/number)
 \titleformat{\subparagraph}[hang]
-  {\headingfont}
-  {\textbf{Subparagraph \thesubparagraph.}}
-  {0.15em}
+  {\headingfont\bfseries}
+  {}
+  {0pt}
   {}
 \titleformat{name=\subparagraph,numberless}[hang]
   {\headingfont\bfseries}

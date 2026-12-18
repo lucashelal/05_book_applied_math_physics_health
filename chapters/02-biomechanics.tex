@@ -1,73 +1,72 @@
 \chapter{Biomechanics}
 
-For this section, we will explore movement description, kinematics, and kinetics in the context of human motion, emphasizing the application of mathematical and physical principles to understand and analyze biomechanical phenomena. We will delve into the mathematical modeling of human movement, examining how forces, torques, and motion equations govern the mechanics of the musculoskeletal system, and how these concepts can be applied to optimize performance, prevent injuries, and enhance rehabilitation strategies.
+In this chapter, we will explore movement description, kinematics, and kinetics in the context of human motion, emphasizing the application of mathematical and physical principles to understand and analyze biomechanical phenomena. We will delve into the mathematical modeling of human movement, examining how forces, torques, and equations of motion govern the mechanics of the musculoskeletal system, and how these concepts can be applied to optimize performance, prevent injuries, and enhance rehabilitation strategies.
 
-\section{Vectors Description}
+% =========================================================================
+\section{Vectors: Fundamental Concepts}
+% =========================================================================
 
-To understand biomechanics, it is essential to have a solid grasp of vectors, as they provide a mathematical framework for representing quantities that have both magnitude and direction, such as forces, velocities, and accelerations. Vectors allow us to describe the orientation and movement of body segments, analyze the effects of external forces on the human body, and formulate equations of motion that govern biomechanical systems. By mastering vector representation and operations, we can accurately model and predict the mechanical behavior of the musculoskeletal system under various conditions, facilitating the study of human movement, injury mechanisms, and performance optimization.  
+To understand biomechanics, it is essential to have a solid grasp of vectors, as they provide a mathematical framework for representing quantities that have both magnitude and direction, such as forces, velocities, and accelerations. Vectors allow us to describe the orientation and movement of body segments, analyze the effects of external forces on the human body, and formulate equations of motion that govern biomechanical systems. By mastering vector representation and operations, we can accurately model and predict the mechanical behavior of the musculoskeletal system under various conditions, facilitating the study of human movement, injury mechanisms, and performance optimization.
 
-\subsection{Vector Conceptualization}
+\subsection{Definition of a Vector}
 
-By the definition, a vector is:
+\noindent \textbf{Definition (Vector)} \\
+\textit{A vector is a mathematical entity characterized by \textbf{magnitude}, \textbf{direction} and \textbf{orientation} in the $\mathbb{R}^n$ space, where $n$ represents the number of dimensions.}
 
-\subsubsection{Definition of a Vector}
+\vspace{0.5em}
+Commonly, $n = 2$ for planar motion or $n = 3$ for spatial motion, with components along the respective coordinate axes. Mathematically, a vector $\vec{u}$ in $\mathbb{R}^n$ can be expressed as:
+\begin{equation}
+\vec{u} = \begin{bmatrix} u_1 \\ u_2 \\ \vdots \\ u_n \end{bmatrix},
+\end{equation}
+where $u_i$ represents the component of the vector along the $i$-th coordinate axis. The magnitude of the vector is given by:
+\begin{equation}
+\|\vec{u}\| = \sqrt{u_1^2 + u_2^2 + \dots + u_n^2}
+\end{equation}
 
-A vector is a mathematical entity characterized by having \textbf{magnitude}, \textbf{direction} and \textbf{orientation}, in the $\mathbb{R}^n$ space, where $n$ represents the number of dimensions. Commonly, it is represented as $n = 2$ for planar motion or $n = 3$ for spatial motion, with components along the respective coordinate axes. Mathematically, a vector $\mathbf{v}$ in $\mathbb{R}^n$ can be expressed as:
-\[
-\mathbf{v} = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix},
-\]
-where $v_i$ represents the component of the vector along the $i$-th coordinate axis. The magnitude of the vector is given by:
-\[
-\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + \dots + v_n^2}.
-\]
-The direction of the vector is specified by the unit vector:
-\[
-\hat{\mathbf{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|}.
-\]
+\noindent \textbf{Example.} Consider a Cartesian coordinate system in $\mathbb{R}^2$, where $O = (0,0)$ is the origin, or initial point, of the vector and $A = (4,3)$ is its terminal point, located in the first quadrant. We trace a straight line segment from $O$ to $A$.
 
-Let us consider a Cartesian coordinate system in the $\mathbb{R}^2$ space, where a point $A$ = ($x_1,y_1$) represents the position of a particle or the endpoint of a vector, and $O$ = ($x_0,y_0$) represents the origin or the initial point of the vector. Then, we trace a straight line segment connecting $O$ and $A$. And let us consider the point $A$ is on the first quadrant.
-
-\begin{figure}
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-    \draw[->] (0,0) -- (4,0) node[right] {$x$};
+    \draw[->] (0,0) -- (5,0) node[right] {$x$};
     \draw[->] (0,0) -- (0,4) node[above] {$y$};
     \coordinate (O) at (0,0);
-    \coordinate (A) at (3,2);
-    \draw[->, thick] (O) -- (A) node[midway, above] {$\mathbf{v}$};
+    \coordinate (A) at (4,3);
+    \draw[dashed, gray] (A) -- (4,0) node[below] {$4$};
+    \draw[dashed, gray] (A) -- (0,3) node[left] {$3$};
+    \draw[->, very thick, blue] (O) -- (A) node[midway, above left] {$\vec{u}$};
     \node[below left] at (O) {$O(x_0,y_0)$};
     \node[above right] at (A) {$A(x_1,y_1)$};
 \end{tikzpicture}
-\caption{Vector $\mathbf{v}$ from origin $O$ to point $A$ in the first quadrant of the Cartesian coordinate system.}
+\caption{Vector $\vec{u}$ from the origin $O$ to the point $A$ in the first quadrant of the Cartesian coordinate system.}
 \label{fig:vector_cartesian}
 \end{figure}
 
-We can postulated the vector is oriented from below to the top and from left to right. We can also postulate that it has a direction northeast, corresponding to the first quadrant of the Cartesian coordinate system. And the magnitude of the vector can be calculated as the Euclidean distance between the points $O$ and $A$ or using Pythagoras' theorem, if we consider the height of the point $A$ relative to $x$-axis and the horizontal distance relative to $y$-axis. Hypothesizing the point $A$ has coordinates $(x = 4, y = 3)$, therefore, we can apply the Pythagorean theorem to find the magnitude of the vector:
-
+We can postulate that the vector is oriented from bottom to top and from left to right, that is, northeast, corresponding to the first quadrant. Its magnitude is the Euclidean distance between $O$ and $A$, obtained with the Pythagorean theorem:
 \begin{equation}
-\centering
-|\mathbf{v}| = \sqrt{(4^2 + 3^2)} = \sqrt{(25)}= 5
+\|\vec{u}\| = \sqrt{4^2 + 3^2} = \sqrt{25} = 5
 \end{equation}
 
-Please note that the magnitude of the vector is independent of its direction and orientation. It solely depends on the distance between the initial point $O$ and the terminal point $A$, and it is always a non-negative quantity. In this example, the magnitude of the vector $\mathbf{v}$ is $5$, which corresponds to the Euclidean distance between the points $O(0,0)$ and $A(4,3)$. And it is modular in nature - there is no negative magnitude for a vector. This property is fundamental in vector analysis, as it allows us to quantify the "length" of a vector without ambiguity, regardless of the vector's direction in the coordinate system.
+\noindent \textbf{Remark} \textit{The magnitude of a vector is independent of its direction and orientation. It depends solely on the distance between the initial and terminal points, and it is always a non-negative quantity (modular in nature): there is no negative magnitude. This property allows us to quantify the ``length'' of a vector without ambiguity, regardless of its direction in the coordinate system.}
 
-\subsection{The Unitary Vector}
+\subsection{The Unit Vector (Versor)}
 
-A unit vector, also known as a direction vector, is a vector that has a magnitude of exactly $1$. It is completely adimensional - it has no meters, Newtons or any other physical units associated with it. The most powerful application of a unit vector is \textbf{to indicate the direction of a vector disregarding its magnitude}. For example, if we have a bussola indicating a cardinal direction by an arrow (vector), the unit vector associated with that arrow would point to the same direction and guide the arrow along that direction, independent of how long or strong the original vector is. Another example, applied to health sciences, would be the representation of a force vector acting in a human muscle. If is it in a joint, the vector will have a specific direction for each moment of the movement. The unit vector has the role \textbf{of capturing and representing this direction independently of the force's magnitude} for each time $t$, allowing us to calculate the variation of a given extremity`s orientation (position) over time, without being influenced by the actual magnitude of the force applied - which will change at minimal magnitude intervals along the movement. 
-
-Mathematically, if $\mathbf{v}$ is a vector, its corresponding unit vector $\hat{\mathbf{v}}$ is obtained by dividing the vector by its magnitude:
+\noindent \textbf{Definition (Unit Vector)} \\
+\textit{A unit vector, also known as a versor or direction vector, is a vector with magnitude exactly equal to $1$. For a non-zero vector $\vec{u}$, it is obtained by dividing the vector by its magnitude:}
 \begin{equation}
-\hat{\mathbf{v}} = \frac{\mathbf{v}}{|\mathbf{v}|}
+\hat{\vec{u}} = \frac{\vec{u}}{\|\vec{u}\|}
 \end{equation}
-This ensures that $\hat{\mathbf{v}}$ has a magnitude of $1$ while preserving the direction of the original vector $\mathbf{v}$.
 
-For a vector $\mathbf{v}$ with components $(v_x, v_y)$ in a two-dimensional Cartesian coordinate system, the corresponding unit vector $\hat{\mathbf{v}}$ can be expressed as:
+The unit vector is dimensionless: it carries no meters, newtons or any other physical unit. Its most powerful application is \textbf{to indicate the direction of a vector disregarding its magnitude}. For example, if a compass indicates a cardinal direction with an arrow (vector), the associated unit vector points in the same direction, independently of how long the original arrow is. In health sciences, consider the force produced by a human muscle acting on a joint: the force has a specific direction at each instant of the movement. The unit vector \textbf{captures and represents this direction independently of the force's magnitude} at each time $t$, allowing us to follow the variation in the orientation of a limb over time without being influenced by the magnitude of the applied force, which also changes along the movement.
+
+For a vector $\vec{u}$ with components $(u_x, u_y)$, the corresponding unit vector is:
 \begin{equation}
-\hat{\mathbf{v}} = \frac{\mathbf{v}}{|\mathbf{v}|} = \frac{(v_x, v_y)}{\sqrt{v_x^2 + v_y^2}} = \left( \frac{v_x}{\sqrt{v_x^2 + v_y^2}}, \frac{v_y}{\sqrt{v_x^2 + v_y^2}} \right)
-\end{equation}
-This representation clearly shows that the unit vector retains the direction of the original vector while having a magnitude of $1$.
+\hat{\vec{u}} = \frac{(u_x, u_y)}{\sqrt{u_x^2 + u_y^2}} = \left( \frac{u_x}{\sqrt{u_x^2 + u_y^2}}, \frac{u_y}{\sqrt{u_x^2 + u_y^2}} \right)
+  \end{equation}
 
-\begin{figure}
+\noindent \textbf{Example.} For $\vec{u} = (4,3)$, with $\|\vec{u}\| = 5$, we have $\hat{\vec{u}} = (0.8,\, 0.6)$.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \draw[->] (-0.25,0) -- (4.5,0) node[right] {$x$};
@@ -81,78 +80,975 @@ This representation clearly shows that the unit vector retains the direction of 
 \draw[dashed, gray] (0.8,0) -- (0.8,0.6);
 \draw[dashed, gray] (0,0.6) -- (0.8,0.6);
 
-\draw[blue] (0,0) -- (4,0) node[midway, below] {$v_x$};
-\draw[blue] (0,0) -- (0,3) node[midway, left] {$v_y$};
+\draw[green!50!black] (0,0) -- (4,0) node[midway, below] {$u_x$};
+\draw[orange] (0,0) -- (0,3) node[midway, left] {$u_y$};
 \node[below] at (4,0) {$4$};
 \node[left] at (0,3) {$3$};
 \node[below] at (0.8,0) {$0.8$};
 \node[left] at (0,0.6) {$0.6$};
 \end{tikzpicture}
-\caption{Illustration of a unit vector $\hat{\mathbf{v}}$ corresponding to a vector $\mathbf{v}$. The unit vector retains the direction of the original vector while having a magnitude of $1$.}
+\caption{Unit vector $\hat{\mathbf{v}}$ corresponding to a vector $\mathbf{v}$. The unit vector retains the direction of the original vector while having magnitude $1$.}
 \label{fig:unit_vector}
 \end{figure}
 
-\subsection{Decomposition of Vectors}
+\subsection{Special Relations Between Vectors}
 
-The decomposition of a vector involves breaking it down into its components along specified directions, typically along the coordinate axes. Suppose you are walking diagonally across a flat surface. Your movement can be described by a vector $\mathbf{v}$ pointing in the direction of your motion. However, it is important to notice you are either moving horizontally and vertically at the same time in the map. To analyze in-depth your movement, it is useful to decompose the vector $\mathbf{v}$ into its horizontal and vertical components, $\mathbf{v}_x$ and $\mathbf{v}_y$, respectively. This allows us to understand how much of your movement is in each direction and facilitates calculations involving your displacement, velocity, and other related quantities.
+\subsubsection{Equal Vectors}
 
-\begin{figure}
+\noindent \textbf{Definition (Equal Vectors)} \\
+\textit{Two non-zero vectors $\vec{u}$ and $\vec{v}$ are equal if they have the same magnitude, direction and orientation, regardless of their initial points:}
+\begin{equation}
+\vec{u} = \vec{v} \iff \|\vec{u}\| = \|\vec{v}\| \text{ and } \hat{\vec{u}} = \hat{\vec{v}}
+\end{equation}
+
+A postulate of vector algebra states that two vectors are equal if and only if their corresponding components are equal, which makes vector equality consistent with the component-wise representation in Cartesian coordinates. If $\vec{u} = (u_x, u_y, u_z)$ and $\vec{v} = (v_x, v_y, v_z)$, then:
+\begin{equation}
+\vec{u} = \vec{v} \iff u_x = v_x, \; u_y = v_y, \; u_z = v_z
+\end{equation}
+or, equivalently, if their difference is the zero vector:
+\begin{equation}
+\vec{u} - \vec{v} = \vec{0}
+\end{equation}
+
+\subsubsection{The Null Vector}
+
+\noindent \textbf{Definition (Null Vector)} \\
+\textit{The null vector, or zero vector, is the unique vector with zero magnitude and no specific direction. It is denoted by $\vec{0}$ and serves as the additive identity in vector algebra:}
+\begin{equation}
+\vec{0} = (0, 0, 0), \qquad \vec{u} + \vec{0} = \vec{u}
+\end{equation}
+
+\subsubsection{Opposite Vectors}
+
+\noindent \textbf{Definition (Opposite Vectors)} \\
+\textit{Two vectors $\vec{u}$ and $\vec{v}$ are opposite if they have the same magnitude but point in exactly opposite directions:}
+\begin{equation}
+\vec{v} = -\vec{u} \iff \|\vec{v}\| = \|\vec{u}\| \text{ and } \hat{\vec{v}} = -\hat{\vec{u}}
+\end{equation}
+
+In Cartesian coordinates, if $\vec{u} = (u_x, u_y, u_z)$, then $-\vec{u} = (-u_x, -u_y, -u_z)$.
+
+\begin{figure}[H]
+\centering
+  \begin{tikzpicture}[scale=1.2, >=Stealth]
+    \draw[->, very thick, blue] (0,0) -- (3,0) node[right] {$\vec{u}$};
+    \draw[->, very thick, red] (0,0) -- (-3,0) node[left] {$-\vec{u}$};
+    \draw[dashed, thin] (0,0) -- (0,0) node[below] {$\mathbf{0}$};
+  \end{tikzpicture}
+\caption{Opposite vectors $\vec{u}$ and $-\vec{u}$.}
+\end{figure}
+
+\subsubsection{Collinear and Parallel Vectors}
+
+\noindent \textbf{Definition (Collinear and Parallel Vectors)} \\
+\textit{Two non-zero vectors $\vec{u}$ and $\vec{v}$ are parallel if one is a scalar multiple of the other. They are collinear if, in addition, they lie along the same line:}
+\begin{equation}
+\vec{v} = \lambda \cdot \vec{u}, \qquad \lambda \in \mathbb{R}, \; \lambda \neq 0
+\end{equation}
+\textit{If $\lambda > 0$, the vectors point in the same direction; if $\lambda < 0$, they point in opposite directions.}
+
+\vspace{0.5em}
+Collinearity is a fundamental concept in mechanics, where forces and displacements often act along the same line.
+
+\begin{figure}[H]
+\centering
+  \begin{tikzpicture}[scale=1.2, >=Stealth]
+    \draw[->, very thick, red] (0,0) -- (6,0) node[right] {$\vec{v} = \lambda \cdot \vec{u}$};
+    \draw[->, very thick, blue] (0,0) -- (3,0) node[midway, above] {$\vec{u}$};
+    \draw[dashed, thin] (0,0) -- (0,0) node[below] {$\mathbf{0}$};
+  \end{tikzpicture}
+\caption{Collinear vectors: $\vec{u}$ and $\vec{v}$ lie along the same line.}
+\end{figure}
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\draw[->] (-0.25,0) -- (4.5,0) node[right] {$x$};
+    % Definindo os vetores AB e CD
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4,2);
+    \coordinate (C) at (1,1);
+    \coordinate (D) at (5,3);
+
+    % Desenhando os vetores
+    \draw[->, very thick, blue] (A) -- (B) node[midway, above] {$\vec{u}$};
+    \draw[->, very thick, red] (C) -- (D) node[midway, above] {$\vec{v}$};
+    % Linhas auxiliares (prolongamento das retas suporte)
+    \draw[dashed, blue!50] (B) -- ++(1,0.5);
+    \draw[dashed, red!50] (D) -- ++(1,0.5);
+\end{tikzpicture}
+\caption{Parallel vectors $\vec{u} = \overrightarrow{AB}$ and $\vec{v} = \overrightarrow{CD}$. The dashed lines extend their supporting lines.}
+\end{figure}
+
+\subsection{Angle Between Vectors}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+    % Define origin and vector endpoints
+    \coordinate (A) at (0,0);
+    \coordinate (U) at (58:3.4);
+    \coordinate (V) at (0:3.8);
+
+    % Shaded sector for angle alpha (reflex angle)
+    \fill[orange!15] (A) -- (58:0.85) arc (58:360:0.85) -- cycle;
+    \draw[orange, thick] (58:0.85) arc (58:360:0.85);
+    \node[orange] at (215:1.1) {$\alpha$};
+
+    % Shaded sector for angle theta (smallest angle)
+    \fill[green!50!black!20] (A) -- (0.85,0) arc (0:58:0.85) -- cycle;
+    \draw[green!50!black, thick] (0.85,0) arc (0:58:0.85);
+    \node[green!50!black, right] at (26:0.95) {$\theta = (\textcolor{blue}{\vec{u}}, \textcolor{red}{\vec{v}})$};
+
+    % Draw vectors u and v
+    \draw[->, very thick, blue] (A) -- (U) node[left, xshift=-2pt] {$\vec{u}$};
+    \draw[->, very thick, red] (A) -- (V) node[below, xshift=-6pt] {$\vec{v}$};
+
+    % Initial point A
+    \fill[blue] (A) circle (2pt) node[below left, text=blue] {$A$};
+\end{tikzpicture}
+\caption{Smallest angle $\theta = (\vec{u}, \vec{v})$ between the vectors $\vec{u}$ and $\vec{v}$.}
+\end{figure}
+
+\noindent \textbf{Definition (Angle Between Two Vectors at $\mathbb{R}^2$)} \\
+\textit{We consider the \textbf{oriented angle}, denoted by $(\vec{u}, \vec{v})$, between two non-zero vectors $\vec{u}$ and $\vec{v}$ as the measure of the smallest angle between any two representatives of $\vec{u}$ and $\vec{v}$ sharing the same initial point, with}
+\begin{align*}
+-\pi\text{ rad} \leq (\vec{u}, \vec{v}) &\leq \pi\text{ rad} \qquad \text{\textit{(radians)}} \\
+-180^{\circ} \leq (\vec{u}, \vec{v}) &\leq 180^{\circ} \qquad \text{\textit{(degrees)}}
+\end{align*}
+\textit{If $\vec{u} = \vec{0}$ or $\vec{v} = \vec{0}$, the angle is undefined. When only the size of the angle matters, as in the dot and cross products, we use $0 \leq \theta \leq \pi$.}
+
+\vspace{1em}
+\noindent \textbf{Remark} \textit{Regardless of the choice of representatives for the vectors $\vec{u} = \overrightarrow{AB} = \overrightarrow{DE}$ and $\vec{v} = \overrightarrow{AC} = \overrightarrow{DF}$, the measure $\theta$ of angle $\widehat{BAC}$ is equal to that of angle $\widehat{EDF}$, because:}
+
+\begin{itemize}
+    \item \textit{the line defined by points $A$ and $B$ is parallel to the line defined by points $D$ and $E$, and}
+    \item \textit{the line defined by points $A$ and $C$ is parallel to the line defined by points $D$ and $F$.}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+    % --- First pair of representatives (at point A) ---
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (86:3.2);
+    \coordinate (C) at (54:3.2);
+
+    % Dashed line extensions
+    \draw[dashed, blue!70] (B) -- (86:3.6);
+    \draw[dashed, red!70] (C) -- (54:3.6);
+
+    % Angle theta at A
+    \fill[green!50!black!18] (A) -- (54:0.85) arc (54:86:0.85) -- cycle;
+    \draw[green!50!black, thick] (54:0.85) arc (54:86:0.85);
+    \node[green!50!black] at (70:1.15) {$\theta$};
+
+    % Vectors at A
+    \draw[->, very thick, blue] (A) -- (B) node[pos=0.88, left] {$\vec{u}$};
+    \draw[->, very thick, red] (A) -- (C) node[pos=0.88, below right] {$\vec{v}$};
+
+    % Points A, B, C
+    \fill[blue] (A) circle (1.8pt) node[below left, text=blue] {$A$};
+    \fill[blue] (B) circle (1.8pt) node[above left, text=blue] {$B$};
+    \fill[blue] (C) circle (1.8pt) node[right, text=blue] {$C$};
+
+    % --- Second pair of representatives (shifted to point D) ---
+    \begin{scope}[xshift=2.6cm, yshift=0.15cm]
+        \coordinate (D) at (0,0);
+        \coordinate (E) at (86:3.2);
+        \coordinate (F) at (54:3.2);
+
+        % Dashed line extensions
+        \draw[dashed, blue!70] (E) -- (86:3.6);
+        \draw[dashed, red!70] (F) -- (54:3.6);
+
+        % Angle theta at D
+        \fill[green!50!black!18] (D) -- (54:0.85) arc (54:86:0.85) -- cycle;
+        \draw[green!50!black, thick] (54:0.85) arc (54:86:0.85);
+        \node[green!50!black] at (70:1.15) {$\theta$};
+
+        % Vectors at D
+        \draw[->, very thick, blue] (D) -- (E) node[pos=0.88, left] {$\vec{u}$};
+        \draw[->, very thick, red] (D) -- (F) node[pos=0.88, below right] {$\vec{v}$};
+
+        % Points D, E, F
+        \fill[blue] (D) circle (1.8pt) node[below, text=blue] {$D$};
+        \fill[blue] (E) circle (1.8pt) node[above left, text=blue] {$E$};
+        \fill[blue] (F) circle (1.8pt) node[right, text=blue] {$F$};
+    \end{scope}
+\end{tikzpicture}
+\caption{The angle between two vectors does not depend on the chosen representatives.}
+\end{figure}
+
+\noindent \textbf{Remark} \textit{Angles can be represented in degrees or in radians, with $180^{\circ}$ being equivalent to $\pi$ rad.}
+
+\vspace{1em}
+\noindent \textbf{Remark} \textit{Given two non-zero vectors $\vec{u}$ and $\vec{v}$ and a scalar $\kappa \in \mathbb{R}$, we have:}
+
+\begin{itemize}
+    \item \textit{$(\vec{u}, \vec{u}) = 0^{\circ}$ and $(-\vec{u}, \vec{u}) = 180^{\circ}$}
+    \item \textit{$(\vec{u}, \vec{v}) = -(\vec{v}, \vec{u})$ and $(-\vec{u}, \vec{v}) = (\vec{u}, -\vec{v})$}
+    \item \textit{If $\kappa > 0$, then $(\kappa \cdot \vec{u}, \vec{v}) = (\vec{u}, \vec{v})$}
+    \item \textit{If $\kappa < 0$, then $(\kappa \cdot \vec{u}, \vec{v}) = (\vec{u}, \vec{v}) \mp 180^{\circ}$, choosing the sign that keeps the result between $-180^{\circ}$ and $180^{\circ}$}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+    \coordinate (O) at (0,0);
+
+    % Shaded sector for angle theta (between u and v)
+    \fill[green!50!black!20] (O) -- (0:0.8) arc (0:60:0.8) -- cycle;
+    \draw[green!50!black, thick] (0:0.8) arc (0:60:0.8);
+    \node[green!50!black, right] at (25:0.85) {$\theta = (\textcolor{blue}{\vec{u}}, \textcolor{red}{\vec{v}})$};
+
+    % Shaded sector for angle alpha (between -u and v)
+    \fill[orange!20] (O) -- (240:0.8) arc (240:360:0.8) -- cycle;
+    \draw[orange, thick] (240:0.8) arc (240:360:0.8);
+    \node[orange, below right] at (295:0.8) {$\alpha$};
+
+    % Vectors u, -u, v, -v
+    \draw[->, very thick, blue] (O) -- (60:2.2) node[left] {$\vec{u}$};
+    \draw[->, very thick, blue] (O) -- (240:2.2) node[left] {$-\vec{u}$};
+    \draw[->, very thick, red] (O) -- (0:2.2) node[below left] {$\vec{v}$};
+    \draw[->, very thick, red] (O) -- (180:2.2) node[above right] {$-\vec{v}$};
+
+    % Origin point
+    \fill[blue] (O) circle (2pt);
+\end{tikzpicture}
+\caption{Angles involving the opposite vectors $-\vec{u}$ and $-\vec{v}$.}
+\end{figure}
+
+\noindent \textbf{Definition (Orthogonal Vectors)} \\
+\textit{We say that two vectors $\vec{u}$ and $\vec{v}$ are \textbf{orthogonal} (``perpendicular'') if}
+\[
+\tikz[baseline=(box.base)]{
+    \node[draw=blue, rounded corners=4pt, inner sep=4pt] (box) {$(\textcolor{blue}{\vec{u}}, \textcolor{red}{\vec{v}}) = 90^{\circ}$};
+}
+\left( = \frac{\pi}{2}\text{ rad} \right)
+\]
+\textit{In this case, we denote it as $\vec{u} \perp \vec{v}$.}
+
+\noindent \textbf{Remark:} \\
+\textit{The Right Hand Rule}
+
+The Right Hand Rule states that if you point the fingers of your right hand along the direction of the first vector $\vec{u}$ and curl them towards the second vector $\vec{v}$, your thumb will point in the direction of the resulting vector for the cross product $\vec{u} \times \vec{v}$. This rule is essential for determining the orientation of vectors in three-dimensional space, particularly in physics and engineering applications.
+
+Moreover, the Right Hand Rule provides a consistent way to determine the direction of the cross product, ensuring that the orientation of vectors in three-dimensional space adheres to the right-handed coordinate system convention. This is particularly important in biomechanics, electromagnetism, and rigid body dynamics, where the correct direction of vector quantities such as torque, angular velocity, and magnetic force is crucial for accurate analysis and interpretation.
+
+\begin{figure}
+\begin{tikzpicture}
+  \centering
+  \coordinate (O) at (1.2,0.3); % ORIGIN
+  \coordinate (WT) at ( 2.9,-1.1); % WRIST TOP
+  \coordinate (T1) at ( 2.3, 0.7); % THUMB
+  \coordinate (T2) at ( 1.75, 2.3);
+  \coordinate (T3) at ( 2.0, 3.1);
+  \coordinate (T4) at (1.38, 3.15);
+  \coordinate (T5) at ( 0.9, 2.3);
+  \coordinate (T6) at ( 0.85, 1.2);
+  \coordinate (T7) at ( 0.85, 0.2);
+  \coordinate (I1) at (-1.0, 2.4); % INDEX
+  \coordinate (I2) at (-2.9, 3.45);
+  \coordinate (I3) at (-3.3, 2.9);
+  \coordinate (I4) at (-1.5, 1.8);
+  \coordinate (I5) at (-0.9, 1.1);
+  \coordinate (I6) at (-0.9, 0.5);
+  \coordinate (M1) at (-2.2, 1.25); % MIDDLE
+  \coordinate (M2) at (-3.9, 1.4);
+  \coordinate (M3) at (-4.0, 0.8);
+  \coordinate (M4) at (-2.3, 0.5);
+  \coordinate (M5) at (-1.1, 0.25);
+  \coordinate (R1) at (-1.9,-0.1); % RING
+  \coordinate (R2) at (-1.8,-0.7);
+  \coordinate (R3) at (-0.3,-1.5);
+  \coordinate (R4) at ( 0.1,-1.7);
+  \coordinate (R5) at ( 0.1,-1.0);
+  \coordinate (R6) at (-0.5,-0.7);
+  \coordinate (R7) at (-1.2,-0.3);
+  \coordinate (P1) at (-1.9,-1.3); % PINKY
+  \coordinate (P2) at (-0.8,-1.9);
+  \coordinate (P3) at (-0.2,-2.1);
+  \coordinate (P4) at (-0.05,-1.65);
+  \coordinate (W1) at ( 0.4,-2.9); % WRIST BOTTOM
+  \coordinate (W2) at ( 1.6,-3.5);
+  
+  % HAND
+  \fill[brownskin]
+    (WT) -- (T6) -- (I5) -- (M5) -- (R2) -- (P2) -- (W2) to[out=25,in=-90] cycle;
+  \draw[fill=brownskin]
+    (WT) to[out=120,in=-60] % THUMB
+    (T1) to[out=120,in=-90]
+    (T2) to[out=80,in=-110]
+    (T3) to[out=80,in=50,looseness=1.5] % tip
+    (T4) to[out=-130,in=80]
+    (T5) to[out=-100,in=70]
+    (T6) to[out=-100,in=100]
+    (T7)
+    (T6) to[out=150,in=-30] % INDEX
+    (I1) to[out=150,in=-30]
+    (I2) to[out=150,in=145,looseness=1.7] % tip
+    (I3) to[out=-30,in=150]
+    (I4) to[out=-30,in=105]
+    (I5) to[out=-75,in=100]
+    (I6)
+    (I5) -- % MIDDLE
+    (M1) --
+    (M2) to[out=170,in=180,looseness=1.5] % tip
+    (M3) to[out=-5,in=175]
+    (M4) to[out=-5,in=165] % bottom knuckle
+    (M5)
+    (M5) to[out=-160,in=50] % RING
+    (R1) to[out=-130,in=140,looseness=1.2]
+    (R2) to[out=-30,in=160]
+    (R3) --
+    (R4) to[out=-20,in=-20,looseness=1.5] % tip
+    (R5) --
+    (R6) to[out=140,in=8,looseness=0.9]
+    (R7)
+    (R2) to[out=-160,in=155] % PINKY
+    (P1) to[out=-35,in=150]
+    (P2) to[out=-30,in=160]
+    (P3) to[out=-20,in=-30,looseness=1.5] % tip
+    %(P4) --
+    (R4)
+    (P2) to[out=-50,in=140] % WRIST
+    (W1) to[out=-40,in=160]
+    (W2);
+  
+  % FOLDS
+  \draw[very thin] (T5)++(-80:0.3) to[out=40,in=180]++ (25:0.45);
+  \draw[very thin] (I1)++(180:0.2) to[out=-160,in=100]++ (-130:0.6);
+  \draw[very thin] (I1)++(155:1.3) to[out=-160,in=90]++ (-135:0.55);
+  \draw[very thin] (M4)++(140:0.1) to[out=110,in=-140]++ (80:0.6);
+  \draw[very thin] (M3)++(-5:0.6) to[out=100,in=-130]++ (80:0.5);
+  \draw[very thin] (M5)++(-140:0.1) to[out=-20,in=90]++ (-54:0.8); % RING
+  \draw[very thin] (R6) to[out=160,in=10]++ (180:0.2);
+  \draw[very thin] (R3)++(155:0.5) to[out=120,in=-100]++ (100:0.2);
+  \draw[very thin] (P2)++(140:0.1) to[out=95,in=-110]++ (80:0.4);
+  %\draw[very thin] (P1)++( 10:0.04) to[out=95,in=-130]++ (70:0.4);
+  \draw[very thin] (I5)++(-40:0.45) to[out=-70,in=90]++ (-70:1.7);    % PALM
+  \draw[very thin] (P3)++(-155:0.05) to[out=-120,in=40]++ (-130:0.2); % PALM
+  \draw[very thin] (W2)++(80:1.3) to[out=-180,in=-50]++ (160:1.2); % PALM
+  
+  % VECTORS
+  \draw[thick vector,mypurple]
+    (O) --++ (85:3.4)
+    node[above,scale=1.5] {${\color{myblue}\vb{a}} \times {\color{myred}\vb{b}}$};
+  \draw[thick vector,myblue]
+    (O) --++ (145:3.7) coordinate (A)
+    node[above=2,left=-7,scale=1.5] {$\vb{a}$};
+  \draw[thick vector,myred]
+    (O) --++ (172:3.7) coordinate (B)
+    node[above=4,left=-5,scale=1.5] {$\vb{b}$};
+  \draw pic[->,"\huge$\theta$",draw=black,thick,angle radius=35,angle eccentricity=1.24] {angle = A--O--B};
+  
+  % HELP LINES
+%  \foreach \i in {0,...,4}{
+%    \draw[very thin,red!10] (-4.5, \i) -- (4, \i);
+%    \draw[very thin,red!10] (-4.5,-\i) -- (4,-\i);
+%    \draw[very thin,red!10] (\i,-4) -- (\i,4);
+%    \draw[very thin,red!10] (-\i,-4) -- (-\i,4);
+%  }
+%  \node[blue,scale=0.4] at (T1) {T1};
+%  \node[blue,scale=0.4] at (T2) {T2};
+%  \node[blue,scale=0.4] at (T3) {T3};
+%  \node[blue,scale=0.4] at (T4) {T4};
+%  \node[blue,scale=0.4] at (T5) {T5};
+%  \node[blue,scale=0.4] at (T6) {T6};
+%  \node[blue,scale=0.4] at (T7) {T7};
+%  \node[blue,scale=0.4] at (I1) {I1};
+%  \node[blue,scale=0.4] at (I2) {I2};
+%  \node[blue,scale=0.4] at (I3) {I3};
+%  \node[blue,scale=0.4] at (I4) {I4};
+%  \node[blue,scale=0.4] at (I5) {I5};
+%  \node[blue,scale=0.4] at (M1) {M1};
+%  \node[blue,scale=0.4] at (M2) {M2};
+%  \node[blue,scale=0.4] at (M3) {M3};
+%  \node[blue,scale=0.4] at (M4) {M4};
+%  \node[blue,scale=0.4] at (M5) {M5};
+%  \node[blue,scale=0.4] at (R1) {R1};
+%  \node[blue,scale=0.4] at (R2) {R2};
+%  \node[blue,scale=0.4] at (R3) {R3};
+%  \node[blue,scale=0.4] at (R4) {R4};
+%  \node[blue,scale=0.4] at (R5) {R5};
+%  \node[blue,scale=0.4] at (R6) {R6};
+%  \node[blue,scale=0.4] at (R7) {R7};
+%  \node[blue,scale=0.4] at (P1) {P1};
+%  \node[blue,scale=0.4] at (P2) {P2};
+%  \node[blue,scale=0.4] at (P3) {P3};
+%  %\node[blue,scale=0.4] at (P4) {P4};
+%  \node[blue,scale=0.4] at (W1) {W1};
+%  \node[blue,scale=0.4] at (W2) {W2};
+  
+\end{tikzpicture}
+\caption{Illustration of the angle $\theta$ between vectors $\vb{b}$ and $\vb{a}$.}
+\end{figure}
+
+% =========================================================================
+\section{Operations With Vectors}
+% =========================================================================
+
+\subsection{Vector Addition and Subtraction}
+
+Given two vectors $\vec{u}$ and $\vec{v}$, their sum $\vec{u} + \vec{v}$ is obtained by placing the tail of $\vec{v}$ at the head of $\vec{u}$ and drawing a vector from the tail of $\vec{u}$ to the head of $\vec{v}$. Geometrically, we can use the polygon method or the parallelogram method.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[->, very thick, blue] (0,0) -- (3,1) node[midway, below] {$\vec{u}$};
+\draw[->, very thick, red] (3,1) -- (4,4) node[midway, right] {$\vec{v}$};
+\draw[->, very thick, green!50!black] (0,0) -- (4,4) node[midway, above] {$\vec{u} + \vec{v}$};
+\end{tikzpicture}
+\caption{Vector addition using the polygon method.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+% draw a plane with two vectors in different directions to be added 
+\draw[->, very thick, blue] (0,0) -- (3,1) node[midway, above] {$\vec{u}$};
+\draw[->, very thick, red] (0,0) -- (1,3) node[midway, left] {$\vec{v}$};
+\draw[->, thick, dashed, red] (3,1) -- (4,4) node[midway, right] {$\vec{v}$};
+\draw[->, thick, dashed, blue] (1,3) -- (4,4) node[midway, above] {$\vec{u}$};
+\draw[->, very thick, green!50!black] (0,0) -- (4,4) node[midway, above] {$\vec{u} + \vec{v}$};
+\end{tikzpicture}
+\caption{Vector addition using the parallelogram method.}
+\end{figure}
+
+Algebraically, the operation is performed component by component, which can also be written with column vectors. In $\mathbb{R}^2$:
+\begin{equation}
+\vec{u} \pm \vec{v} = \begin{pmatrix} u_x \\ u_y \end{pmatrix} \pm \begin{pmatrix} v_x \\ v_y \end{pmatrix} = \begin{pmatrix} u_x \pm v_x \\ u_y \pm v_y \end{pmatrix}
+\end{equation}
+and in $\mathbb{R}^3$:
+\begin{equation}
+\vec{u} \pm \vec{v} = \begin{bmatrix} u_x \\ u_y \\ u_z \end{bmatrix} \pm \begin{bmatrix} v_x \\ v_y \\ v_z \end{bmatrix} = \begin{bmatrix} u_x \pm v_x \\ u_y \pm v_y \\ u_z \pm v_z \end{bmatrix}
+\end{equation}
+
+\noindent \textbf{Remark} \textit{The same component-wise principle holds in $\mathbb{R}^2$ and $\mathbb{R}^3$, and it respects the geometric interpretation of vectors as directed quantities in space.}
+
+% TWO VECTORS SUM
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at ( -3:2.1);
+  \coordinate (B) at ( 55:1.4);
+  \coordinate (A+B) at ($(A)+(B)$);
+  
+  \draw[vector,thin arrow,red!40] (B) -- (A+B) node[midway,above] {$\vb{a}$};
+  \draw[vector,thin arrow,blue!40] (A) -- (A+B) node[midway,below right=-2] {$\vb{b}$};
+  
+  \draw[vector,myred] (O) -- (A) node[midway,below] {$\vb{a}$};
+  \draw[vector,myblue] (O) -- (B) node[midway,above left=-2] {$\vb{b}$};
+  \draw[vector,mypurple] (O) -- (A+B) node[above right=-3] {$\vb{a}+\vb{b}$};
+\end{tikzpicture}
+\caption{Graphical representation of the sum of two vectors $\vb{a}$ and $\vb{b}$ using the parallelogram method.}
+\end{figure}
+
+% VECTORS
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at ( -5:2.1);
+  \coordinate (B) at ( 55:1.4);
+  \coordinate (C) at (130:1.2);
+  \coordinate (D) at (210:2.0);
+  \draw[vector,myred] (O) -- (A) node[right=-2] {$\vb{a}$};
+  \draw[vector,myblue] (O) -- (B) node[above right=-3] {$\vb{b}$};
+  \draw[vector,green!50!black] (O) -- (C) node[above left=-3] {$\vb{c}$};
+  \draw[vector,orange!90!black] (O) -- (D) node[left=-1] {$\vb{d}$};
+\end{tikzpicture}
+\caption{Graphical representation of multiple vectors $\vb{a}$, $\vb{b}$, $\vb{c}$, and $\vb{d}$ originating from a common point.}
+\end{figure}
+
+
+% VECTOR SUM
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[line cap=round]
+  \draw[vector,myred] (O) -- (A) node[below left=0] {$\vb{a}$};
+  \draw[vector,myblue] (A) --++ (B) node[below right=-3] {$\vb{b}$};
+  \draw[vector,green!50!black] (A)++(B) --++ (C) node[above=1,right=2] {$\vb{c}$};
+  \draw[vector,orange!90!black] (A)++(B)++(C) --++ (D) node[above=2] {$\vb{d}$};
+  \draw[vector,<-,blue!50!black] (A)++(B)++(C)++(D) -- (O)
+    node[midway,left=1,scale=0.9] {$\vb{a}+\vb{b}+\vb{c}+\vb{d}$};
+\end{tikzpicture}
+\caption{Graphical representation of the sum of multiple vectors $\vb{a}$, $\vb{b}$, $\vb{c}$, and $\vb{d}$ using the head-to-tail method.}
+\end{figure}
+
+\subsection{Vector Multiplication}
+
+Vectors can be multiplied in two primary ways: the \textbf{dot product} (scalar product) and the \textbf{cross product} (vector product). The dot product results in a scalar quantity, representing the projection of one vector onto another, while the cross product results in a vector orthogonal to the plane formed by the two original vectors. Both operations are fundamental in biomechanics for analyzing forces, moments, and other vector quantities.
+
+\noindent \textbf{A Note on Formalism Notation (Vector Multiplication)} \\
+
+By convention, the scalar (dot) product of two vectors $\vec{u}$ and $\vec{v}$ is denoted as $\vec{u} \cdot \vec{v}$.
+
+On the other hand, the vector (cross) product of two vectors $\vec{u}$ and $\vec{v}$ is denoted as $\vec{u} \times \vec{v}$, resulting in a vector that is perpendicular to both $\vec{u}$ and $\vec{v}$, with its magnitude equal to the area of the parallelogram spanned by the two vectors.
+
+So, \textbf{do not confuse to use the correct notation} $\cdot$ versus $\times$, as they represent fundamentally different operations: the dot product yields a scalar, while the cross product yields a vector.
+
+\subsection{Scalar Multiplication}
+
+The scalar multiplication of two vectors does not result in a new vector; instead, it results in a number (scalar quantity) that represents the magnitude of one vector projected onto the other. This operation is also known as the dot product and is mathematically expressed as:
+
+\begin{equation}
+\vec{u} \cdot \vec{v} = \|\vec{u}\| \|\vec{v}\| \cos\theta
+\end{equation}
+where $\theta$ is the angle between the vectors.
+
+It can also be done by summing the products of the corresponding components of the vectors in a Cartesian coordinate system:
+\begin{equation}
+\vec{u} \cdot \vec{v} = u_x v_x + u_y v_y + u_z v_z
+\end{equation}
+
+\begin{itemize}
+\item The dot product is commutative: $\vec{u} \cdot \vec{v} = \vec{v} \cdot \vec{u}$.
+\item The dot product of a vector with itself gives the square of its magnitude: $\vec{u} \cdot \vec{u} = \|\vec{u}\|^2$.
+\item The dot product is distributive over vector addition: $\vec{u} \cdot (\vec{v} + \vec{w}) = \vec{u} \cdot \vec{v} + \vec{u} \cdot \vec{w}$.
+\item The dot product of orthogonal vectors is zero: if $\vec{u} \perp \vec{v}$, then $\vec{u} \cdot \vec{v} = 0$.
+\item If parallels, the dot product is equal to the product of their magnitudes: if $\vec{u} \parallel \vec{v}$, then $\vec{u} \cdot \vec{v} = \|\vec{u}\| \|\vec{v}\|$.
+\item If anti-parallels (in opposite directions), the dot product is equal to the negative product of their magnitudes: if $\vec{u} \parallel -\vec{v}$, then $\vec{u} \cdot \vec{v} = -\|\vec{u}\| \|\vec{v}\|$.
+\end{itemize}
+
+\noindent \textbf{Note:} \textit{Properties of unit vectors.}
+
+The unit vector is a vector with a magnitude of one, often used to indicate direction without regard to magnitude, as illustrated before. It is commonly denoted with a hat symbol, such as $\hat{u}$ for the unit vector in the direction of $\vec{u}$. They have additive and scalar multiplication properties similar to regular vectors, but their magnitude remains fixed at one.
+
+\begin{itemize}
+\item The magnitude of a unit vector is always one: $\|\hat{u}\| = 1$.
+\item The dot product of two unit vectors gives the cosine of the angle between them: if $\|\vec{u}\| = \|\vec{v}\| = 1$, then $\vec{u} \cdot \vec{v} = \cos\theta$.
+\item The cross product of two unit vectors gives a vector perpendicular to both, with magnitude equal to the sine of the angle between them: if $\|\vec{u}\| = \|\vec{v}\| = 1$, then $\|\vec{u} \times \vec{v}\| = \sin\theta$.
+\item If $\hat{i} = \hat{i}$, $\hat{j} = \hat{j}$, and $\hat{k} = \hat{k}$ are the standard unit vectors along the $x$, $y$, and $z$ axes respectively, then they satisfy the following properties:
+\begin{itemize}
+\item $\hat{i} \cdot \hat{i} = \hat{j} \cdot \hat{j} = \hat{k} \cdot \hat{k} = 1$.
+\item $\hat{i} \cdot \hat{j} = \hat{i} \cdot \hat{k} = \hat{j} \cdot \hat{k} = 0$.
+\item $\hat{i} \times \hat{j} = \hat{k}$, $\hat{j} \times \hat{k} = \hat{i}$, $\hat{k} \times \hat{i} = \hat{j}$.
+\item $\hat{j} \times \hat{i} = -\hat{k}$, $\hat{k} \times \hat{j} = -\hat{i}$, $\hat{i} \times \hat{k} = -\hat{j}$.
+\end{itemize}
+\item For the multiplication of $\hat i \cdot \hat j = \hat j \cdot \hat k = \hat k \cdot \hat i = 0$, and $\hat i \cdot \hat i = \hat j \cdot \hat j = \hat k \cdot \hat k = 1$.
+\end{itemize}
+
+Scalar multiplication is used in biomechanics to adjust the magnitude of forces, velocities, or other vector quantities while preserving their line of action. \textbf{It allows us to model scenarios where the intensity of a force or motion changes, such as increasing muscle strength or varying external loads on the body.}
+
+\subsection{Cross (Vector) Product}
+
+In $\mathbb{R}^3$, the \textbf{cross product} is a binary operation on two vectors that produces a third vector $\vec{w} = \vec{u} \times \vec{v}$. Unlike the dot product, it preserves directional information, which makes it essential to describe rotational quantities such as joint torque (moment of force) and angular momentum.
+
+\vspace{0.5em}
+\noindent \textbf{Definition (Cross Product)} \\
+
+The cross product $\vec{u} \times \vec{v}$ is a resultant vector to both $\vec{u}$ and $\vec{v}$, and its orientation is determined by the right-hand rule.
+
+The cross product can represent phenomena in the nature, such as the torque generated by a force applied at a distance from a pivot point, the angular momentum of a rotating body, and the magnetic force on a moving charged particle.
+
+\noindent \textbf{Properties:} \\
+
+The multiplication of a vector by another vector using the cross product is \textit{anti-commutative}, meaning that swapping the order of the vectors changes the sign of the resulting vector. It can be done, considering the $\mathbb{R}^3$ coordinate system and the right-hand rule by an equation envolving sine and cosine of the angle between them; or, as the determinant of a $3 \times 3$ matrix formed by the unit vectors and the components of the vectors, as follows:
+
+\textit{By the formula:}
+
+The formula for the \textbf{cross product} of two vectors $\mathbf{u} = (u_1, u_2, u_3)$ and $\mathbf{v} = (v_1, v_2, v_3)$ in $\mathbb{R}^3$ results in a third vector in $\mathbb{R}^3$, orthogonal to both:
+
+\begin{equation}
+  \mathbf{u} \times \mathbf{v} = (u_2 v_3 - u_3 v_2,\; u_3 v_1 - u_1 v_3,\; u_1 v_2 - u_2 v_1)
+\end{equation}
+
+It can also be written in the standard basis $\{\mathbf{i}, \mathbf{j}, \mathbf{k}\}$ or computed as a symbolic $3 \times 3$ determinant:
+
+\begin{equation}
+  \mathbf{u} \times \mathbf{v} =
+  \begin{vmatrix}
+    \mathbf{i} & \mathbf{j} & \mathbf{k} \\
+    u_1 & u_2 & u_3 \\
+    v_1 & v_2 & v_3
+  \end{vmatrix}
+\end{equation}
+\begin{equation}
+  \mathbf{u} \times \mathbf{v} = \det \begin{bmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \end{bmatrix} = (u_2 v_3 - u_3 v_2)\mathbf{i} - (u_1 v_3 - u_3 v_1)\mathbf{j} + (u_1 v_2 - u_2 v_1)\mathbf{k}
+\end{equation}
+
+\noindent \textbf{Quick details}
+
+\begin{itemize}
+    \item \textbf{x-component:} $u_2 v_3 - u_3 v_2$
+    \item \textbf{y-component:} $u_3 v_1 - u_1 v_3$ (equivalent to $-(u_1 v_3 - u_3 v_1)$)
+    \item \textbf{z-component:} $u_1 v_2 - u_2 v_1$
+    \item \textbf{Order matters:} $\mathbf{u} \times \mathbf{v} = -(\mathbf{v} \times \mathbf{u})$.
+    \item \textbf{Magnitude:} $\|\mathbf{u} \times \mathbf{v}\| = \|\mathbf{u}\|\|\mathbf{v}\|\sin\theta$, where $\theta$ is the angle between $\mathbf{u}$ and $\mathbf{v}$ (corresponds to the area of the parallelogram formed by them).
+\end{itemize}
+
+\noindent \textit{Its direction is given by the \textbf{Right-Hand Rule}: curling the fingers of the right hand from $\vec{u}$ toward $\vec{v}$ through the smallest angle $\theta$ makes the extended thumb point in the direction of $\vec{u} \times \vec{v}$.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15, >=Stealth]
+    % Origin and vectors in oblique 3D projection
+    \coordinate (O) at (0,0);
+    \coordinate (U) at (-1.5,-0.9);
+    \coordinate (V) at (3.2,0);
+    \coordinate (UV) at (1.7,-0.9); % U + V for parallelogram
+    \coordinate (W) at (0,2.7);     % Cross product u x v
+    \coordinate (Wneg) at (0,-2.3); % Opposite cross product v x u
+
+    % Shaded parallelogram spanned by u and v
+    \fill[blue!10] (O) -- (U) -- (UV) -- (V) -- cycle;
+    \draw[dashed, gray] (U) -- (UV) -- (V);
+
+    % Angle theta between u and v
+    \draw[green!50!black, thick] (-0.65,-0.39) arc (211:360:0.75);
+    \node[green!50!black] at (0.1,-0.55) {$\theta$};
+
+    % Right-angle markers with u x v
+    \draw[gray] (0,0.28) -- (0.28,0.28) -- (0.28,0);
+    \draw[gray] (0,0.28) -- (-0.24,0.14) -- (-0.24,-0.14);
+
+    % Vectors u, v, u x v, and v x u
+    \draw[->, very thick, blue] (O) -- (U) node[left] {$\vec{u}$};
+    \draw[->, very thick, red] (O) -- (V) node[right] {$\vec{v}$};
+    \draw[->, very thick, green!50!black] (O) -- (W) node[above] {$\vec{u} \times \vec{v}$};
+    \draw[->, thick, dashed, orange] (O) -- (Wneg) node[below] {$\vec{v} \times \vec{u} = -(\vec{u} \times \vec{v})$};
+
+    % Area label
+    \node[gray!80!black, font=\small] at (0.85,-0.45) {$\mathrm{Area} = \|\vec{u} \times \vec{v}\|$};
+
+    % Origin point
+    \fill[black] (O) circle (2pt);
+\end{tikzpicture}
+\caption{Geometric interpretation of the cross product.}
+\end{figure}
+
+\noindent \textbf{Theorem (Algebraic Laws of the Cross Product)} \\
+\textit{For any vectors $\vec{u}, \vec{v}, \vec{w} \in \mathbb{R}^3$ and any scalar $\kappa \in \mathbb{R}$, the following properties hold:}
+
+\begin{itemize}
+    \item \textit{\textbf{Anticommutativity (skew-symmetry):}}
+    \begin{equation}
+    \vec{u} \times \vec{v} = -(\vec{v} \times \vec{u})
+    \end{equation}
+    \item \textit{\textbf{Distributivity over vector addition:}}
+    \begin{equation}
+    \vec{u} \times (\vec{v} + \vec{w}) = (\vec{u} \times \vec{v}) + (\vec{u} \times \vec{w})
+    \end{equation}
+    \item \textit{\textbf{Scalar compatibility:}}
+    \begin{equation}
+    (\kappa \cdot \vec{u}) \times \vec{v} = \vec{u} \times (\kappa \cdot \vec{v}) = \kappa \cdot (\vec{u} \times \vec{v})
+    \end{equation}
+    \item \textit{\textbf{Non-associativity (Jacobi identity):} in general, $(\vec{u} \times \vec{v}) \times \vec{w} \neq \vec{u} \times (\vec{v} \times \vec{w})$. Instead, the cross product satisfies:}
+    \begin{equation}
+    \vec{u} \times (\vec{v} \times \vec{w}) + \vec{v} \times (\vec{w} \times \vec{u}) + \vec{w} \times (\vec{u} \times \vec{v}) = \vec{0}
+    \end{equation}
+\end{itemize}
+
+\noindent \textbf{Corollary (Orthogonality)} \\
+\textit{The vector $\vec{u} \times \vec{v}$ is orthogonal to both $\vec{u}$ and $\vec{v}$, that is, $(\vec{u} \times \vec{v}) \cdot \vec{u} = 0$ and $(\vec{u} \times \vec{v}) \cdot \vec{v} = 0$.}
+
+\vspace{0.5em}
+\noindent \textbf{Corollary (Collinearity Criterion)} \\
+\textit{Two non-zero vectors $\vec{u}$ and $\vec{v}$ are parallel ($\theta = 0^{\circ}$ or $\theta = 180^{\circ}$) if and only if $\vec{u} \times \vec{v} = \vec{0}$. In particular, $\vec{u} \times \vec{u} = \vec{0}$ for any $\vec{u} \in \mathbb{R}^3$.}
+
+\vspace{0.5em}
+\noindent \textbf{Corollary (Maximum Magnitude)} \\
+\textit{The magnitude $\|\vec{u} \times \vec{v}\|$ reaches its maximum value, $\|\vec{u}\| \cdot \|\vec{v}\|$, when $\vec{u} \perp \vec{v}$ ($\theta = 90^{\circ}$).}
+
+\vspace{0.5em}
+\noindent \textbf{Corollary (Right-Handed Orthonormal Basis)} \\
+\textit{For the canonical basis $\{\hat{\imath}, \hat{\jmath}, \hat{k}\}$ of $\mathbb{R}^3$, cyclic permutations yield positive unit vectors, while anti-cyclic permutations yield negative ones:}
+\begin{equation}
+\hat{\imath} \times \hat{\jmath} = \hat{k}, \qquad \hat{\jmath} \times \hat{k} = \hat{\imath}, \qquad \hat{k} \times \hat{\imath} = \hat{\jmath}
+\end{equation}
+\begin{equation}
+\hat{\jmath} \times \hat{\imath} = -\hat{k}, \qquad \hat{k} \times \hat{\jmath} = -\hat{\imath}, \qquad \hat{\imath} \times \hat{k} = -\hat{\jmath}
+\end{equation}
+
+\noindent \textbf{Remark} \textit{The cross product of unit vectors also have important properties to know.}
+
+For the canonical basis $\{\hat{\imath}, \hat{\jmath}, \hat{k}\}$ of $\mathbb{R}^3$, the cross product satisfies:
+
+\begin{itemize}
+\item $\hat i \times \hat i = \hat j \times \hat j = \hat k \times \hat k = 0$
+\item $\hat i \times \hat j = \hat k$
+\item $\hat j \times \hat k = \hat i$
+\item $\hat k \times \hat i = \hat j$
+\item $\vec u \times \vec v = (u_x \hat i + u_y \hat j + u_z \hat k) \times (v_x \hat i + v_y \hat j + v_z \hat k) = (u_y v_z - u_z v_y) \hat i + (u_z v_x - u_x v_z) \hat j + (u_x v_y - u_y v_x) \hat k$
+\item $\vec u \times \vec v = - (\vec v \times \vec u)$ (anti-commutativity)
+\item $\vec u \times (\vec v + \vec w) = \vec u \times \vec v + \vec u \times \vec w$ (distributivity)
+\end{itemize}
+
+\subsection{Scalar Triple Product and Coplanarity}
+
+\noindent \textbf{Definition (Scalar Triple Product)} \\
+\textit{For three vectors $\vec{u}$, $\vec{v}$, and $\vec{w}$ in $\mathbb{R}^3$, the scalar triple product is the determinant of the matrix having these vectors as columns:}
+\begin{equation}
+\vec{u} \cdot (\vec{v} \times \vec{w}) = \det\begin{pmatrix} u_x & v_x & w_x \\ u_y & v_y & w_y \\ u_z & v_z & w_z \end{pmatrix}
+\end{equation}
+
+Its absolute value gives the volume of the parallelepiped defined by the three vectors, while its sign indicates their orientation with respect to the right-hand rule. \textbf{This is important when analyzing forces and motions in three-dimensional biomechanics, as it allows us to understand the spatial relationships between different vector quantities acting on the human body.}
+
+\vspace{0.5em}
+\noindent \textbf{Corollary (Coplanarity Criterion)} \\
+\textit{Three vectors are coplanar, that is, they lie within the same plane, if and only if}
+\begin{equation}
+\vec{u} \cdot (\vec{v} \times \vec{w}) = 0
+\end{equation}
+
+\noindent \textbf{Remark} \textit{In $\mathbb{R}^2$, any set of vectors is inherently coplanar. In $\mathbb{R}^3$, a set of vectors is coplanar only if the scalar triple product of every three of them is zero.}
+
+\begin{figure}[H]
+\centering
+  \begin{tikzpicture}[scale=1.2, >=Stealth]
+    \fill[blue!5] (0,0) rectangle (3,3);
+    % draw the retangular plane with a perspective of 60 degrees
+    \draw[thick, gray!80] (0,0) -- (3,0);
+    \draw[thick, gray!80] (0,0) -- (0,3);
+    \draw[thick, gray!80] (3,0) -- (3,3);
+    \draw[thick, gray!80] (0,3) -- (3,3);
+    % draw the vectors within the plane
+    \draw[->, very thick, blue] (0,0) -- (2,1) node[right] {$\vec{u}$};
+    \draw[->, very thick, red] (0,0) -- (1,2) node[above] {$\vec{v}$};
+    \draw[->, very thick, green!50!black] (0,0) -- (2,2) node[above right] {$\vec{w}$};
+    % draw the unit vectors for reference aligned with the vectors in the plane with k inside the plane perpendicular to i and j
+    \draw[->, thick, orange] (0,0) -- (1,0) node[above right] {$\hat{\imath}$};
+    \draw[->, thick, orange] (0,0) -- (0,1) node[above right] {$\hat{\jmath}$};
+    \draw[->, thick, orange] (0,0) -- (0,0,1) node[left] {$\hat{k}$};
+    % draw the name of the plane as a greek letter in the corner of the plane
+    \node[blue] at (0.3,2.7) {$\pi$};
+  \end{tikzpicture}
+\caption{Coplanar vectors $\vec{u}$, $\vec{v}$, and $\vec{w}$ lying within the same plane $\pi$.}
+\end{figure}
+
+\noindent \textbf{Example (Non-Coplanar Vectors).}
+
+\begin{figure}[H]
+\centering
+  \begin{tikzpicture}[
+    line cap=round,
+    line join=round,
+    plane/.style={thick, black},
+    hidden/.style={thick, black, dashed},
+    vector/.style={->, >=Stealth, very thick, black}
+  ]
+
+    % --- Coordenadas do plano horizontal \pi ---
+    \coordinate (A) at (0, 0);       % Canto inferior esquerdo
+    \coordinate (B) at (2.4, 0);     % Base frontal do plano inclinado
+    \coordinate (C) at (5.2, 0);     % Canto inferior direito
+    \coordinate (G) at (2.2, 2.2);   % Canto superior esquerdo (atrás)
+    \coordinate (H) at (7.4, 2.2);   % Canto superior direito
+
+    % --- Coordenadas do plano inclinado (B - D - E - F) ---
+    \coordinate (D) at (1.2, 1.2);   % Interseção na borda esquerda de \pi
+    \coordinate (E) at (2.6, 3.9);   % Vértice superior (pico)
+    \coordinate (F) at (3.8, 2.7);   % Vértice direito do plano inclinado
+
+    % --- Origem comum dos vetores (sobre o segmento BD) ---
+    \coordinate (O) at ($(B)!0.5!(D)$);
+
+    % --- Pontas dos vetores ---
+    \coordinate (W) at (2.65, 2.95);
+    \coordinate (U) at (5.6, 1.65);
+    \coordinate (V) at (5.3, 0.35);
+
+    % --- Caminhos auxiliares para calcular interseções exatas ---
+    \path[name path=bordaBF] (B) -- (F);
+    \path[name path=bordaGH] (G) -- (H);
+    \path[name path=vetU]    (O) -- (U);
+    \path[name path=vetV]    (O) -- (V);
+
+    \path[name intersections={of=bordaBF and bordaGH, by=Igh}];
+    \path[name intersections={of=bordaBF and vetU,    by=Iu}];
+    \path[name intersections={of=bordaBF and vetV,    by=Iv}];
+
+    \fill[blue!8] (A) -- (C) -- (H) -- (G) -- (D) -- cycle;
+    % --- Desenho do plano horizontal \pi ---
+    \draw[plane]  (A) -- (C) -- (H) -- (Igh);
+    \draw[hidden] (Igh) -- (G) -- (D);
+    \draw[plane]  (D) -- (A);
+
+    % --- Desenho do plano inclinado ---
+    \fill[orange!15, fill opacity=0.7] (B) -- (D) -- (E) -- (F) -- cycle;
+    \draw[plane] (B) -- (D) -- (E) -- (F) -- cycle;
+
+    % --- Vetor w (inteiramente visível no plano inclinado) ---
+    \draw[vector, blue] (O) -- (W) node[pos=0.82, left=3pt] {$\vec{w}$};
+
+    % --- Vetor u (tracejado atrás do plano inclinado, contínuo depois) ---
+    \draw[hidden, red] (O) -- (Iu);
+    \draw[vector, red] (Iu) -- (U) node[pos=0.35, above=2pt] {$\vec{u}$};
+
+    % --- Vetor v (tracejado atrás do plano inclinado, contínuo depois) ---
+    \draw[hidden, green!50!black] (O) -- (Iv);
+    \draw[vector, green!50!black] (Iv) -- (V) node[pos=0.35, above=2pt] {$\vec{v}$};
+
+    % --- Ponto de origem O e rótulo do plano \pi ---
+    \fill (O) circle (2.2pt);
+    \node at (6.3, 1.85) {$\pi$};
+
+  \end{tikzpicture}
+\caption{Three non-coplanar vectors $\vec{u}$, $\vec{v}$, and $\vec{w}$.}
+\end{figure}
+
+\noindent \textbf{Example (Coplanar Vectors).}
+
+\begin{figure}[H]
+\centering
+  \begin{tikzpicture}[
+    line cap=round,
+    line join=round,
+    plane/.style={thick, black},
+    hidden/.style={thick, black, dashed},
+    vector/.style={->, >=Stealth, very thick, black}
+  ]
+
+    % --- Coordenadas do plano horizontal \pi ---
+    \coordinate (A) at (0, 0);       % Canto inferior esquerdo
+    \coordinate (B) at (2.4, 0);     % Base frontal do plano inclinado
+    \coordinate (C) at (5.4, 0);     % Canto inferior direito
+    \coordinate (G) at (2.2, 2.2);   % Canto superior esquerdo (atrás)
+    \coordinate (H) at (7.6, 2.2);   % Canto superior direito
+
+    % --- Coordenadas do plano inclinado \alpha (B - D - E - F) ---
+    \coordinate (D) at (1.2, 1.2);   % Interseção na borda esquerda de \pi
+    \coordinate (E) at (2.6, 3.9);   % Vértice superior (pico)
+    \coordinate (F) at (3.8, 2.7);   % Vértice direito do plano inclinado
+
+    % --- Origem comum dos vetores (sobre a interseção BD) ---
+    \coordinate (O) at ($(B)!0.5!(D)$);
+
+    % --- Pontas dos vetores (todos coplanares em \pi) ---
+    \coordinate (W) at (4.8, 1.9);
+    \coordinate (U) at (6.0, 1.15);
+    \coordinate (V) at (5.1, 0.35);
+
+    % --- Caminhos auxiliares para calcular interseções exatas ---
+    \path[name path=bordaBF] (B) -- (F);
+    \path[name path=bordaGH] (G) -- (H);
+    \path[name path=vetW]    (O) -- (W);
+    \path[name path=vetU]    (O) -- (U);
+    \path[name path=vetV]    (O) -- (V);
+
+    \path[name intersections={of=bordaBF and bordaGH, by=Igh}];
+    \path[name intersections={of=bordaBF and vetW,    by=Iw}];
+    \path[name intersections={of=bordaBF and vetU,    by=Iu}];
+    \path[name intersections={of=bordaBF and vetV,    by=Iv}];
+
+    \fill[blue!8] (A) -- (C) -- (H) -- (G) -- (D) -- cycle;
+    % --- Desenho do plano horizontal \pi ---
+    \draw[plane]  (A) -- (C) -- (H) -- (Igh);
+    \draw[hidden] (Igh) -- (G) -- (D);
+    \draw[plane]  (D) -- (A);
+
+    % --- Desenho do plano inclinado \alpha ---
+    \fill[orange!15, fill opacity=0.7] (B) -- (D) -- (E) -- (F) -- cycle;
+    \draw[plane] (B) -- (D) -- (E) -- (F) -- cycle;
+
+    % --- Vetor w (no plano \pi: tracejado atrás do plano inclinado, contínuo depois) ---
+    \draw[hidden, blue] (O) -- (Iw);
+    \draw[vector, blue] (Iw) -- (W) node[pos=0.55, above=2pt] {$\vec{w}$};
+
+    % --- Vetor u (no plano \pi) ---
+    \draw[hidden, red] (O) -- (Iu);
+    \draw[vector, red] (Iu) -- (U) node[pos=0.55, above=2pt] {$\vec{u}$};
+
+    % --- Vetor v (no plano \pi) ---
+    \draw[hidden, green!50!black] (O) -- (Iv);
+    \draw[vector, green!50!black] (Iv) -- (V) node[pos=0.55, below=2pt] {$\vec{v}$};
+
+    % --- Ponto de origem O e rótulos dos planos ---
+    \fill (O) circle (2.2pt);
+    \node at (6.8, 1.85) {$\pi$};
+    \node at (2.55, 3.25) {$\alpha$};
+
+  \end{tikzpicture}
+\caption{Three coplanar vectors $\vec{u}$, $\vec{v}$, and $\vec{w}$ lying in the plane $\pi$.}
+\end{figure}
+
+Matricially, coplanar vectors can be written as columns with respect to a basis $\{\hat{\imath}, \hat{\jmath}\}$ of the plane $\pi$, with a null third row:
+\begin{equation}
+\begin{bmatrix}
+u_x & v_x & w_x \\
+u_y & v_y & w_y \\
+0 & 0 & 0
+\end{bmatrix}
+\end{equation}
+
+\subsection{Decomposition of Vectors}
+
+The decomposition of a vector consists of breaking it down into components along specified directions, typically the coordinate axes. Suppose you are walking diagonally across a flat surface. Your movement can be described by a vector $\vec{u}$ pointing in the direction of motion, but you are moving horizontally and vertically on the map at the same time. To analyze the movement in depth, it is useful to decompose $\vec{u}$ into its horizontal and vertical components, $\vec{u}_x$ and $\vec{u}_y$. This shows how much of the movement occurs in each direction and facilitates calculations involving displacement, velocity, and related quantities.
+
+\subsubsection{Decomposition in $\mathbb{R}^2$}
+
+The vector is the sum of its components:
+\begin{equation}
+\vec{u} = \vec{u}_x + \vec{u}_y = u_x\hat{\imath} + u_y\hat{\jmath}
+\end{equation}
+where, for an angle $\theta$ with respect to the horizontal axis:
+\begin{equation}
+u_x = \|\vec{u}\| \cdot \cos\theta, \qquad u_y = \|\vec{u}\| \cdot \sin\theta, \qquad \theta = \arctan\left(\frac{u_y}{u_x}\right)
+\end{equation}
+
+\noindent \textbf{Example.} Let $u_x = 10$ and $u_y = 6$, so that $\vec{u} = 10\hat{\imath} + 6\hat{\jmath}$. The components form a right triangle with the vector as hypotenuse:
+\begin{equation}
+\|\vec{u}\| = \sqrt{10^2 + 6^2} = \sqrt{136} \approx 11.66
+\end{equation}
+\begin{equation}
+\theta = \arctan\left(\frac{6}{10}\right) \approx 30.96^\circ
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[->] (-0.25,0) -- (5.8,0) node[right] {$x$};
 \draw[->] (0,-0.25) -- (0,3.5) node[above] {$y$};
 
-\draw[->, very thick] (0,0) -- (4,3) node[midway, above left] {$\mathbf{v}$};
-\draw[->, very thick, red] (0,0) -- (4,0) node[midway, below] {$\mathbf{v}_x$};
-\draw[->, very thick, red] (0,0) -- (0,3) node[midway, left] {$\mathbf{v}_y$};
+\draw[->, very thick, blue] (0,0) -- (5,3) node[midway, above left] {$\vec{u}$};
+\draw[->, very thick, red] (0,0) -- (5,0) node[midway, below] {$\vec{u}_x$};
+\draw[->, very thick, green!50!black] (0,0) -- (0,3) node[midway, left] {$\vec{u}_y$};
 
-\draw[dashed, gray] (4,0) -- (4,3);
-\draw[dashed, gray] (0,3) -- (4,3);
+\draw[dashed, gray] (5,0) -- (5,3);
+\draw[dashed, gray] (0,3) -- (5,3);
 
-\node[below] at (4,0) {$4$};
-\node[left] at (0,3) {$3$};
+\node[below] at (5,0) {$10$};
+\node[left] at (0,3) {$6$};
 
 % angle of the vector with respect to the horizontal axis
-\draw[->, thick, blue] (0.5,0) arc (0:36.87:0.5);
-\node at (0.7,0.15) {$\theta$};
+\draw[->, thick, orange] (0.8,0) arc (0:30.96:0.8);
+\node[orange] at (1.05,0.27) {$\theta$};
 \end{tikzpicture}
-\caption{Decomposition of a vector $\mathbf{v}$ into its horizontal and vertical components, $\mathbf{v}_x$ and $\mathbf{v}_y$, and the angle $\theta$ with respect to the $x$-axis.}
+\caption{Decomposition of a vector $\vec{u}$ into its components $\vec{u}_x$ and $\vec{u}_y$, and the angle $\theta$ with respect to the $x$-axis.}
 \label{fig:vector_decomposition}
 \end{figure}
 
-Let us suppose you have a vector $\mathbf{v}$ in a two-dimensional plane, with components along the $x$ and $y$ axes denoted by $\mathbf{v}_x$ and $\mathbf{v}_y$, respectively, being $x = 10$ and $y = 6$. In this case, the horizontal component $\mathbf{v}_x$ has a magnitude of $10$ units, while the vertical component $\mathbf{v}_y$ has a magnitude of $6$ units. These components represent the projection of the vector onto the respective axes, capturing the contribution of the vector in each direction. The vector can be expressed as the sum of its components:
-
+Reversing the process verifies the consistency of the calculations:
 \begin{equation}
-\mathbf{v} = \mathbf{v}_x + \mathbf{v}_y = 10\hat{\mathbf{i}} + 6\hat{\mathbf{j}}
+u_x = 11.66 \times \cos 30.96^\circ \approx 10, \qquad u_y = 11.66 \times \sin 30.96^\circ \approx 6
 \end{equation}
 
-The magnitude of the vector $\mathbf{v}$ can be determined using the Pythagorean theorem, given that the components form a right-angled triangle with the vector as the hypotenuse. In this case, the arc tangent of the angle $\theta$ with respect to the horizontal axis gives the direction of the vector relative to the $x$-axis:
+\noindent \textbf{Remark} \textit{Although $30.96^{\circ}$ is close to the notable angle of $30^{\circ}$, rounding it changes the components to approximately $10.10$ and $5.83$. Round only at the end of a calculation.}
 
-% magnitude of the vector
+\subsubsection{Decomposition in $\mathbb{R}^3$}
+
+A three-dimensional vector $\vec{u}$ is represented by its components along the orthogonal axes $x$, $y$, and $z$:
 \begin{equation}
-\lVert \mathbf{v} \rVert = \sqrt{\mathbf{v}_x^2 + \mathbf{v}_y^2} = \sqrt{10^2 + 6^2} = \sqrt{136} \approx 11.66
+\vec{u} = \vec{u}_x + \vec{u}_y + \vec{u}_z = u_x\hat{\imath} + u_y\hat{\jmath} + u_z\hat{k} = \begin{bmatrix} u_x \\ u_y \\ u_z \end{bmatrix}
 \end{equation}
-
-% direction of the vector
+where $\hat{\imath}$, $\hat{\jmath}$, and $\hat{k}$ are the unit vectors along the $x$, $y$, and $z$ axes. Its Euclidean norm and direction cosines $(\cos\alpha, \cos\beta, \cos\gamma)$ relative to the anatomical axes ($x$: mediolateral, $y$: anteroposterior, $z$: longitudinal) are:
 \begin{equation}
-\theta = \arctan\left(\frac{\mathbf{v}_y}{\mathbf{v}_x}\right) = \arctan\left(\frac{6}{10}\right) \approx 30.96^\circ
+\|\vec{u}\| = \sqrt{u_x^2 + u_y^2 + u_z^2}, \qquad \cos\alpha = \frac{u_x}{\|\vec{u}\|}, \quad \cos\beta = \frac{u_y}{\|\vec{u}\|}, \quad \cos\gamma = \frac{u_z}{\|\vec{u}\|}
+\label{eq:vec3d-norm-cosines}
 \end{equation}
+\myequation{Euclidean norm and direction cosines in $\mathbb{R}^3$}
 
-Approximating $30.96^\circ$, we get $\theta \approx 30^\circ$, which is a notable angle in trigonometry. Then, the sine and cosine of this angle can be used to relate the vector components to its magnitude, implying the relationships of 
+Three-dimensional vectors appear in many health science contexts, such as biomechanics, medical imaging, and physiological modeling. They require a little more abstraction and a solid understanding of vector algebra, but we can follow them step by step.
 
-\begin{equation}
-\mathbf{v}_x = \lVert \mathbf{v} \rVert \cos\theta \approx 11.66 \cos 30^\circ \approx 10
-\end{equation}
-\begin{equation}
-\mathbf{v}_y = \lVert \mathbf{v} \rVert \sin\theta \approx 11.66 \sin 30^\circ \approx 6
-\end{equation}
+\subsubsection{Three-Dimensional Load on a Cylindrical Leg Model}
 
-Then, we reverse the process to verify the consistency of our calculations. By using the magnitude of the vector and the angle $\theta$, we can reconstruct the original components $\mathbf{v}_x$ and $\mathbf{v}_y$. This demonstrates the fundamental relationship between a vector's magnitude, direction, and its Cartesian components, highlighting the interplay between trigonometry and vector decomposition in two-dimensional space.
+\noindent \textbf{Definition (Three-Dimensional Load)} \\
+\textit{In \textbf{health sciences}, decomposing vectors is crucial for analyzing forces, velocities, and other quantities acting on the human body. For example, a force applied to the leg at $90^\circ$ to the horizontal can cause fractures or injuries that do not follow the direction of the applied force, such as a longitudinal fracture, which runs along the axis of the bone rather than perpendicular to it. \textbf{Understanding the vector components of such forces helps in predicting injury patterns and designing protective measures or rehabilitation protocols.}}
 
-In \textbf{health sciences}, the decomposition of vectors into their components is crucial for analyzing forces, velocities, and other vector quantities acting on the human body. For example, in biomechanics, a force applied in the leg at $90^\circ$ to the horizontal can cause fractures of injuries not in the same direction as the applied force. It could be a longitudinal fracture, for example, over the length of leg bones, which occurs along the axis of the bone rather than perpendicular to it. \textbf{Understanding the vector components of such forces helps in predicting injury patterns and designing protective measures or rehabilitation protocols.}
-
-\begin{figure}
-  \centering
+\begin{figure}[H]
+\centering
   \begin{tikzpicture}[
     scale=1.15,
     >=Stealth,
@@ -160,10 +1056,10 @@ In \textbf{health sciences}, the decomposition of vectors into their components 
     x={(0.92cm, -0.22cm)},
     y={(0.38cm, 0.35cm)},
     z={(0cm, 1cm)},
-    axis/.style={->, thick, black!75},
-    force/.style={->, ultra thick, red!80!black},
-    comp/.style={->, very thick, blue!75!black},
-    proj/.style={dashed, thin, gray!80}
+    axis/.style={->, thick, gray!75},
+    force/.style={->, ultra thick, red},
+    comp/.style={->, very thick, blue},
+    proj/.style={dashed, thin, blue!50}
   ]
 
     % Parâmetros do cilindro (perna/tíbia)
@@ -171,24 +1067,24 @@ In \textbf{health sciences}, the decomposition of vectors into their components 
     \def\H{4.8}
 
     % 1. Sombra/Base inferior do cilindro
-    \fill[gray!12] (0,0,0) ellipse ({\R} and {0.42*\R});
-    \draw[thick, black!70] (-\R,0,0) arc (180:360:{\R} and {0.42*\R});
-    \draw[dashed, black!45] (\R,0,0) arc (0:180:{\R} and {0.42*\R});
+    \fill[orange!15] (0,0,0) ellipse ({\R} and {0.42*\R});
+    \draw[thick, gray!70] (-\R,0,0) arc (180:360:{\R} and {0.42*\R});
+    \draw[dashed, gray!45] (\R,0,0) arc (0:180:{\R} and {0.42*\R});
 
     % 2. Paredes laterais do cilindro
-    \draw[thick, black!80] (-\R,0,0) -- (-\R,0,\H);
-    \draw[thick, black!80] (\R,0,0) -- (\R,0,\H);
+    \draw[thick, gray!80] (-\R,0,0) -- (-\R,0,\H);
+    \draw[thick, gray!80] (\R,0,0) -- (\R,0,\H);
 
     % 3. Linha de fratura longitudinal propagada (ao longo do eixo z)
-    \draw[very thick, red!75!black, decorate, decoration={zigzag, segment length=5pt, amplitude=1.4pt}]
+    \draw[very thick, orange, decorate, decoration={zigzag, segment length=5pt, amplitude=1.4pt}]
       (0.15, -0.95, 0.4) -- (0.15, -0.95, \H);
-    \node[red!75!black, font=\scriptsize\bfseries, align=left, anchor=west]
+    \node[orange, font=\scriptsize\bfseries, align=left, anchor=west]
       at (\R+0.25, 0, 2.3) {Longitudinal\\fracture plane};
-    \draw[->, thin, red!75!black] (\R+0.2, 0, 2.3) -- (0.22, -0.95, 2.3);
+    \draw[->, thin, orange] (\R+0.2, 0, 2.3) -- (0.22, -0.95, 2.3);
 
     % 4. Topo do cilindro
-    \fill[gray!8] (0,0,\H) ellipse ({\R} and {0.42*\R});
-    \draw[thick, black!80] (0,0,\H) ellipse ({\R} and {0.42*\R});
+    \fill[orange!8] (0,0,\H) ellipse ({\R} and {0.42*\R});
+    \draw[thick, gray!80] (0,0,\H) ellipse ({\R} and {0.42*\R});
 
     % 5. Ponto de aplicação da força (P) no platô tibial/topo
     \coordinate (O) at (0, 0, \H);
@@ -225,13 +1121,1465 @@ In \textbf{health sciences}, the decomposition of vectors into their components 
 
     % 8. Vetor ortogonal (90 graus) radial/hoop stress induzido na parede do cilindro
     \coordinate (Wall) at (\R, 0, 3.3);
-    \draw[->, very thick, orange!85!black] (Wall) -- (\R+1.15, 0, 3.3)
-      node[right, font=\small, align=left] {$\vec{F}_{\perp}$ ($90^\circ$ radial/hoop)\\transverse splitting force};
+    \draw[->, very thick, green!50!black] (Wall) -- (\R+1.15, 0, 3.3)
+      node[right, font=\small, align=left, text=green!50!black] {$\vec{F}_{\perp}$ ($90^\circ$ radial/hoop)\\transverse splitting force};
 
     % Símbolo de ângulo reto (90 graus) entre eixo z e F_perp
-    \draw[thin, black] (\R, 0, 3.3+0.25) -- (\R+0.25, 0, 3.3+0.25) -- (\R+0.25, 0, 3.3);
+    \draw[thin, green!50!black] (\R, 0, 3.3+0.25) -- (\R+0.25, 0, 3.3+0.25) -- (\R+0.25, 0, 3.3);
 
   \end{tikzpicture}
-  \caption{Three-dimensional vector decomposition of an applied load $\vec{F}$ on a cylindrical leg model, illustrating how axial compression ($\vec{F}_z$) and transverse shear components ($\vec{F}_x, \vec{F}_y$) induce an orthogonal ($90^\circ$) hoop/radial splitting stress ($\vec{F}_{\perp}$) leading to a longitudinal fracture.}
-  \label{fig:leg-fracture-3d}
+\caption{Three-dimensional decomposition of an applied load $\vec{F}$ on a cylindrical leg model, illustrating how axial compression ($\vec{F}_z$) and transverse shear components ($\vec{F}_x, \vec{F}_y$) induce an orthogonal ($90^\circ$) hoop/radial splitting stress ($\vec{F}_{\perp}$) leading to a longitudinal fracture.}
+\label{fig:leg-fracture-3d}
 \end{figure}
+
+% =========================================================================
+\section{Linear Combination, Dependency and Basis}
+% =========================================================================
+
+\subsection{Linear Combination of Vectors}
+
+\noindent \textbf{Definition (Linear Combination)} \\
+\textit{A vector $\vec{w}$ is a linear combination of the vectors $\vec{v}_1, \vec{v}_2, \dots, \vec{v}_n$ if it can be expressed as}
+\begin{equation}
+\vec{w} = c_1 \cdot \vec{v}_1 + c_2 \cdot \vec{v}_2 + \dots + c_n \cdot \vec{v}_n
+\end{equation}
+\textit{where $c_1, c_2, \dots, c_n$ are scalar coefficients.}
+
+\vspace{0.5em}
+\noindent \textbf{Remark} \textit{$\vec{w} = \kappa \cdot \vec{v}$, with $\kappa \in \mathbb{R}$, is a linear combination of the single vector $\vec{v}$ and represents a vector parallel to $\vec{v}$ (or the null vector, if $\kappa = 0$). It is simply the special case involving only one vector.}
+
+\subsection{Linear Dependency of Vectors}
+
+\noindent \textbf{Definition (Linear Dependency)} \\
+\textit{A set of vectors $\{\vec{v}_1, \vec{v}_2, \dots, \vec{v}_n\}$ is linearly dependent if there exist scalars $c_1, c_2, \dots, c_n$, not all zero, such that}
+\begin{equation}
+c_1 \cdot \vec{v}_1 + c_2 \cdot \vec{v}_2 + \dots + c_n \cdot \vec{v}_n = \vec{0}
+\end{equation}
+\textit{In other words, at least one of the vectors can be expressed as a linear combination of the others. If no such non-trivial combination exists, the vectors are linearly independent.}
+
+\subsection{Basis and Dimension of a Vector Space}
+
+\noindent \textbf{Definition (Basis and Dimension)} \\
+\textit{A basis $\beta$ of a vector space is a set of linearly independent vectors $\{\vec{v}_1, \vec{v}_2, \dots, \vec{v}_n\}$ such that any vector of the space can be expressed as a linear combination of them. The number of vectors in the basis defines the dimension of the space.}
+
+\vspace{0.5em}
+\noindent \textbf{Example.} Consider the vectors $\vec{u}$, $\vec{v}$, and $\vec{w}$ shown below.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=1.15,
+    >=Stealth,
+    vertice/.style={circle, fill=orange, inner sep=1.5pt},
+    labelVertice/.style={text=orange, font=\normalsize},
+    aresta/.style={thick, gray!70}
+]
+
+    % Coordenadas dos vértices do paralelepípedo (projeção oblíqua)
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (-1.6, -1.0);
+    \coordinate (D) at (3.0, 0);
+    \coordinate (E) at (0, 2.0);
+    
+    \coordinate (C) at (1.4, -1.0);   % B + D
+    \coordinate (F) at (-1.6, 1.0);   % B + E
+    \coordinate (G) at (1.4, 1.0);    % B + D + E
+    \coordinate (H) at (3.0, 2.0);    % D + E
+
+    % Arestas pretas do paralelepípedo
+    \draw[aresta] (B) -- (C) -- (D);
+    \draw[aresta] (B) -- (F) -- (G) -- (C);
+    \draw[aresta] (E) -- (F);
+    \draw[aresta] (E) -- (H) -- (G);
+    \draw[aresta] (D) -- (H);
+
+    % Vetores principais partindo de A
+    \draw[->, very thick, blue] (A) -- (B) node[pos=0.72, above left, xshift=2pt] {$\vec{u}$};
+    \draw[->, very thick, red] (A) -- (D) node[pos=0.82, above] {$\vec{v}$};
+    \draw[->, very thick, green!50!black] (A) -- (E) node[pos=0.80, right] {$\vec{w}$};
+
+    % Pontos e rótulos dos vértices
+    \node[vertice, label={[labelVertice]below:$A$}] at (A) {};
+    \node[vertice, label={[labelVertice]below left:$B$}] at (B) {};
+    \node[vertice, label={[labelVertice]below:$C$}] at (C) {};
+    \node[vertice, label={[labelVertice]below right:$D$}] at (D) {};
+    \node[vertice, label={[labelVertice]above:$E$}] at (E) {};
+    \node[vertice, label={[labelVertice]above:$F$}] at (F) {};
+    \node[vertice, label={[labelVertice]above:$G$}] at (G) {};
+    \node[vertice, label={[labelVertice]above:$H$}] at (H) {};
+
+\end{tikzpicture}
+\caption{Parallelepiped spanned by the vectors $\vec{u}$, $\vec{v}$, and $\vec{w}$.}
+\end{figure}
+
+\begin{itemize}
+    \item \textit{$\beta_a = \{\vec{u}, \vec{v}, \vec{w}\}$ is a basis of $\mathbb{R}^3$, because the three vectors are linearly independent.}
+    \item \textit{$\beta_b = \{\vec{v}, \vec{u}, \vec{w}\}$ contains the same vectors as $\beta_a$, listed in a different order.}
+    \item \textit{$\beta_c = \{\overrightarrow{AC}, \overrightarrow{AF}, \overrightarrow{AH}\}$ is also a basis of $\mathbb{R}^3$, because these three vectors are linearly independent.}
+    \item \textit{$\beta_d = \{\vec{u}, \vec{v}\}$ is not a basis of $\mathbb{R}^3$, because it contains only two vectors.}
+\end{itemize}
+
+\noindent \textbf{Corollary (Dimension of $\mathbb{R}^3$)} \\
+\textit{The space $\mathbb{R}^3$ is three-dimensional: any basis of $\mathbb{R}^3$ consists of exactly three linearly independent vectors.}
+
+% =========================================================================
+\section{Applications in Biomechanics}
+% =========================================================================
+
+\subsection{Force Components on a Limb}
+
+Suppose a force $\vec{F}$ acts on a limb at an angle $\theta$ to the horizontal plane. Its components are:
+\begin{equation}
+F_x = \|\vec{F}\| \cdot \cos\theta, \qquad F_y = \|\vec{F}\| \cdot \sin\theta, \qquad \|\vec{F}\| = \sqrt{F_x^2 + F_y^2}, \qquad \frac{F_y}{F_x} = \tan\theta
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  % draw the limb as a vertical cylinder
+  \fill[orange!12] (-1,0) -- (-1,-3.3) arc (180:360:1 and 0.3) -- (1,0) arc (0:180:1 and 0.3); 
+  \draw[thick] (0,0) ellipse (1 and 0.3);
+  \draw[thick] (-1,0) -- (-1,-3);
+  \draw[thick] (1,0) -- (1,-3);
+  \draw[thick] (-1,-3) arc (180:360:1 and 0.3);
+  \draw[thick] (1,-3) -- (1,-3.3);
+  \draw[thick] (-1,-3) -- (-1,-3.3);
+  \draw[thick] (-1,-3.3) arc (180:360:1 and 0.3);
+  % draw the force vector acting on the limb at an angle theta
+  \draw[->, ultra thick, red] (0,-3) -- ++(2,2) node[midway, above] {$\vec{F}$};
+  % draw the horizontal component of the force
+  \draw[->, very thick, blue] (0,-3) -- ++(2,0) node[midway, below] {$\vec{F}_x$};
+  % draw the vertical component of the force
+  \draw[->, very thick, green!50!black] (2,-3) -- ++(0,2) node[midway, right] {$\vec{F}_y$};
+  % draw the angle theta between the force and the horizontal component
+  \draw[orange, thick] (0.5,-3) arc (0:45:0.5) node[right] {$\theta$};
+\end{tikzpicture}
+\caption{Decomposition of a force acting on a limb into horizontal and vertical components. The angle $\theta$ is the inclination of the force with respect to the horizontal axis.}
+\end{figure}
+
+\noindent \textbf{Example.} Given $\|\vec{F}\| = 200\,\text{N}$ and $\theta = 45^\circ$:
+\begin{equation}
+F_x = 200 \times \cos 45^\circ \approx 141.42\,\text{N}, \qquad F_y = 200 \times \sin 45^\circ \approx 141.42\,\text{N}
+\end{equation}
+\begin{equation}
+\|\vec{F}\| = \sqrt{141.42^2 + 141.42^2} \approx 200\,\text{N}
+\end{equation}
+
+\noindent \textbf{Remark} \textit{The equality $F_x = F_y$ is a direct consequence of $\theta = 45^\circ$, since $\tan 45^\circ = 1$: the force is equally distributed between the horizontal and vertical directions.}
+
+\subsection{Resultant of Two Forces}
+
+To find the true force acting on a limb under two forces $\vec{F}_1$ and $\vec{F}_2$, we take their vector sum, considering both magnitudes and directions. \textbf{Without this vector summation, the resultant force will be incorrect, which could lead to inaccurate predictions of stress, strain, or potential injury.} By the law of cosines, with $\theta_3$ the angle between the two forces:
+\begin{equation}
+\|\vec{F}_R\| = \sqrt{\|\vec{F}_1\|^2 + \|\vec{F}_2\|^2 + 2 \cdot \|\vec{F}_1\| \cdot \|\vec{F}_2\| \cdot \cos\theta_3}
+\end{equation}
+or, matricially, by the sum of the components:
+\begin{equation}
+\begin{bmatrix} F_{R,x} \\ F_{R,y} \end{bmatrix} = \begin{bmatrix} F_{1,x} \\ F_{1,y} \end{bmatrix} + \begin{bmatrix} F_{2,x} \\ F_{2,y} \end{bmatrix}
+\end{equation}
+
+\noindent \textbf{Example.} Let $\|\vec{F}_1\| = 200\,\text{N}$ at $\theta_1 = 45^\circ$ and $\|\vec{F}_2\| = 150\,\text{N}$ at $\theta_2 = 30^\circ$. The angle between them is $\theta_3 = |\theta_1 - \theta_2| = 15^\circ$. Then:
+\begin{equation}
+\|\vec{F}_R\| = \sqrt{200^2 + 150^2 + 2 \times 200 \times 150 \times \cos 15^\circ} \approx 347.07\,\text{N}
+\end{equation}
+The component method confirms the result:
+\begin{equation}
+\begin{bmatrix} F_{R,x} \\ F_{R,y} \end{bmatrix} = \begin{bmatrix} 141.42 \\ 141.42 \end{bmatrix} + \begin{bmatrix} 129.90 \\ 75.00 \end{bmatrix} = \begin{bmatrix} 271.32 \\ 216.42 \end{bmatrix} \text{N}
+\end{equation}
+with a direction of $\theta_R = \arctan(216.42 / 271.32) \approx 38.57^\circ$ to the horizontal.
+
+\subsection{Applied Examples to Biomechanics}
+
+Consider the forearm, with $\vec{r}$ the position vector from the elbow to the muscle insertion, and $\vec{F}_m$ the biceps brachii force. Let $\theta$ be the angle between $\vec{F}_m$ and the forearm, measured from the direction pointing toward the elbow. We decompose $\vec{F}_m$ into the orthogonal components $\vec{F}_\perp$ and $\vec{F}_\parallel$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15, >=Stealth]
+    % Joint center (elbow) and forearm segment
+    \coordinate (O) at (0,0);
+    \coordinate (Wrist) at (4.5,0);
+    \coordinate (Ins) at (2.2,0);
+
+    % Forearm bone representation and position vector
+    \draw[line width=5pt, gray!30, line cap=round] (O) -- (Wrist);
+    \draw[->, very thick, blue] (0,-0.45) -- (2.2,-0.45) node[midway, below] {$\vec{r}$};
+
+    % Muscle force and its orthogonal components at the insertion point
+    \coordinate (FmEnd) at ($(Ins) + (125:2.8)$);
+    \coordinate (FparEnd) at ($(Ins) + (180:{2.8*cos(55)})$);
+    \coordinate (FperpEnd) at ($(Ins) + (90:{2.8*sin(55)})$);
+
+    % Dashed projection lines
+    \draw[dashed, gray] (FmEnd) -- (FparEnd);
+    \draw[dashed, gray] (FmEnd) -- (FperpEnd);
+    % Right-angle marker between the components
+    \draw[green!50!black, thick] ($(Ins)+(0,0.25)$) -- ($(Ins)+(-0.25,0.25)$) -- ($(Ins)+(-0.25,0)$);
+    % Angle between the forearm and the muscle force
+    \fill[green!50!black!20] (Ins) -- ($(Ins)+(-0.75,0)$) arc (180:125:0.75) -- cycle;
+    \draw[green!50!black, thick] ($(Ins)+(-0.75,0)$) arc (180:125:0.75);
+    \node[green!50!black] at ($(Ins)+(153:0.98)$) {$\theta$};
+
+    \draw[->, very thick, orange] (Ins) -- (FparEnd) node[below, pos=0.65] {$\vec{F}_\parallel$};
+    \draw[->, very thick, green!50!black] (Ins) -- (FperpEnd) node[right, pos=0.7] {$\vec{F}_\perp$};
+    \draw[->, very thick, red] (Ins) -- (FmEnd) node[above left, pos=0.9] {$\vec{F}_m$};
+    \fill[black] (O) circle (2.5pt) node[above left, text=black] {Elbow};
+\end{tikzpicture}
+\caption{Decomposition of the muscle force $\vec{F}_m$ into rotatory ($\vec{F}_\perp$) and stabilizing ($\vec{F}_\parallel$) components.}
+\end{figure}
+
+\begin{equation}
+\|\vec{F}_\perp\| = \|\vec{F}_m\| \cdot \sin\theta, \qquad \|\vec{F}_\parallel\| = \|\vec{F}_m\| \cdot |\cos\theta|
+\end{equation}
+
+\begin{itemize}
+    \item \textit{$\vec{F}_\perp$ (\textbf{rotatory component}, orthogonal to $\vec{r}$) generates joint torque, with magnitude $\|\vec{\tau}\| = \|\vec{r}\| \cdot \|\vec{F}_\perp\|$.}
+    \item \textit{$\vec{F}_\parallel$ (\textbf{stabilizing component}, parallel to $\vec{r}$), when directed toward the joint, compresses and stabilizes it.}
+    \item \textit{When $\theta = 90^{\circ}$, $\vec{F}_m \perp \vec{r}$, so the entire muscle force contributes to torque.}
+\end{itemize}
+
+\noindent \textbf{Remark} \textit{The effectiveness of a muscle in generating joint torque depends on $\theta$. When $\theta$ is small, most of the muscle force contributes to joint stabilization rather than rotation; as $\theta$ approaches $90^{\circ}$, the force becomes maximally effective in producing torque.}
+
+\vspace{0.5em}
+\noindent \textbf{Example.} Let the insertion be $\|\vec{r}\| = 0.04\,\text{m}$ from the elbow, $\|\vec{F}_m\| = 200\,\text{N}$ and $\theta = 60^{\circ}$:
+\begin{equation}
+\|\vec{F}_\perp\| = 200 \times \sin 60^{\circ} \approx 173.21\,\text{N}, \qquad \|\vec{F}_\parallel\| = 200 \times \cos 60^{\circ} = 100\,\text{N}
+\end{equation}
+\begin{equation}
+\|\vec{\tau}\| = \|\vec{r}\| \cdot \|\vec{F}_\perp\| = 0.04 \times 173.21 \approx 6.93\,\text{N}\cdot\text{m}
+\end{equation}
+
+\subsection{Joint Torque (Moment of Force)}
+
+\noindent \textbf{Definition (Torque)} \\
+\textit{The rotational effect produced by a muscle force or an external load about a joint center is the \textbf{torque vector} $\vec{\tau}$, the cross product of the position vector $\vec{r}$ (from the joint axis of rotation to the point of force application) and the force $\vec{F}$:}
+\begin{equation}
+\vec{\tau} = \vec{r} \times \vec{F}
+\end{equation}
+\textit{with magnitude}
+\begin{equation}
+\|\vec{\tau}\| = \|\vec{r}\| \cdot \|\vec{F}\| \cdot \sin\theta = d \cdot \|\vec{F}\|
+\end{equation}
+\textit{where $d = \|\vec{r}\| \cdot \sin\theta$ is the \textbf{moment arm} of the force.}
+
+\vspace{0.5em}
+By the Right-Hand Rule, the direction of $\vec{\tau}$ defines the axis of rotation (for example, flexion-extension about the mediolateral axis).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15, >=Stealth]
+    % Joint center (Elbow), insertion point, and forearm
+    \coordinate (O) at (0,0);
+    \coordinate (Ins) at (2.8,0);
+    \coordinate (Hand) at (4.2,0);
+
+    % Forearm segment
+    \draw[line width=5pt, gray!30, line cap=round] (O) -- (Hand);
+    \draw[->, very thick, blue] (O) -- (Ins) node[below, pos=0.55] {$\vec{r}$ (position vector)};
+
+    % Muscle force vector F applied at Ins
+    \coordinate (Fend) at ($(Ins) + (125:2.4)$);
+    \draw[->, very thick, red] (Ins) -- (Fend) node[above] {$\vec{F}$ (muscle force)};
+
+    % Angle theta between F and the forearm (toward the joint)
+    \draw[green!50!black, thick] ($(Ins)+(-0.65,0)$) arc (180:125:0.65);
+    \node[green!50!black] at ($(Ins)+(152:0.92)$) {$\theta$};
+
+    % Torque vector pointing out of the plane (upward in isometric view)
+    \draw[->, very thick, green!50!black] (O) -- (0,2.2) node[above] {$\vec{\tau} = \vec{r} \times \vec{F}$ (flexion torque)};
+
+    % Curved rotation arrow around torque axis
+    \draw[->, thick, orange] (-0.35,1.5) arc (140:400:0.45 and 0.18);
+
+    % Joint center dot
+    \fill[black] (O) circle (2.5pt) node[below left] {\textit{Joint Center}};
+\end{tikzpicture}
+\caption{Flexion torque produced by a muscle force about the elbow joint.}
+\end{figure}
+
+\noindent \textbf{Example (Planar Elbow Flexion Torque).} During an isometric biceps curl, the forearm is held horizontally along the positive $x$-axis. The biceps brachii inserts at $\|\vec{r}\| = 0.04\,\text{m}$ from the elbow joint center and exerts $\|\vec{F}\| = 250\,\text{N}$ at $\theta = 60^{\circ}$ to the forearm, pulling upward and back toward the elbow. Then:
+\begin{equation}
+\|\vec{\tau}\| = 0.04 \times 250 \times \sin 60^{\circ} \approx 8.66\,\text{N}\cdot\text{m}
+\end{equation}
+Curling the fingers from $\vec{r}$ (along $+\hat{\imath}$) toward $\vec{F}$ (in the second quadrant) points the thumb along $+\hat{k}$, producing a counterclockwise flexion torque:
+\begin{equation}
+\vec{\tau} = 8.66\,\hat{k}\,\,\text{N}\cdot\text{m}
+\end{equation}
+
+\noindent \textbf{Example (3D Shoulder Joint Torque).} An athlete holds a dumbbell during a three-dimensional shoulder movement. Relative to the glenohumeral joint center, the position vector of the hand is $\vec{r} = (0.30, -0.40, 0.10)\,\text{m}$ and the external force at the hand is $\vec{F} = (0, -50, -20)\,\text{N}$. Applying $\vec{\tau} = \vec{r} \times \vec{F}$:
+\begin{align}
+\tau_x &= r_y \cdot F_z - r_z \cdot F_y = (-0.40) \times (-20) - 0.10 \times (-50) = 13\,\text{N}\cdot\text{m} \\
+\tau_y &= r_z \cdot F_x - r_x \cdot F_z = 0.10 \times 0 - 0.30 \times (-20) = 6\,\text{N}\cdot\text{m} \\
+\tau_z &= r_x \cdot F_y - r_y \cdot F_x = 0.30 \times (-50) - (-0.40) \times 0 = -15\,\text{N}\cdot\text{m}
+\end{align}
+\begin{equation}
+\vec{\tau} = (13, 6, -15)\,\text{N}\cdot\text{m}, \qquad \|\vec{\tau}\| = \sqrt{13^2 + 6^2 + (-15)^2} \approx 20.74\,\text{N}\cdot\text{m}
+\end{equation}
+
+
+\textit{The three examples above illustrate how to compute joint torques in both planar and three-dimensional scenarios. The first example demonstrates the basic concept of torque as a cross product in a simple planar case, while the second example shows how to determine the magnitude and direction of torque for an isometric elbow flexion. The third example extends the concept to a fully three-dimensional shoulder joint, highlighting the vector nature of torque and the importance of considering all three spatial components.}
+
+\subsection{Torque in Biomechanics}
+
+\noindent \textbf{Definition (Assumption)} \\ In Biomechanics, two concepts of torque are commonly considered: \textit{lever-arm torque} and \textit{moment arm torque}. \textit{Lever-arm torque} refers to the torque generated by a force applied at a distance from the axis of rotation, calculated as the product of the force magnitude and the perpendicular distance from the axis to the line of action of the force. \textit{Moment arm torque}, on the other hand, emphasizes the effective lever arm, which is the perpendicular distance from the joint axis to the line of action of the force, and is particularly useful in analyzing muscle forces and joint mechanics. Both concepts are essential for understanding how muscles generate rotational forces around joints and how external loads influence joint motion and stability.
+
+\textbf{Step 1: Lever-Arm Torque} \\
+\noindent \textbf{Example: Lever-Arm Torque} \\
+Consider a forearm of length $L = l\text{m}$ with a muscle force $F = \vec F{N}$ applied at an angle $\theta\circ$ to the forearm. The lever-arm torque about the elbow joint is given by:
+\begin{equation}
+d_{\perp} = r \sin\theta
+\end{equation}
+where $d_{\perp}$ is the perpendicular distance from the axis of rotation to the line of action of the force, $r$ is the distance from the axis to the point of force application, and $\theta$ is the angle between the force vector and the lever arm. The lever-arm torque is then calculated as:
+\begin{equation}
+\tau_\text{lever} = F \cdot d_{\perp} = F \cdot r \sin\theta
+\end{equation}
+
+\textbf{Step 2: Moment Arm Torque} \\
+In the vectorial form, we have:
+
+\begin{equation}
+d_{\perp} = \frac{\|\vec{r} \times \vec{F}\|}{\|\vec{F}\|}
+\end{equation}
+where $\vec{r}$ is the position vector from the axis of rotation to the point of force application, $\vec{F}$ is the force vector, and $\|\vec{r} \times \vec{F}\|$ represents the magnitude of the torque generated by the force about the axis of rotation. This formulation highlights the vector nature of torque and provides a direct way to compute the effective lever arm in three-dimensional space.
+
+\textbf{Step 3: Orthogonal Projection of the Lever Arm} \\
+By the orthogonal projection, then we have:
+
+\begin{equation}
+\vec{r}_{\perp} = \vec{r} - \left( \frac{\vec{r} \cdot \vec{F}}{\|\vec{F}\|^2} \right) \vec{F}
+\end{equation}
+where $\vec{r}_{\perp}$ is the component of the position vector perpendicular to the force vector, representing the effective lever arm in vector form. This projection ensures that only the portion of the position vector that contributes to the torque is considered, aligning with the concept of the moment arm in biomechanics.
+
+\textbf{Step 4: Magnitude of the Orthogonal Component} \\
+By the module of the orthogonal component, we have:
+
+\begin{equation}
+d_{\perp} = \left\| \vec{r} - \left( \frac{\vec{r} \cdot \vec{F}}{\|\vec{F}\|^2} \right) \vec{F} \right\|
+\end{equation}
+where $d_{\perp}$ is the magnitude of the perpendicular component of the position vector, representing the effective lever arm. This expression provides a direct computation of the moment arm from the position and force vectors without explicitly calculating the cross product, maintaining consistency with the vector projection approach.
+
+\textbf{It is important to know that the effective moment arm torque is a function of $\theta\circ$, the angle between the force vector and the lever arm. As $\theta$ changes, the perpendicular distance $d_{\perp}$ and consequently the torque $\tau_\text{lever}$ also change. This highlights the significance of the force direction relative to the lever arm in determining the mechanical advantage and the resulting rotational effect. Then, we go into Calculus for the first time in this book besides Vectorial Algebra to date. Take a note.}
+
+\subsubsection{Calculus Approach to Torque in an Elbow Joint of Human Body}
+
+\textbf{Definition: Lever-Arm Torque in Differential Form} \\
+As the force $\vec F$ is applied to the forearm at a certain point, it rotates the forearm about the elbow joint, varying the angle $\theta$ between the force vector and the lever arm. Assuming no external and internal resistive forces acting on the joint, the torque can be expressed by, and the infinitesimal change in the angle $\theta$ leads to an infinitesimal change in the torque, which can be analyzed using calculus. Specifically, the torque as a function of $\theta$ is given by:
+
+\textbf{Step 5: Differential Work and Torque Relationship} \\
+\begin{align*}
+\delta W_{\text{linear}} &= \delta W_{\text{rotacional}} \\
+F_m(\theta) \, ds &= \tau_m(\theta) \, d\theta
+\end{align*}
+where $F_m(\theta)$ is the magnitude of the muscle force as a function of the joint angle $\theta$, $ds$ is the infinitesimal linear displacement of the point of force application along the direction of the force, $\tau_m(\theta)$ is the torque generated by the muscle about the elbow joint as a function of $\theta$, and $d\theta$ is the infinitesimal change in the joint angle. This relationship establishes the equivalence between the work done by the muscle force in linear motion and the rotational work about the joint, providing a calculus-based framework for analyzing torque in the human elbow.
+
+\textbf{Step 6: Differential Expression for the Moment Arm} \\
+Then, we have the substition of torque definition $\tau_m(\theta) = F_m(\theta) \cdot r_{\perp}(\theta)$, to obtain the differential expression for the \textit{moment arm} ($r_{\perp}$):
+
+\begin{equation}
+r_{\perp}(\theta) = \frac{ds}{d\theta}
+\end{equation}
+This expression indicates that the effective moment arm at a given joint angle $\theta$ is the rate of change of the linear displacement of the point of force application with respect to the joint angle. It provides a direct link between the kinematics of the limb and the mechanical advantage of the muscle, allowing for a precise analysis of torque generation in the human elbow using calculus.
+
+\textbf{Step 7: Muscle Shortening Velocity and Joint Angular Velocity} \\
+Differentiating the tendon excursion $s(\theta)$ with respect to time $t$, we relate the muscle shortening velocity ($v_m$) to the joint angular velocity ($\omega$):
+\begin{equation}
+v_m(t) = \frac{ds}{dt} = \frac{ds}{d\theta} \cdot \frac{d\theta}{dt} = r_{\perp}(\theta)\,\omega(t)
+\end{equation}
+
+\textbf{Step 8: Total Work and Muscle-Tendon Excursion} \\
+For the mechanical work and total excursion of the muscle-tendon unit, we consider the finite range of motion of the joint and integrate the corresponding torque and moment arm over the joint angle.
+
+For a finite range of motion from $\theta_i$ to $\theta_f$, the total joint work ($W_{\text{joint}}$) performed by the muscle is given by the definite integral:
+\begin{equation}
+W_{\text{joint}} = \int_{\theta_i}^{\theta_f} \tau_m(\theta) \, d\theta = \int_{\theta_i}^{\theta_f} F_m(\theta)\,r_{\perp}(\theta) \, d\theta
+\end{equation}
+
+\textbf{Step 9: Total Muscle-Tendon Excursion} \\
+The total linear displacement of the tendon ($\Delta s$) corresponds to the area under the moment arm curve:
+\begin{equation}
+\Delta s = \int_{s_i}^{s_f} ds = \int_{\theta_i}^{\theta_f} r_{\perp}(\theta) \, d\theta
+\end{equation}
+
+\textbf{Step 10: External Work and System Equilibrium} \\
+Then, we integrate to achieve the total equilibrium of the system, accounting for both the internal muscle-generated torque and the external gravitational load.
+
+For an external gravitational load $F_{\text{ext}} = mg$ acting at a distance $L$ from the axis of rotation, whose external lever arm is $d_{\perp,\text{ext}}(\theta) = L \sin\theta$, the external work performed is:
+\begin{equation}
+W_{\text{ext}} = \int_{\theta_i}^{\theta_f} \tau_{\text{ext}}(\theta) \, d\theta = \int_{\theta_i}^{\theta_f} mgL \sin\theta \, d\theta = mgL (\cos\theta_i - \cos\theta_f)
+\end{equation}
+
+\textbf{Step 11: Work-Energy Theorem and Quasi-Static Equilibrium} \\
+Finishing, by applying the Work-Energy Theorem in a quasi-static regime ($\Delta K \approx 0$), we establish the integral identity of motion:
+\begin{equation}
+\int_{\theta_i}^{\theta_f} F_m(\theta) \frac{ds}{d\theta} \, d\theta = \int_{\theta_i}^{\theta_f} mgL \sin\theta \, d\theta
+\end{equation}
+
+\textbf{Step 12: Numerical Example of Elbow Biomechanics} \\
+Consider an elbow flexion scenario where the muscle force $F_m$ is applied at a distance $r_{\perp}(\theta)$ from the joint, and the forearm is subjected to an external gravitational load $F_{\text{ext}} = mg$ at a distance $L$ from the axis of rotation. Let the initial and final joint angles be $\theta_i = 0$ and $\theta_f = \pi/4$, respectively. We aim to compute the total joint work, muscle-tendon excursion, and verify the quasi-static equilibrium condition using the previously derived expressions.
+
+\begin{subequations}
+The differential definition of the moment arm ($r_{\perp}$) starts from the first derivative of the tendon excursion function $s(\theta)$:
+\begin{equation}
+r_{\perp}(\theta) = \frac{ds}{d\theta}
+\end{equation}
+
+\textbf{How to compute the derivative:} We apply the power rule $\frac{d}{d\theta}(a\theta) = a$ and the trigonometric rule $\frac{d}{d\theta}(\cos\theta) = -\sin\theta$ to the model function $s(\theta) = 0.04\theta - 0.015\cos\theta$:
+\begin{equation}
+r_{\perp}(\theta) = \frac{d}{d\theta}(0.04\theta) - 0.015\frac{d}{d\theta}(\cos\theta) = 0.04 + 0.015\sin\theta
+\end{equation}
+
+\textbf{Numerical example ($\theta = \frac{\pi}{3}\text{ rad}$ or $60^\circ$):}
+\begin{equation}
+r_{\perp}\left(\frac{\pi}{3}\right) = 0.04 + 0.015\sin\left(\frac{\pi}{3}\right) \approx 0.04 + 0.015(0.866) \approx 0.0530\text{ m} \; (5.30\text{ cm})
+\end{equation}
+
+\textbf{Muscle shortening velocity ($\omega = 2.0\text{ rad/s}$):} By the chain rule, we multiply the instantaneous moment arm by the angular velocity:
+\begin{equation}
+v_m\left(\frac{\pi}{3}\right) = r_{\perp}\left(\frac{\pi}{3}\right) \cdot \omega = 0.0530 \cdot 2.0 = 0.1060\text{ m/s}
+\end{equation}
+\end{subequations}
+
+% =========================================================================
+% GROUP 2: INTEGRALS (TOTAL TENDON EXCURSION)
+% =========================================================================
+\subsection*{2. Integral Calculus: Total Tendon Excursion ($\Delta s$)}
+
+\begin{subequations}
+The total linear shortening of the tendon between $\theta_i$ and $\theta_f$ is the definite integral of the moment arm:
+\begin{equation}
+\Delta s = \int_{\theta_i}^{\theta_f} r_{\perp}(\theta) \, d\theta
+\end{equation}
+
+\textbf{How to compute the integral:} We find the antiderivative $F(\theta)$ using $\int a\,d\theta = a\theta$ and $\int \sin\theta\,d\theta = -\cos\theta$, and apply the Fundamental Theorem of Calculus $\left[F(\theta)\right]_{\theta_i}^{\theta_f} = F(\theta_f) - F(\theta_i)$:
+\begin{equation}
+\Delta s = \int_{0}^{\pi/2} (0.04 + 0.015\sin\theta) \, d\theta = \Big[ 0.04\theta - 0.015\cos\theta \Big]_{0}^{\pi/2}
+\end{equation}
+
+\textbf{Numerical example ($\theta_i = 0$ to $\theta_f = \frac{\pi}{2}$):}
+\begin{align}
+\Delta s &= \left(0.04 \cdot \frac{\pi}{2} - 0.015\cos\frac{\pi}{2}\right) - \left(0.04 \cdot 0 - 0.015\cos 0\right) \nonumber \\
+\Delta s &= (0.06283 - 0) - (0 - 0.015) = 0.0778\text{ m} \; (7.78\text{ cm})
+\end{align}
+\end{subequations}
+
+% =========================================================================
+% GROUP 3: INTEGRALS (EXTERNAL WORK AND AVERAGE MUSCLE FORCE)
+% =========================================================================
+\subsection*{3. Integral Calculus: External Work and Average Muscle Force}
+
+\begin{subequations}
+The work performed against gravity depends on the integral of the external torque $\tau_{\text{ext}}(\theta) = mgL\sin\theta$:
+\begin{equation}
+W_{\text{ext}} = \int_{\theta_i}^{\theta_f} mgL \sin\theta \, d\theta
+\end{equation}
+
+\textbf{How to compute the integral:} We factor out the constants $mgL$ from the integral and integrate $\sin\theta$:
+\begin{equation}
+W_{\text{ext}} = mgL \Big[ -\cos\theta \Big]_{\theta_i}^{\theta_f} = mgL (\cos\theta_i - \cos\theta_f)
+\end{equation}
+
+\textbf{Numerical example ($m = 5.0\text{ kg}$, $g = 9.8\text{ m/s}^2$, $L = 0.35\text{ m}$):}
+\begin{equation}
+W_{\text{ext}} = (5.0)(9.8)(0.35)\left(\cos 0 - \cos\frac{\pi}{2}\right) = 17.15 \cdot (1 - 0) = 17.15\text{ J}
+\end{equation}
+
+\textbf{Average muscle force ($\bar{F}_m$) over the range of motion:} Equating internal joint work ($W_{\text{joint}} = \bar{F}_m \cdot \Delta s$) to external work ($W_{\text{ext}}$):
+\begin{equation}
+\bar{F}_m = \frac{W_{\text{ext}}}{\Delta s} = \frac{17.15\text{ J}}{0.0778\text{ m}} \approx 220.35\text{ N}
+\end{equation}
+\end{subequations}
+
+Then we can calculate also the rates of variation of the applied force with respect to the time; of the momentum; and of the angle itself with respect to time, which are essential for understanding the dynamics of the musculoskeletal system.
+
+% =========================================================================
+% GROUP 1: MOMENT ARM AND VELOCITY
+% =========================================================================
+\subsection*{1. Differential Calculus: Moment Arm and Linear Velocity}
+
+\begin{subequations}
+Given the tendon excursion function $s(\theta) = 0.04\theta - 0.015\cos\theta$, we differentiate with respect to $\theta$ to obtain the moment arm function:
+\begin{equation}
+r_{\perp}(\theta) = \frac{ds}{d\theta} = 0.04 + 0.015\sin\theta
+\end{equation}
+
+Evaluating at $\theta = \frac{\pi}{3}\text{ rad}$ ($60^\circ$), the instantaneous moment arm is:
+\begin{equation}
+{\large r_{\perp}\left(\frac{\pi}{3}\right) = 0.0530\text{ m} \quad (5.30\text{ cm})}
+\end{equation}
+
+Applying the chain rule for a constant joint angular velocity of $\omega = 2.0\text{ rad/s}$, the muscle shortening velocity is:
+\begin{equation}
+{\large v_m\left(\frac{\pi}{3}\right) = r_{\perp}\left(\frac{\pi}{3}\right)\omega = 0.1060\text{ m/s}}
+\end{equation}
+\end{subequations}
+
+% =========================================================================
+% GROUP 2: TOTAL TENDON EXCURSION
+% =========================================================================
+\subsection*{2. Integral Calculus: Total Tendon Excursion}
+
+\begin{subequations}
+Integrating the moment arm over the full range of motion from $\theta_i = 0$ to $\theta_f = \frac{\pi}{2}\text{ rad}$ ($90^\circ$):
+\begin{equation}
+\Delta s = \int_{0}^{\pi/2} (0.04 + 0.015\sin\theta) \, d\theta = \Big[ 0.04\theta - 0.015\cos\theta \Big]_{0}^{\pi/2}
+\end{equation}
+
+Applying the Fundamental Theorem of Calculus yields the total linear tendon displacement:
+\begin{equation}
+{\large \Delta s = 0.0778\text{ m} \quad (7.78\text{ cm})}
+\end{equation}
+\end{subequations}
+
+% =========================================================================
+% GROUP 3: EXTERNAL WORK AND AVERAGE FORCE
+% =========================================================================
+\subsection*{3. Integral Calculus: External Work and Average Muscle Force}
+
+\begin{subequations}
+For a load $m = 5.0\text{ kg}$ at distance $L = 0.35\text{ m}$ ($g = 9.8\text{ m/s}^2$), the work performed against gravity is:
+\begin{equation}
+W_{\text{ext}} = \int_{0}^{\pi/2} mgL \sin\theta \, d\theta = (5.0)(9.8)(0.35)\left(\cos 0 - \cos\frac{\pi}{2}\right)
+\end{equation}
+
+Thus, the total mechanical work done across the $90^\circ$ flexion is:
+\begin{equation}
+{\large W_{\text{ext}} = 17.15\text{ J}}
+\end{equation}
+
+Equating internal joint work ($W_{\text{joint}} = \bar{F}_m \cdot \Delta s$) to external work gives the average muscle force over the motion:
+\begin{equation}
+{\large \bar{F}_m = \frac{W_{\text{ext}}}{\Delta s} = 220.35\text{ N}}
+\end{equation}
+\end{subequations}
+
+% =========================================================================
+% GROUP 4: ANGULAR MOMENTUM
+% =========================================================================
+\subsection*{4. Rotational Dynamics: Angular Momentum}
+
+\begin{subequations}
+Modeling the forearm-load system with moment of inertia $I = mL^2 = (5.0)(0.35)^2 = 0.6125\text{ kg}\cdot\text{m}^2$ rotating at $\omega = 2.0\text{ rad/s}$, the conserved angular momentum is:
+\begin{equation}
+{\large H = I\omega = 1.225\text{ kg}\cdot\text{m}^2/\text{s}}
+\end{equation}
+\end{subequations}
+
+% =========================================================================
+% GROUP 5: RATE OF TORQUE DEVELOPMENT (RTD)
+% =========================================================================
+\subsection*{5. Rate of Change of Torque (RTD)}
+
+\begin{subequations}
+Since $\alpha = 0$, dynamic equilibrium requires $\tau_m(\theta) = mgL\sin\theta$. Differentiating with respect to time $t$ via the chain rule gives:
+\begin{equation}
+\dot{\tau}_m(t) = \frac{d\tau_m}{dt} = \left(mgL\cos\theta\right)\omega = (17.15)\cos\left(\frac{\pi}{3}\right)(2.0)
+\end{equation}
+
+At $\theta = \frac{\pi}{3}\text{ rad}$ ($60^\circ$), the instantaneous Rate of Torque Development is:
+\begin{equation}
+{\large \dot{\tau}_m\left(\frac{\pi}{3}\right) = 17.15\text{ N}\cdot\text{m/s}}
+\end{equation}
+\end{subequations}
+
+% =========================================================================
+% GROUP 6: INSTANTANEOUS FORCE AND RATE OF FORCE DEVELOPMENT (RFD)
+% =========================================================================
+\subsection*{6. Instantaneous Muscle Force and Rate of Force Development (RFD)}
+
+\begin{subequations}
+Given the instantaneous torque $\tau_m(\frac{\pi}{3}) = 14.852\text{ N}\cdot\text{m}$ and moment arm $r_{\perp}(\frac{\pi}{3}) = 0.0530\text{ m}$, the required instantaneous muscle force at $60^\circ$ is:
+\begin{equation}
+{\large F_m\left(\frac{\pi}{3}\right) = \frac{\tau_m(\pi/3)}{r_{\perp}(\pi/3)} = 280.28\text{ N}}
+\end{equation}
+
+Applying the quotient rule and chain rule to $F_m(\theta) = \frac{\tau_m(\theta)}{r_{\perp}(\theta)}$ with $\frac{dr_{\perp}}{d\theta}\big|_{\pi/3} = 0.0075\text{ m/rad}$:
+\begin{equation}
+\dot{F}_m(t) = \left[ \frac{\frac{d\tau_m}{d\theta}r_{\perp}(\theta) - \tau_m(\theta)\frac{dr_{\perp}}{d\theta}}{\big(r_{\perp}(\theta)\big)^2} \right] \omega = \left[ \frac{(8.575)(0.0530) - (14.852)(0.0075)}{(0.0530)^2} \right] (2.0)
+\end{equation}
+
+Evaluating the expression yields the instantaneous Rate of Force Development at $60^\circ$:
+\begin{equation}
+{\large \dot{F}_m\left(\frac{\pi}{3}\right) = 244.30\text{ N/s}}
+\end{equation}
+\end{subequations}
+
+\subsubsection{Force applied at the Elbow Joint Counterwise to Muscle Force Until Rupture Occurs}
+
+\section*{Elbow Joint Structural Failure: Mechanics and Thresholds}
+
+% =========================================================================
+% GROUP 7: TRANSVERSE FORCE AND ULTIMATE FAILURE TORQUE (LEVERAGE FAILURE)
+% =========================================================================
+\subsection*{1. Rotational Failure: Transverse Force and Valgus/Hyperextension Torque}
+
+\begin{subequations}
+When an external transverse force $\vec{F}_{\text{app}}$ is applied at the distal forearm (wrist) at a distance $d_{\text{wrist}}$ from the elbow joint at an angle $\theta$, the resulting external bending torque $\tau_{\text{app}}$ is:
+\begin{equation}
+\tau_{\text{app}} = \|\vec{r}_{\text{wrist}} \times \vec{F}_{\text{app}}\| = F_{\text{app}} \cdot d_{\text{wrist}} \sin\theta
+\end{equation}
+
+Structural failure (ligament rupture or avulsion fracture) occurs when the applied torque reaches the ultimate failure torque of the passive joint stabilizers ($\tau_{\text{fail}}$). Solving for the minimum applied force required for failure ($F_{\text{min}}$):
+\begin{equation}
+\tau_{\text{app}} \ge \tau_{\text{fail}} \implies F_{\text{min}} = \frac{\tau_{\text{fail}}}{d_{\text{wrist}} \sin\theta}
+\end{equation}
+
+\textbf{Numerical example (Transverse valgus/hyperextension load):}
+Assuming a passive cadaveric ultimate valgus failure threshold of $\tau_{\text{fail}} = 35.0\text{ N}\cdot\text{m}$, a forearm lever arm $d_{\text{wrist}} = 0.28\text{ m}$ ($28\text{ cm}$), and a perpendicular force ($\theta = 90^\circ \implies \sin\theta = 1$):
+\begin{equation}
+{\large F_{\text{min}} = \frac{35.0\text{ N}\cdot\text{m}}{0.28\text{ m} \cdot \sin(90^\circ)} = 125.0\text{ N}}
+\end{equation}
+
+\textbf{Internal ligamentous tensile force ($F_{\text{lig}}$):} Because the ulnar collateral ligament (UCL) resists this torque with an internal moment arm of only $r_{\perp,\text{lig}} \approx 0.018\text{ m}$ ($1.8\text{ cm}$), static equilibrium ($\tau_{\text{fail}} = F_{\text{lig}} \cdot r_{\perp,\text{lig}}$) reveals the immense internal tension at the moment of rupture:
+\begin{equation}
+{\large F_{\text{lig, fail}} = \frac{35.0\text{ N}\cdot\text{m}}{0.018\text{ m}} \approx 1,944.4\text{ N}}
+\end{equation}
+\end{subequations}
+
+% =========================================================================
+% GROUP 8: AXIAL COMPRESSIVE IMPACT (DIRECT BONY FRACTURE-DISLOCATION)
+% =========================================================================
+\subsection*{2. Axial Compressive Failure: Direct Impact Force}
+
+\begin{subequations}
+When an external force is applied along the longitudinal axis of the forearm ($\theta \approx 0^\circ$, e.g., a fall onto an outstretched hand), the external lever arm approaches zero ($d_{\perp,\text{ext}} \to 0$). The failure mechanism shifts from bending torque to direct compressive stress across the ulnohumeral and radiohumeral articular surfaces:
+\begin{equation}
+F_{\text{axial}} = F_{\text{impact}} \cos\phi \ge F_{\text{ult, axial}}
+\end{equation}
+
+\textbf{Numerical example (Clinical cadaveric axial failure threshold):}
+Experimental biomechanical studies on human cadaveric elbows show a mean axial fracture-dislocation threshold of $F_{\text{ult, axial}} = 1,940\text{ N}$ ($1.94\text{ kN}$). For an impact inclined at $\phi = 15^\circ$ relative to the forearm axis, the minimum impact force required to fracture/dislocate the joint is:
+\begin{equation}
+{\large F_{\text{impact, min}} = \frac{1,940\text{ N}}{\cos(15^\circ)} \approx 2,008.4\text{ N} \quad (2.01\text{ kN})}
+\end{equation}
+\end{subequations}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    >=Stealth,
+    bone/.style={line width=3.5pt, line cap=round, color=black!80},
+    ghostbone/.style={line width=2.5pt, line cap=round, dashed, color=black!35},
+    force/.style={->, line width=1.4pt, color=red!80!black},
+    failforce/.style={->, line width=2.0pt, color=orange!90!red},
+    muscle/.style={->, line width=1.4pt, color=blue!80!black},
+    momentarm/.style={dashed, line width=1pt, color=teal!80!black},
+    joint/.style={fill=white, draw=black, line width=1.5pt}
+]
+
+    % --- COORDINATES ---
+    \coordinate (O) at (0,0);              % Elbow joint (Origin / Axis of rotation)
+    \coordinate (S) at (0, 3.8);           % Shoulder (Fixed proximal reference)
+    \coordinate (W1) at (4.5, 0);          % Initial wrist position (theta = 0)
+    \coordinate (W2) at (60:4.5);          % Displaced wrist position (theta = 60 deg)
+    
+    % Tendon origin & insertion points
+    \coordinate (M_orig) at (0, 2.8);      % Biceps proximal origin on humerus
+    \coordinate (Ins2) at (60:1.1);        % Biceps insertion on displaced forearm
+    
+    % --- 1. UPPER ARM (HUMERUS - FIXED SEGMENT) ---
+    \draw[bone] (O) -- (S) node[midway, left=4pt, font=\small] {Humerus (Fixed)};
+    \filldraw[black] (S) circle (3pt) node[above=4pt, font=\small\bfseries] {Shoulder};
+
+    % --- 2. FOREARM (INITIAL & DISPLACED SEGMENTS) ---
+    % Initial position (dashed)
+    \draw[ghostbone] (O) -- (W1) node[right=4pt, font=\small, text=black!60] {Initial Position ($\theta_i$)};
+    \fill[black!35] (W1) circle (3pt);
+
+    % Displaced position (solid)
+    \draw[bone] (O) -- (W2) node[pos=0.55, above left=2pt, font=\small] {Forearm ($d_{\text{wrist}} = L$)};
+    \filldraw[black] (W2) circle (3.5pt) node[above=4pt, font=\small\bfseries] {Wrist};
+
+    % --- 3. ANGULAR DISPLACEMENT ARC (theta & dtheta) ---
+    \draw[->, line width=1pt, color=black!70] (1.5,0) arc (0:60:1.5) 
+        node[midway, right=3pt, font=\small] {$\theta$};
+    
+    \draw[->, line width=1.2pt, color=purple!80!black] (60:2.2) arc (60:72:2.2) 
+        node[midway, above right=-1pt, font=\small] {$d\theta$};
+    \draw[dotted, thick, color=purple!80!black] (O) -- (72:4.5);
+
+    % --- 4. MUSCLE FORCE & INTERNAL MOMENT ARM (r_perp) ---
+    \draw[muscle] (Ins2) -- (M_orig) node[midway, left=2pt, font=\small] {$\vec{F}_m$};
+    \fill[blue!80!black] (Ins2) circle (2.5pt);
+
+    \coordinate (P_m) at ($(Ins2)!(O)!(M_orig)$);
+    \draw[momentarm] (O) -- (P_m) node[midway, below right=-2pt, font=\footnotesize] {$r_{\perp}(\theta)$};
+    \pic [draw=teal!80!black, angle radius=4pt] {right angle = O--P_m--Ins2};
+
+    % --- 5. EXTERNAL GRAVITATIONAL LOAD ---
+    \coordinate (F_end) at ($(W2) + (0, -1.8)$);
+    \draw[force] (W2) -- (F_end) node[below, font=\small] {$\vec{F}_{\text{ext}} = m\vec{g}$};
+
+    % --- 6. TRANSVERSE FAILURE FORCE (BREAKING FORCE AT 90 DEG) ---
+    % Perpendicular to forearm (60 - 90 = -30 deg direction)
+    \coordinate (F_fail_end) at ($(W2) + (-30:2.2)$);
+    \draw[failforce] (W2) -- (F_fail_end) 
+        node[right=3pt, align=left, font=\small\bfseries, text=orange!90!red] 
+        {$\vec{F}_{\text{min}} = 125.0\text{ N}$ \\ \footnotesize (Transverse Failure Load)};
+    
+    % Right angle symbol showing F_min is perpendicular to the forearm (maximum lever arm)
+    \pic [draw=orange!90!red, line width=1pt, angle radius=6pt] {right angle = O--W2--F_fail_end};
+
+    % --- 7. CRITICAL FAILURE TORQUE INDICATOR AT JOINT ---
+    \draw[->, line width=1.4pt, dashed, color=orange!90!red] (50:0.75) arc (50:-20:0.75);
+    \node[below right=4pt, font=\footnotesize\bfseries, text=orange!90!red] at (-20:0.75) {$\tau_{\text{fail}} = 35\text{ N}\cdot\text{m}$};
+
+    % --- 8. ELBOW JOINT PIVOT (DRAWN LAST) ---
+    \draw[joint, draw=orange!90!red] (O) circle (5.5pt);
+    \fill[orange!90!red] (O) circle (2pt);
+    \node[below left=4pt, font=\small\bfseries] at (O) {Elbow ($O$)};
+
+\end{tikzpicture}
+\caption{Two-segment rigid body model of the elbow joint showing angular displacement ($d\theta$), physiological loading ($\vec{F}_m, \vec{F}_{\text{ext}}$), and the critical perpendicular failure force ($\vec{F}_{\text{min}} = 125.0\text{ N}$) generating the ultimate ligamentous failure torque ($\tau_{\text{fail}} = 35\text{ N}\cdot\text{m}$).}
+\label{fig:elbow_failure_mechanics}
+\end{figure}
+
+\subsection*{1. Foundational Concepts: Why Abandon Newtonian Vectors?}
+
+When analyzing a single joint (such as the elbow), Newton-Euler vector equations ($\sum \vec{F} = m\vec{a}$ and $\sum \vec{\tau} = I\vec{\alpha}$) are straightforward. However, human movement relies on \textbf{multi-joint kinematic chains} (e.g., shoulder--elbow--wrist during a throw, or hip--knee--ankle during gait). 
+
+In a multi-joint system, Newtonian mechanics requires solving for unknown internal \textbf{joint reaction forces} ($\vec{R}_1, \vec{R}_2, \dots$) at every articulation, resulting in large, coupled systems of algebraic and differential equations. \textbf{Lagrangian Mechanics} eliminates internal constraint forces automatically by shifting from Cartesian vectors to scalar energy functions.
+
+\subsubsection*{Key Mathematical Prerequisites}
+\begin{enumerate}
+    \item \textbf{Degrees of Freedom (DOF) and Generalized Coordinates ($q_i$):} Instead of tracking $x$ and $y$ coordinates for every bone segment, we describe the entire system using the minimum number of independent variables required to define its configuration. For a planar two-link arm (upper arm and forearm), $\text{DOF} = 2$, and the generalized coordinates are the joint angles:
+    \begin{equation}
+    q_1 = \theta_1 \quad (\text{Shoulder angle}), \qquad q_2 = \theta_2 \quad (\text{Elbow angle})
+    \end{equation}
+    
+    \item \textbf{Holonomic Constraints:} Rigid bones restrict the distance between adjacent joints to remain constant ($L_1, L_2 = \text{const.}$). Because these geometric constraints do zero virtual work, they disappear from the Lagrangian formulation.
+    
+    \item \textbf{The Lagrangian ($\mathcal{L}$) and Euler-Lagrange Equations:} The Lagrangian is defined as the difference between total kinetic energy ($T$) and total potential energy ($V$):
+    \begin{equation}
+    \mathcal{L}(q_i, \dot{q}_i) = T - V
+    \end{equation}
+    For each generalized coordinate $q_i$, the equation of motion is governed by the \textbf{Euler-Lagrange Equation}:
+    \begin{equation}
+    \frac{d}{dt}\left(\frac{\partial \mathcal{L}}{\partial \dot{q}_i}\right) - \frac{\partial \mathcal{L}}{\partial q_i} = Q_i
+    \end{equation}
+    where $Q_i = \tau_i$ represents the non-conservative generalized forces (i.e., the net active muscle torques generated at joint $i$).
+\end{enumerate}
+
+% =========================================================================
+% SECTION 2: TIKZ DIAGRAM OF THE TWO-LINK BIOMECHANICAL CHAIN
+% =========================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    >=Stealth,
+    bone/.style={line width=3.5pt, line cap=round, color=black!80},
+    joint/.style={fill=white, draw=black, line width=1.5pt},
+    refline/.style={dashed, line width=0.8pt, color=black!45},
+    torque/.style={->, line width=1.3pt, color=blue!80!black}
+]
+    % Coordinates
+    \coordinate (S) at (0,0);                 % Shoulder (Origin)
+    \coordinate (S_down) at (0,-2.0);         % Vertical reference at shoulder
+    \coordinate (E) at (-55:3.2);             % Elbow position (theta1 = 35 deg from vertical)
+    \coordinate (E_down) at ($(E)+(0,-1.8)$); % Vertical reference at elbow
+    \coordinate (W) at ($(E)+(-25:3.0)$);     % Wrist position (theta2 = 65 deg from vertical)
+    
+    % Centers of Mass
+    \coordinate (CM1) at ($(S)!0.5!(E)$);
+    \coordinate (CM2) at ($(E)!0.5!(W)$);
+
+    % Vertical Reference Lines
+    \draw[refline] (S) -- (S_down);
+    \draw[refline] (E) -- (E_down);
+
+    % Segments (Bones)
+    \draw[bone] (S) -- (E) node[midway, above right=2pt, font=\small] {$L_1$};
+    \draw[bone] (E) -- (W) node[midway, above right=2pt, font=\small] {$L_2$};
+
+    % Centers of Mass markers
+    \fill[red!80!black] (CM1) circle (3pt) node[below left=1pt, font=\footnotesize] {$m_1$};
+    \fill[red!80!black] (CM2) circle (3pt) node[below left=1pt, font=\footnotesize] {$m_2$};
+
+    % Angles (measured from downward vertical)
+    \pic [draw=black!75, ->, angle radius=1.1cm, "$\theta_1$", angle eccentricity=1.25, font=\small] {angle = S_down--S--E};
+    \pic [draw=black!75, ->, angle radius=1.0cm, "$\theta_2$", angle eccentricity=1.25, font=\small] {angle = E_down--E--W};
+
+    % Joint Torques
+    \draw[torque] (S) ++(-80:0.55) arc (-80:-20:0.55) node[right=2pt, font=\footnotesize] {$\tau_1$};
+    \draw[torque] (E) ++(-70:0.55) arc (-70:0:0.55) node[right=2pt, font=\footnotesize] {$\tau_2$};
+
+    % Joints
+    \draw[joint] (S) circle (4.5pt);
+    \fill[black] (S) circle (1.5pt);
+    \node[above left=3pt, font=\small\bfseries] at (S) {Shoulder ($O$)};
+
+    \draw[joint] (E) circle (4.5pt);
+    \fill[black] (E) circle (1.5pt);
+    \node[left=5pt, font=\small\bfseries] at (E) {Elbow};
+
+    \filldraw[black] (W) circle (3pt) node[right=4pt, font=\small\bfseries] {Wrist};
+
+\end{tikzpicture}
+\caption{Planar two-link biomechanical chain (double pendulum model) parameterized by absolute generalized coordinates $\theta_1$ and $\theta_2$ measured from the downward vertical.}
+\label{fig:double_pendulum_arm}
+\end{figure}
+
+% =========================================================================
+% SECTION 3: KINEMATICS AND ENERGY FORMULATION
+% =========================================================================
+\subsection*{2. Kinematic Mapping and Energy Formulation}
+
+Consider the planar upper extremity modeled as two uniform rigid links of lengths $L_1, L_2$, masses $m_1, m_2$, and moments of inertia about their centers of mass $I_1, I_2$. Using absolute angles $\theta_1, \theta_2$ measured from the downward vertical:
+
+\begin{subequations}
+\textbf{Position of the Centers of Mass ($\text{CM}_1, \text{CM}_2$):}
+\begin{align}
+x_1 &= \frac{L_1}{2}\sin\theta_1, & y_1 &= -\frac{L_1}{2}\cos\theta_1 \\
+x_2 &= L_1\sin\theta_1 + \frac{L_2}{2}\sin\theta_2, & y_2 &= -L_1\cos\theta_1 - \frac{L_2}{2}\cos\theta_2
+\end{align}
+
+\textbf{Linear Velocities via Time Differentiation (Chain Rule):}
+Differentiating coordinates with respect to time ($v^2 = \dot{x}^2 + \dot{y}^2$):
+\begin{align}
+v_1^2 &= \left(\frac{L_1}{2}\right)^2 \dot{\theta}_1^2 \\
+v_2^2 &= L_1^2\dot{\theta}_1^2 + \frac{L_2^2}{4}\dot{\theta}_2^2 + L_1 L_2 \dot{\theta}_1 \dot{\theta}_2 \cos(\theta_1 - \theta_2)
+\end{align}
+
+\textbf{Total Kinetic Energy ($T$) and Potential Energy ($V$):}
+Including both translational ($\frac{1}{2}mv^2$) and rotational ($\frac{1}{2}I\dot{\theta}^2$) kinetic energy:
+\begin{align}
+T &= \frac{1}{2}\left(I_1 + \frac{m_1 L_1^2}{4} + m_2 L_1^2\right)\dot{\theta}_1^2 + \frac{1}{2}\left(I_2 + \frac{m_2 L_2^2}{4}\right)\dot{\theta}_2^2 + \frac{1}{2}m_2 L_1 L_2 \dot{\theta}_1 \dot{\theta}_2 \cos(\theta_1 - \theta_2) \\
+V &= m_1 g y_1 + m_2 g y_2 = -\left(\frac{m_1}{2} + m_2\right)g L_1 \cos\theta_1 - \frac{1}{2}m_2 g L_2 \cos\theta_2
+\end{align}
+\end{subequations}
+
+% =========================================================================
+% SECTION 4: THE COUPLED EQUATIONS OF MOTION (INTERACTION TORQUES)
+% =========================================================================
+\subsection*{3. Coupled Equations of Motion and Interaction Torques}
+
+Applying the Euler-Lagrange equation (Eq. 3) to $\mathcal{L} = T - V$ yields the coupled differential equations of motion for the shoulder ($\tau_1$) and elbow ($\tau_2$). Defining the inertial constants $M_{11} = I_1 + \frac{1}{4}m_1 L_1^2 + m_2 L_1^2$, $M_{22} = I_2 + \frac{1}{4}m_2 L_2^2$, and $M_{12} = \frac{1}{2}m_2 L_1 L_2$:
+
+\begin{subequations}
+\begin{align}
+\tau_1 &= \underbrace{M_{11}\ddot{\theta}_1}_{\text{Inertial}} + \underbrace{M_{12}\cos(\theta_1 - \theta_2)\ddot{\theta}_2}_{\text{Angular Accel. Coupling}} + \underbrace{M_{12}\sin(\theta_1 - \theta_2)\dot{\theta}_2^2}_{\text{Centrifugal Torque}} + \underbrace{\left(\frac{m_1}{2} + m_2\right)g L_1 \sin\theta_1}_{\text{Gravitational Torque}} \\
+\tau_2 &= \underbrace{M_{22}\ddot{\theta}_2}_{\text{Inertial}} + \underbrace{M_{12}\cos(\theta_1 - \theta_2)\ddot{\theta}_1}_{\text{Whip-like Coupling}} - \underbrace{M_{12}\sin(\theta_1 - \theta_2)\dot{\theta}_1^2}_{\text{Coriolis/Centrifugal}} + \underbrace{\frac{1}{2}m_2 g L_2 \sin\theta_2}_{\text{Gravitational Torque}}
+\end{align}
+\end{subequations}
+
+\textbf{Biomechanical Significance:} Notice the coupling terms in Eq. (5b). Even if the elbow muscles produce zero active torque ($\tau_2 = 0$), accelerating the shoulder ($\ddot{\theta}_1 > 0$) or swinging it at high angular velocity ($\dot{\theta}_1^2$) generates passive \textbf{interaction torques} that whip the forearm forward. This whip-like energy transfer is the physical basis of throwing, striking, and kicking.
+
+% =========================================================================
+% SECTION 5: NUMERICAL EXAMPLE (THROWING / OVERHEAD SWING)
+% =========================================================================
+\subsection*{4. Numerical Example: Interaction Torques During a Swing}
+
+Consider an athlete initiating an explosive forward swing from the vertical position ($\theta_1 = 0\text{ rad}$, $\theta_2 = 0\text{ rad}$), with instantaneous angular velocities $\dot{\theta}_1 = 4.0\text{ rad/s}$, $\dot{\theta}_2 = 2.0\text{ rad/s}$, and angular accelerations $\ddot{\theta}_1 = 25.0\text{ rad/s}^2$, $\ddot{\theta}_2 = 40.0\text{ rad/s}^2$.
+
+\textbf{Anthropometric Parameters:}
+
+\begin{itemize}
+  \item Upper arm: $m_1 = 2.0\text{ kg}$, $L_1 = 0.30\text{ m}$, $I_1 = \frac{1}{12}m_1 L_1^2 = 0.0150\text{ kg}\cdot\text{m}^2$
+\item Forearm + hand: $m_2 = 1.5\text{ kg}$, $L_2 = 0.35\text{ m}$, $I_2 = \frac{1}{12}m_2 L_2^2 = 0.0153\text{ kg}\cdot\text{m}^2$
+\end{itemize}
+\begin{subequations}
+\textbf{Step 1: Compute the Inertial Matrix Constants ($M_{11}, M_{22}, M_{12}$):}
+\begin{align}
+M_{11} &= 0.0150 + \frac{1}{4}(2.0)(0.30)^2 + (1.5)(0.30)^2 = 0.1950\text{ kg}\cdot\text{m}^2 \\
+M_{22} &= 0.0153 + \frac{1}{4}(1.5)(0.35)^2 = 0.0612\text{ kg}\cdot\text{m}^2 \\
+M_{12} &= \frac{1}{2}(1.5)(0.30)(0.35) = 0.07875\text{ kg}\cdot\text{m}^2
+\end{align}
+\textbf{Step 2: Calculate Net Required Elbow Torque ($\tau_2$) at $\theta_1 = \theta_2 = 0$:}
+At the bottom of the swing ($\theta_1 = \theta_2 = 0$), $\sin(0) = 0$ and $\cos(0) = 1$, so gravitational and centrifugal terms vanish instantaneously, isolating the inertial and coupling torques:
+\begin{equation}
+\tau_2 = M_{22}\ddot{\theta}_2 + M_{12}\ddot{\theta}_1 = (0.0612)(40.0) + (0.07875)(25.0) = 2.448 + 1.969
+\end{equation}
+Thus, the total net torque acting at the elbow joint is:
+\begin{equation}
+{\large \tau_2 = 4.417\text{ N}\cdot\text{m}}
+\end{equation}
+\textbf{Step 3: Calculate Net Required Shoulder Torque ($\tau_1$) at $\theta_1 = \theta_2 = 0$:}
+\begin{equation}
+\tau_1 = M_{11}\ddot{\theta}_1 + M_{12}\ddot{\theta}_2 = (0.1950)(25.0) + (0.07875)(40.0) = 4.875 + 3.150
+\end{equation}
+Thus, the total net torque required from the shoulder musculature is:
+\begin{equation}
+{\large \tau_1 = 8.025\text{ N}\cdot\text{m}}
+\end{equation}
+\end{subequations}
+
+\textbf{Interpretation of the Numbers:} Look at Eq. (6d): out of the $4.417\text{ N}\cdot\text{m}$ accelerating the elbow, $1.969\text{ N}\cdot\text{m}$ ($44.6\%$) comes entirely from the shoulder's acceleration ($\ddot{\theta}_1$) via the coupling constant $M_{12}$, without requiring extra metabolic work from the elbow flexors.
+
+\subsection{Mechanics of Non-Rigid, Heterogeneous Bodies Applied to Biological Tissues}
+
+In classical introductory mechanics, external forces are typically modeled as discrete vectors acting upon idealized rigid bodies. However, when analyzing physical interactions in \textbf{real life}, especially with soft, biological, or heterogeneous media - \textbf{such as applying localized pressure to the human abdomen} - the rigid-body assumption breaks down. In such regimes, a single force vector $\mathbf{F}$ is \textbf{insufficient}. Instead, the phenomenon must be formulated within the framework of \textbf{Continuum Mechanics}, utilizing vector fields, differential geometry, and tensor calculus.
+
+\subsection{Surface Traction and the Cauchy Stress Tensor}
+
+Given a deformable body occupying a spatial region $\Omega \subset \mathbb{R}^3$ with boundary surface $\partial \Omega$, we consider the interaction of this body with an external agent applying localized forces.
+\begin{figure}[htbp]
+\centering
+% --- local colors (harmless if already defined) ---
+\begin{tikzpicture}[
+  font=\small, line cap=round, line join=round,
+  vec/.style={-{Stealth[length=2.6mm,width=2mm]},line width=1.1pt},
+  nvec/.style={vec,cN}, tvec/.style={vec,cT},
+  svec/.style={vec,cS}, fvec/.style={vec,cF},
+  lab/.style={font=\footnotesize,inner sep=1.5pt},
+  limbo/.style={line width=#1,black!55},   % limb outline (width as argument)
+  limbi/.style={line width=#1,black!7},    % limb core
+]
+
+\coordinate (B) at (1.35,5.8);                 % contact point on the abdomen
+
+% ---- body (sagittal view, facing right) ----
+% leg
+\draw[limbo=15pt] (0.1,4.5) -- (0.25,2.5) -- (0.1,0.55);
+\draw[limbi=13.5pt] (0.1,4.5) -- (0.25,2.5) -- (0.1,0.55);
+% foot
+\draw[limbo=9pt] (0.1,0.4) -- (0.95,0.4);
+\draw[limbi=7.5pt] (0.1,0.4) -- (0.95,0.4);
+% neck
+\draw[limbo=9pt] (0.05,8.75) -- (0.05,8.1);
+\draw[limbi=7.5pt] (0.05,8.75) -- (0.05,8.1);
+% head
+\draw[line width=1pt,black!55,fill=black!7] (0.15,9.4) circle (0.65);
+% torso: closed smooth curve passing through B (belly)
+\draw[line width=1pt,black!55,fill=black!7,smooth cycle]
+  plot coordinates {(-0.75,8.1) (-1.0,6.4) (-0.85,4.5) (0.1,4.3) (1.05,4.5)
+                    (1.35,5.8) (1.05,7.0) (0.85,8.1) (0.05,8.4)};
+% hanging arm
+\draw[limbo=10pt] (-0.1,7.6) -- (-0.45,6.0) -- (-0.1,4.8);
+\draw[limbi=8.5pt] (-0.1,7.6) -- (-0.45,6.0) -- (-0.1,4.8);
+% abdomen region
+\draw[cF,dashed,line width=1pt] (B) circle (0.5);
+\node[lab,anchor=east] at (-1.1,5.8) {abdomen};
+\draw[black!50,line width=0.4pt] (-1.1,5.8) -- (-0.85,5.8);
+
+% ---- external agent: finger + hand + forearm ----
+\draw[limbo=10pt] (1.55,5.8) -- (3.1,5.8);                       % finger
+\draw[limbi=8.6pt] (1.55,5.8) -- (3.1,5.8);
+\draw[line width=1pt,black!55,fill=black!7] (3.9,5.8) ellipse (0.85 and 0.58); % hand
+\draw[limbo=15pt] (4.55,5.95) -- (6.5,6.9);                      % forearm
+\draw[limbi=13.5pt] (4.55,5.95) -- (6.5,6.9);
+\draw[fvec] (3.3,6.5) -- (1.75,6.5) node[midway,above,lab]{$\mathbf F$};  % applied force
+\node[lab,align=center] at (4.8,4.25) {external agent\\(fingertip)};
+
+% ---- color legend ----
+\node[lab,anchor=west,font=\footnotesize\bfseries] at (2.6,3.55) {Legend};
+\foreach \yy/\col/\txt in {
+   3.05/cN/{normal: $\mathbf n,\ t_n\mathbf n,\ \sigma_{ii}$},
+   2.50/cS/{shear: $\mathbf t_s,\ \tau_{ij}$},
+   1.95/cT/{traction: $\mathbf t=\symbf{\sigma}\mathbf n$},
+   1.40/cF/{force and contact: $\mathbf F,\ S,\ \Delta\mathbf F$},
+   0.85/black!60/{geometry: $\mathbf a,\ \mathbf b,\ \Delta\mathbf A$}
+}{
+  \draw[\col,line width=1.2pt] (2.6,\yy) -- (3.1,\yy);
+  \node[lab,anchor=west] at (3.2,\yy) {\txt};
+}
+\end{tikzpicture}
+\caption{Geometric sagittal model of the body, with an external agent (fingertip)
+         applying a force $\mathbf F$ on the abdomen. The color code of the legend is reused in the following figures.}
+\end{figure}
+
+%% =====================================================================
+%% FIGURE (b): tissue cross-section under indentation
+%%   n, t, t_n n, t_s, theta, psi, contact patch S, F_total
+%% Self-contained: NO \layerfill macro and NO declare-function needed.
+%% (layer boundaries are written inline as  y = -b - a*exp(-x^2/s) )
+%% Preamble must load: tikz (+ \usetikzlibrary{arrows.meta,calc}),
+%%                     amsmath, amssymb, bm, xcolor
+%% Usage: \input{fig_b_tissue}
+%% =====================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small, line cap=round, line join=round,
+  vec/.style={-{Stealth[length=2.6mm,width=2mm]},line width=1.1pt},
+  nvec/.style={vec,cN}, tvec/.style={vec,cT},
+  svec/.style={vec,cS}, fvec/.style={vec,cF},
+  lab/.style={font=\footnotesize,inner sep=1.5pt},
+  bl/.style={lab,fill=white,fill opacity=0.8,text opacity=1,rounded corners=1pt},
+]
+% local frame: x right, z up, y into the page. Origin = skin surface, finger axis.
+\begin{scope}
+
+  % ------------------------------------------------------------------
+  % Heterogeneous layers. Boundaries (x in [-3.4,3.4]):
+  %   b0: y = -0.70*exp(-x^2/1.5)          (skin surface)
+  %   b1: y = -0.25-0.60*exp(-x^2/1.8)
+  %   b2: y = -0.80-0.45*exp(-x^2/2.2)
+  %   b3: y = -1.70-0.28*exp(-x^2/2.8)
+  %   b4: y = -2.00-0.15*exp(-x^2/3.4)
+  %   b5: y = -3.00                         (flat bottom)
+  % ------------------------------------------------------------------
+  % epidermis (b0 -> b1)
+  \fill[lEpi] plot[domain=-3.4:3.4,samples=60] ({\x},{-0.70*exp(-(\x*\x)/1.5)})
+           -- plot[domain=3.4:-3.4,samples=60] ({\x},{-0.25-0.60*exp(-(\x*\x)/1.8)}) -- cycle;
+  % dermis (b1 -> b2)
+  \fill[lDer] plot[domain=-3.4:3.4,samples=60] ({\x},{-0.25-0.60*exp(-(\x*\x)/1.8)})
+           -- plot[domain=3.4:-3.4,samples=60] ({\x},{-0.80-0.45*exp(-(\x*\x)/2.2)}) -- cycle;
+  % adipose tissue (b2 -> b3)
+  \fill[lAdi] plot[domain=-3.4:3.4,samples=60] ({\x},{-0.80-0.45*exp(-(\x*\x)/2.2)})
+           -- plot[domain=3.4:-3.4,samples=60] ({\x},{-1.70-0.28*exp(-(\x*\x)/2.8)}) -- cycle;
+  % fascia (b3 -> b4)
+  \fill[lFas] plot[domain=-3.4:3.4,samples=60] ({\x},{-1.70-0.28*exp(-(\x*\x)/2.8)})
+           -- plot[domain=3.4:-3.4,samples=60] ({\x},{-2.00-0.15*exp(-(\x*\x)/3.4)}) -- cycle;
+  % muscle (b4 -> flat bottom)
+  \fill[lMus] plot[domain=-3.4:3.4,samples=60] ({\x},{-2.00-0.15*exp(-(\x*\x)/3.4)})
+           -- (3.4,-3) -- (-3.4,-3) -- cycle;
+  % boundary lines
+  \draw[black!50,line width=0.4pt] plot[domain=-3.4:3.4,samples=60] ({\x},{-0.70*exp(-(\x*\x)/1.5)});
+  \draw[black!50,line width=0.4pt] plot[domain=-3.4:3.4,samples=60] ({\x},{-0.25-0.60*exp(-(\x*\x)/1.8)});
+  \draw[black!50,line width=0.4pt] plot[domain=-3.4:3.4,samples=60] ({\x},{-0.80-0.45*exp(-(\x*\x)/2.2)});
+  \draw[black!50,line width=0.4pt] plot[domain=-3.4:3.4,samples=60] ({\x},{-1.70-0.28*exp(-(\x*\x)/2.8)});
+  \draw[black!50,line width=0.4pt] plot[domain=-3.4:3.4,samples=60] ({\x},{-2.00-0.15*exp(-(\x*\x)/3.4)});
+  \draw[black!50,line width=0.4pt] (-3.4,0) -- (-3.4,-3) -- (3.4,-3) -- (3.4,0);
+
+  % layer names
+  \foreach \ly/\nm in {-0.12/Epidermis, -0.55/Dermis, -1.25/Adipose tissue,
+                       -1.85/Fascia, -2.5/Muscle}{
+    \draw[black!50,line width=0.4pt] (3.4,\ly) -- (3.65,\ly);
+    \node[lab,anchor=west,font=\scriptsize] at (3.65,\ly) {\nm};}
+  \node[lab,anchor=east,align=right,font=\scriptsize] at (3.3,-2.68)
+     {$\Psi(\mathbf E,\mathbf x),\ \symbf{\eta}(\mathbf x),\ \rho(\mathbf x)$\\
+      vary from layer to layer};
+
+  % ---- finger, contact patch S, applied force ----
+  \draw[line width=0.9pt,black!60,fill=black!10,rounded corners=7pt]
+       (-0.55,-0.68) rectangle (0.55,1.5);                          % finger
+  \draw[cF,line width=2.4pt] plot[domain=-0.75:0.75,samples=25]
+       ({\x},{-0.70*exp(-(\x*\x)/1.5)});                            % contact patch S
+  \node[lab,cF,anchor=east] at (-0.85,-0.22) {$S$};
+  \node[lab,anchor=west,align=left] at (0.75,0.95) {agent\\(finger)};
+  \draw[fvec,line width=1.6pt] (0,2.25) -- (0,1.55);                % F_total
+  \node[lab,cF,anchor=west] at (0.15,2.05)
+       {$\mathbf F_{\text{total}}=\iint_S\mathbf t\,dA$};
+
+  % ---- point x0 on the flank of the dent ----
+  \pgfmathsetmacro{\bxo}{-0.235}
+  \pgfmathsetmacro{\byo}{-0.70*exp(-(\bxo*\bxo)/1.5)}
+  \pgfmathsetmacro{\bslope}{0.70*(2*\bxo/1.5)*exp(-(\bxo*\bxo)/1.5)}
+  \pgfmathsetmacro{\bang}{atan(\bslope)}          % local tilt, about -11.9 deg
+  \coordinate (P) at (\bxo,\byo);
+
+  % reference axis z and angle theta between n and z
+  \draw[dashed,black!55,line width=0.6pt] (P) -- ++(0,1.15) node[above,lab]{$z$};
+  \path (P) ++({90+\bang}:0.85) coordinate (a0);
+  \draw[black!70,line width=0.5pt] (a0) arc[start angle={90+\bang},end angle=90,radius=0.85];
+  \node[bl,anchor=east] at ($(P)+(-0.06,0.72)$) {$\theta\!\approx\!12.9^\circ$};
+
+  % local frame (tangent / normal) and decomposition of t   [schematic scale]
+  \begin{scope}[shift={(P)},rotate=\bang]
+    \draw[dashed,black!45,line width=0.6pt] (-1.5,0) -- (2.2,0);            % tangent plane
+    \node[lab,black!60,anchor=west,font=\scriptsize] at (2.0,0.12) {tangent plane};
+    \draw[nvec] (0,0) -- (0,1.1) node[right,bl,xshift=1pt]{$\mathbf n$};     % n
+    \draw[nvec] (0,0) -- (0,-1.55);                                          % t_n n
+    \draw[svec] (0,-1.55) -- (0.7,-1.55);                                    % t_s
+    \draw[tvec] (0,0) -- (0.7,-1.55);                                        % t
+    \draw[black!70,line width=0.5pt] (0,-1.35) -- (0.2,-1.35) -- (0.2,-1.55);% right angle
+    \draw[black!70,line width=0.5pt] (0,-0.75) arc[start angle=-90,end angle=-65.7,radius=0.75]; % psi
+    \node[bl,anchor=east] at (0,-0.72) {$t_n\mathbf n$};
+    \node[bl,anchor=west] at (0.5,-0.55) {$\mathbf t$};
+    \node[bl,anchor=north] at (0.38,-1.58) {$\mathbf t_s$};
+    \node[font=\scriptsize,black!70] at (0.22,-1.0) {$\psi$};
+  \end{scope}
+  \fill (P) circle (1.7pt);
+  \draw[black!60,line width=0.4pt] (P) -- (-0.75,-1.05);
+  \node[bl,anchor=east] at (-0.75,-1.05) {$\mathbf x_0$};
+
+  % global axes (y points into the page)
+  \draw[->,line width=0.8pt] (-3.2,0.55) -- (-2.5,0.55) node[right,lab]{$x$};
+  \draw[->,line width=0.8pt] (-3.2,0.55) -- (-3.2,1.25) node[above,lab]{$z$};
+  \draw[line width=0.6pt] (-3.2,0.55) circle (0.1);
+  \draw[line width=0.6pt] (-3.27,0.48) -- (-3.13,0.62) (-3.27,0.62) -- (-3.13,0.48);
+  \node[lab] at (-3.5,0.28) {$y$};
+\end{scope}
+\end{tikzpicture}
+\caption[Cross-section of layered soft tissue under a fingertip.]{%
+         Cross-section ($xz$ plane) of layered, heterogeneous soft tissue under a
+         fingertip. At $\mathbf x_0$ the traction $\mathbf t=\symbf{\sigma}\mathbf n$ is
+         split into a normal part $t_n\mathbf n$ and a tangential part $\mathbf t_s$.
+         Shear is exaggerated for legibility; $\theta\approx12.9^\circ$ is the true tilt of
+         $\mathbf n$ with respect to $z$.}
+\label{fig:tissue-section}
+\end{figure}
+
+%% =====================================================================
+%% FIGURE (c): stress cube (oblique projection) + numerical tensor
+%% Self-contained: no macros/functions needed in preamble.tex.
+%% Preamble must load: tikz (+ \usetikzlibrary{arrows.meta,calc}),
+%%                     amsmath, amssymb, bm, xcolor
+%% Included inline below; no separate figure file is required.
+%% =====================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small, line cap=round, line join=round,
+  vec/.style={-{Stealth[length=2.6mm,width=2mm]},line width=1.1pt},
+  nvec/.style={vec,cN}, svec/.style={vec,cS},
+  lab/.style={font=\footnotesize,inner sep=1.5pt},
+  bl/.style={lab,fill=white,fill opacity=0.8,text opacity=1,rounded corners=1pt},
+]
+% ---- cube: faces front (-y), right (+x), top (+z); y axis points to the back ----
+\begin{scope}[scale=1.35]
+  \draw[fill=black!4,line width=0.8pt] (0,0) rectangle (1.6,1.6);
+  \draw[fill=black!8,line width=0.8pt] (1.6,0) -- (2.4,0.56) -- (2.4,2.16) -- (1.6,1.6) -- cycle;
+  \draw[fill=black!12,line width=0.8pt] (0,1.6) -- (0.8,2.16) -- (2.4,2.16) -- (1.6,1.6) -- cycle;
+  \draw[dashed,black!40,line width=0.5pt] (0.8,0.56) -- (0.8,2.16) (0.8,0.56) -- (2.4,0.56) (0.8,0.56) -- (0,0);
+  % +z face: sigma_zz, tau_zx, tau_zy
+  \draw[nvec] (1.2,1.88) -- (1.2,2.5) node[above,lab]{$\sigma_{zz}$};
+  \draw[svec] (0.6,1.78) -- (1.05,1.78) node[midway,below,bl,font=\scriptsize]{$\tau_{zx}$};
+  \draw[svec] (1.4,1.75) -- ++(0.41,0.285) node[right,bl,font=\scriptsize]{$\tau_{zy}$};
+  % +x face: sigma_xx, tau_xy, tau_xz
+  \draw[nvec] (2.0,1.08) -- (2.75,1.08) node[right,lab]{$\sigma_{xx}$};
+  \draw[svec] (1.8,0.62) -- ++(0.33,0.23) node[below right,bl,font=\scriptsize,xshift=-2pt]{$\tau_{xy}$};
+  \draw[svec] (2.25,1.3) -- (2.25,1.75) node[right,bl,font=\scriptsize]{$\tau_{xz}$};
+  % -y face (front): sigma_yy, tau_yx, tau_yz
+  \draw[nvec] (0.8,0.8) -- (0.2,0.38) node[left,lab]{$\sigma_{yy}$};
+  \draw[svec] (1.3,1.25) -- (0.75,1.25) node[left,bl,font=\scriptsize]{$\tau_{yx}$};
+  \draw[svec] (1.3,0.75) -- (1.3,0.25) node[below,bl,font=\scriptsize]{$\tau_{yz}$};
+  % small axis triad
+  \draw[->,line width=0.7pt] (-1.1,0.3) -- (-0.5,0.3) node[right,lab]{$x$};
+  \draw[->,line width=0.7pt] (-1.1,0.3) -- (-1.1,0.9) node[above,lab]{$z$};
+  \draw[->,line width=0.7pt] (-1.1,0.3) -- ++(0.41,0.285) node[above right,lab]{$y$};
+\end{scope}
+
+% ---- numerical tensor (kPa): normal = blue, shear = green ----
+\node[anchor=center,font=\footnotesize] at (5.65,4.0)
+     {$\symbf{\sigma}(\mathbf x_0)\ [\mathrm{kPa}]$};
+\node[anchor=center] at (5.65,2.75) {$%
+ \begin{bmatrix}
+   \textcolor{cN}{-4.0} & \textcolor{cS}{1.2} & \textcolor{cS}{-0.8}\\
+   \textcolor{cS}{1.2} & \textcolor{cN}{-3.5} & \textcolor{cS}{0.5}\\
+   \textcolor{cS}{-0.8} & \textcolor{cS}{0.5} & \textcolor{cN}{-12.0}
+ \end{bmatrix}$};
+\node[anchor=center,align=center,font=\scriptsize,text width=4.0cm] at (6.1,0.5)
+     {$\symbf{\sigma}=\symbf{\sigma}^{T}\ (\tau_{ij}=\tau_{ji})$\\
+       arrows = positive convention;\\
+       negative value = compression\\($\sigma_{zz}=-12$ kPa)};
+\end{tikzpicture}
+\caption[Stress components on a material element at $\mathbf x_0$.]{%
+         Material element at $\mathbf x_0$ and the Cauchy stress tensor $\symbf{\sigma}$.
+         Normal stresses $\sigma_{ii}$ (blue) and shear stresses $\tau_{ij}$ (green).
+         Arrows follow the positive (tensile) convention; the negative diagonal entries
+         mean compression, with $\sigma_{zz}=-12$ kPa dominant.}
+\label{fig:stress-cube}
+\end{figure}
+
+%% =====================================================================
+%% FIGURE (d): surface element  dA = a x b ,  dF = t dA
+%% Self-contained: no macros/functions needed in preamble.tex.
+%% Preamble must load: tikz (+ \usetikzlibrary{arrows.meta,calc}),
+%%                     amsmath, amssymb, bm, xcolor
+%% Included inline below; no separate figure file is required.
+%% =====================================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small, line cap=round, line join=round,
+  vec/.style={-{Stealth[length=2.6mm,width=2mm]},line width=1.1pt},
+  nvec/.style={vec,black!65}, fvec/.style={vec,black},
+  lab/.style={font=\footnotesize,inner sep=1.5pt},
+]
+\coordinate (O) at (0,0);
+% patch spanned by a and b
+\draw[fill=black!8,draw=black!55,line width=0.7pt]
+     (O) -- ++(2.5,-0.25) -- ++(0.9,1.2) -- ++(-2.5,0.25) -- cycle;
+\draw[vec,black!65] (O) -- ++(2.5,-0.25) node[midway,below,lab]{$\mathbf a$};
+\draw[vec,black!65] (O) -- ++(0.9,1.2)   node[midway,left,lab]{$\mathbf b$};
+\coordinate (M) at ($(O)+(1.7,0.475)$);                         % patch center
+\draw[nvec] (M) -- ++(-0.1,1.5) node[right,lab]{$\Delta\mathbf A$};
+\draw[fvec] (M) -- ++(0.1,-1.0) node[right,lab]{$\Delta\mathbf F$};
+\draw[black!70,line width=0.5pt] ($(M)+(0,0.25)$) -- ++(0.2,0) -- ++(0,-0.25); % right-angle mark
+% numerical values
+\node[lab,anchor=north west,align=left,font=\scriptsize] at (4.4,2.2) {%
+  $\mathbf a=(0.01,\,0,\,-0.002)$ m\\[2pt]
+  $\mathbf b=(0,\,0.01,\,0.001)$ m\\[2pt]
+  $\Delta\mathbf A=(2,-1,10)\!\times\!10^{-5}$ m$^2$\\[2pt]
+  $\Delta A\approx1.025\!\times\!10^{-4}$ m$^2$\\[2pt]
+  $\mathbf n\approx\Delta\mathbf A/\Delta A=(0.195,-0.098,0.976)$\\[2pt]
+  $\Delta\mathbf F=\mathbf t\,\Delta A\approx(-0.174,\,0.111,\,-1.221)$ N};
+\end{tikzpicture}
+\caption[Surface element spanned by tangent vectors $\mathbf a$ and $\mathbf b$.]{%
+         Surface element spanned by the tangent vectors $\mathbf a$ and $\mathbf b$:
+         $\Delta\mathbf A=\mathbf a\times\mathbf b$ gives the oriented area, and
+         $\Delta\mathbf F=\mathbf t\,\Delta A$ is the force on the patch
+         (with a compressive normal component opposing $\Delta\mathbf A$).}
+\label{fig:area-element}
+\end{figure}
+
+When an external agent (such as a fingertip) indents a deformable surface, the contact occurs over a finite, evolving area $S$ rather than a single geometric point. We replace the concentrated force with the \textbf{Cauchy traction vector} $\mathbf{t}$, defined as the force per unit deformed area:
+
+\begin{equation}
+\mathbf{t}(\mathbf{x}, \mathbf{n}) = \lim_{\Delta A \to 0} \frac{\Delta \mathbf{F}}{\Delta A}
+\end{equation}
+
+Here, $\mathbf{x} \in \mathbb{R}^3$ denotes the spatial position vector, and $\mathbf{n}(\mathbf{x})$ is the outward unit normal vector to the surface at $\mathbf{x}$. Because the surface is geometrically heterogeneous and undergoes finite deformation during indentation, $\mathbf{n}(\mathbf{x})$ varies continuously across space and time.
+
+Internally, the medium resists deformation not only along the axis of compression (normal response) but also laterally as tissue layers slide past one another (shear response). For a classical continuum without distributed body couples, angular-momentum balance implies that the second-order \textbf{Cauchy stress tensor} $\symbf{\sigma}$ is symmetric. In Cartesian coordinates, it is represented by:
+
+\begin{equation}
+\symbf{\sigma}(\mathbf{x}) =
+\begin{bmatrix}
+\sigma_{xx} & \tau_{xy} & \tau_{xz} \\
+\tau_{xy} & \sigma_{yy} & \tau_{yz} \\
+\tau_{xz} & \tau_{yz} & \sigma_{zz}
+\end{bmatrix}
+\end{equation}
+
+The diagonal components ($\sigma_{ii}$) represent normal stresses, while the off-diagonal components ($\tau_{ij}$, for $i \neq j$) represent shear stresses; symmetry gives $\tau_{ij} = \tau_{ji}$. By the \textbf{Cauchy Stress Theorem}, the surface traction vector is obtained by applying the stress tensor to the unit normal:
+
+\begin{equation}
+\mathbf{t}(\mathbf{x}, \mathbf{n}) = \symbf{\sigma}(\mathbf{x})\,\mathbf{n}
+\end{equation}
+
+\subsubsection{Finite Deformation, Heterogeneity, and Governing Equations}
+
+Let $\mathbf{u}(\mathbf{x}, t)$ be the displacement vector field mapping each material particle from its reference configuration to its deformed state. Because soft tissues experience large deformations, we use the nonlinear \textbf{Green-Lagrange strain tensor} $\mathbf{E}$:
+
+\begin{equation}
+\mathbf{E} = \frac{1}{2} \left( \nabla \mathbf{u} + (\nabla \mathbf{u})^T + (\nabla \mathbf{u})^T \nabla \mathbf{u} \right)
+\end{equation}
+
+The relationship between internal stress and strain is governed by \textbf{constitutive equations}. Because biological tissue consists of distinct layers (epidermis, dermis, adipose tissue, fascia, and muscle) with varying fluid content, the medium is both \textit{heterogeneous} (properties depend on position $\mathbf{x}$) and \textit{visco-hyperelastic} (nonlinear elastic response coupled with time-dependent viscous dissipation). For a hyperelastic material, stress is derived from a strain-energy density function $\Psi(\mathbf{E}, \mathbf{x})$:
+
+\begin{equation}
+\mathbf{S} = \frac{\partial \Psi(\mathbf{E}, \mathbf{x})}{\partial \mathbf{E}} + \symbf{\eta}(\mathbf{x}) : \dot{\mathbf{E}}
+\end{equation}
+
+where $\mathbf{S}$ is the Second Piola-Kirchhoff stress tensor (energetically conjugate to $\mathbf{E}$), and $\symbf{\eta}(\mathbf{x}) : \dot{\mathbf{E}}$ accounts for rate-dependent viscous resistance. 
+
+Finally, Newton's second law generalizes to the local \textbf{Cauchy momentum equation}:
+
+\begin{equation}
+\nabla \cdot \symbf{\sigma} + \mathbf{b} = \rho(\mathbf{x}) \frac{D\mathbf{v}}{Dt}
+\end{equation}
+
+where $\nabla \cdot \symbf{\sigma}$ is the divergence of the stress tensor, $\mathbf{b}$ represents body forces per unit volume (e.g., gravity), $\rho(\mathbf{x})$ is the spatially varying mass density, and $\frac{D\mathbf{v}}{Dt}$ is the material derivative of velocity.
+
+\subsubsection{Role of the Cross Product in Resultant Force Computation}
+
+To determine the total macroscopic force $\mathbf{F}_{\text{total}}$ experienced by the indenting agent over a curved, heterogeneous surface $S$, we integrate the traction vector across the contact patch. Parametrizing the surface as $\mathbf{r}(u, v)$, the differential oriented area vector $d\mathbf{A} = \mathbf{n}\,dA$ is constructed directly via the cross product of the tangent vectors:
+
+\begin{equation}
+\mathbf{F}_{\text{total}} = \iint_S \mathbf{t} \, dA = \iint_S \symbf{\sigma}(\mathbf{r}(u,v)) \cdot \left( \frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v} \right) du \, dv
+\end{equation}
+
+\subsubsection{Numerical Example: Localized Indentation on an Inclined Patch}
+
+Consider a localized, quasi-static indentation on a small patch of soft tissue. At a specific point $\mathbf{x}_0$ on the deformed surface, the local geometry has an outward unit normal tilted at an angle due to the curvature of the indentation:
+
+\begin{equation}
+\mathbf{n} = \begin{bmatrix} 0.20 \\ -0.10 \\ 0.9747 \end{bmatrix} \quad (\text{note that } \|\mathbf{n}\| \approx 1)
+\end{equation}
+
+Suppose the heterogeneous tissue at $\mathbf{x}_0$ exhibits a local Cauchy stress tensor (in kilopascals, $\text{kPa} = 10^3\,\text{N/m}^2$) given by:
+
+\begin{equation}
+\symbf{\sigma}(\mathbf{x}_0) = \begin{bmatrix} 
+-4.0 & 1.2 & -0.8 \\ 
+1.2 & -3.5 & 0.5 \\ 
+-0.8 & 0.5 & -12.0 
+\end{bmatrix} \text{ kPa}
+\end{equation}
+
+Here, the negative diagonal values indicate compression, with the primary compressive stress ($\sigma_{zz} = -12.0\text{ kPa}$) acting along the $z$-axis, accompanied by lateral shear stresses ($\tau_{xy}, \tau_{xz}, \tau_{yz}$) caused by tissue displacement.
+
+\subsubsection*{Step 1: Compute the Local Traction Vector}
+Using $\mathbf{t} = \symbf{\sigma} \cdot \mathbf{n}$, we perform the matrix-vector multiplication:
+
+\begin{align}
+t_x &= (-4.0)(0.20) + (1.2)(-0.10) + (-0.8)(0.9747) = -0.80 - 0.12 - 0.7798 = -1.70\text{ kPa} \\
+t_y &= (1.2)(0.20) + (-3.5)(-0.10) + (0.5)(0.9747) = 0.24 + 0.35 + 0.4874 = 1.08\text{ kPa} \\
+t_z &= (-0.8)(0.20) + (0.5)(-0.10) + (-12.0)(0.9747) = -0.16 - 0.05 - 11.6964 = -11.91\text{ kPa}
+\end{align}
+
+Thus, the local traction vector is:
+\begin{equation}
+\mathbf{t} = \begin{bmatrix} -1.70 \\ 1.08 \\ -11.91 \end{bmatrix} \text{ kPa}
+\end{equation}
+
+\subsubsection*{Step 2: Decompose into Normal and Shear Traction Components}
+The magnitude of the traction acting strictly perpendicular (normal) to the tilted tissue surface is found via the dot product:
+
+\begin{equation}
+t_n = \mathbf{t} \cdot \mathbf{n} = (-1.70)(0.20) + (1.08)(-0.10) + (-11.91)(0.9747) = -12.06\text{ kPa}
+\end{equation}
+
+The tangential (shear) traction vector $\mathbf{t}_s$ sliding along the skin surface is the remainder:
+
+\begin{equation}
+\mathbf{t}_s = \mathbf{t} - t_n \mathbf{n} = \begin{bmatrix} -1.70 \\ 1.08 \\ -11.91 \end{bmatrix} - (-12.06)\begin{bmatrix} 0.20 \\ -0.10 \\ 0.9747 \end{bmatrix} = \begin{bmatrix} 0.71 \\ -0.13 \\ -0.16 \end{bmatrix} \text{ kPa}
+\end{equation}
+
+\subsubsection*{Step 3: Estimate Total Force Over a Small Contact Element}
+If this stress state is approximately uniform across a small fingertip contact element defined by two local surface tangent vectors $\mathbf{a} = (0.01, 0, -0.002)\text{ m}$ and $\mathbf{b} = (0, 0.01, 0.001)\text{ m}$, the differential area vector is:
+
+\begin{equation}
+\Delta \mathbf{A} = \mathbf{a} \times \mathbf{b} = \begin{bmatrix} 0.00002 \\ -0.00001 \\ 0.00010 \end{bmatrix} \text{ m}^2 \quad (\text{Area } \Delta A = \|\Delta \mathbf{A}\| \approx 1.025 \times 10^{-4}\text{ m}^2)
+\end{equation}
+
+Multiplying the traction vector $\mathbf{t}$ (in $\text{N/m}^2$) by the scalar area $\Delta A$ yields the localized force vector acting on the tissue patch:
+
+\begin{equation}
+\Delta \mathbf{F} = \mathbf{t} \, \Delta A = \begin{bmatrix} -1700 \\ 1080 \\ -11910 \end{bmatrix} \text{ N/m}^2 \times (1.025 \times 10^{-4}\text{ m}^2) \approx \begin{bmatrix} -0.174 \\ 0.111 \\ -1.221 \end{bmatrix} \text{ N}
+\end{equation}
+
+This demonstrates how a predominantly vertical indentation produces coupled lateral reaction forces ($F_x$ and $F_y$) due to both the geometric curvature of the surface ($\mathbf{n}$) and the internal shear resistance of the heterogeneous medium ($\symbf{\sigma}$).
+
+\textbf{Now, consider multiple forces acting in a piece of human skin.}
+
+\subsection{Competing Traction Fields, Anisotropy, and Soft-Tissue Rupture}
+
+Consider a scenario in which a membrane of biological skin is stretched simultaneously by multiple opposing groups of forces - represented as distinct vector fields acting across its boundaries and interior. Rather than reaching a permanent static equilibrium, the competing vector groups wage a mechanical tug-of-war until the tissue reaches its structural limit, tears along a fracture plane, and accelerates toward the dominant force group. Modeling this phenomenon requires coupling \textbf{multi-field boundary tractions}, \textbf{structural anisotropy}, and \textbf{Continuum Damage Mechanics}.
+
+The figure illustrates a skin patch reinforced by collagen fibers oriented at an angle $\alpha$, subjected to two competing traction fields $\mathbf{t}^{(1)}$ and $\mathbf{t}^{(2)}$ until failure occurs along the fracture zone ($d \to 1$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15, >=stealth]
+    % Deformed skin patch background
+    \fill[red!8!white] (0,0) .. controls (1.5,0.2) and (3.5,-0.2) .. (5,0) 
+        -- (5.3,3) .. controls (3.5,2.8) and (1.5,3.2) .. (0,3) -- cycle;
+    \draw[thick, red!40!black] (0,0) .. controls (1.5,0.2) and (3.5,-0.2) .. (5,0) 
+        -- (5.3,3) .. controls (3.5,2.8) and (1.5,3.2) .. (0,3) -- cycle;
+
+    % Langer's lines (Collagen fiber orientation a_0)
+    \foreach \y in {0.4, 0.9, 1.4, 1.9, 2.4} {
+        \draw[dashed, gray!70!black, thin] (0.2,\y) -- (4.9,\y+0.35);
+    }
+    \draw[->, thick, gray!80!black] (3.6,0.5) -- (4.5,0.57) node[below right, font=\small] {$\mathbf{a}_0$ (Langer's lines)};
+
+    % Diffuse Phase-Field Fracture Zone (d -> 1)
+    \fill[red!45!black, opacity=0.35] (2.4,0.02) .. controls (2.6,1.0) and (2.2,2.0) .. (2.5,2.98) 
+        -- (2.8,2.98) .. controls (2.5,2.0) and (2.9,1.0) .. (2.7,0.02) -- cycle;
+    \draw[very thick, red!80!black] (2.55,0.02) .. controls (2.75,1.0) and (2.35,2.0) .. (2.65,2.98);
+    \node[red!80!black, font=\small\bfseries, fill=white, inner sep=1.5pt, rounded corners=2pt] at (2.6,1.5) {$d \to 1$ (Rupture)};
+
+    % Competing Traction Field 1 (Left - Dominant Group)
+    \foreach \y in {0.5, 1.0, 1.5, 2.0, 2.5} {
+        \draw[->, very thick, blue!75!black] (0,\y) -- (-1.3,\y-0.15);
+    }
+    \node[blue!75!black, font=\small\bfseries, align=center] at (-0.8, 3.0) {Dominant Field\\$\mathbf{t}^{(1)}(\mathbf{x}, t)$};
+
+    % Competing Traction Field 2 (Right - Weaker/Opposing Group)
+    \foreach \y in {0.6, 1.2, 1.8, 2.4} {
+        \draw[->, thick, orange!85!black] (5.15,\y) -- (6.0,\y+0.1);
+    }
+    \node[orange!85!black, font=\small\bfseries, align=center] at (5.8, 3.0) {Opposing Field\\$\mathbf{t}^{(2)}(\mathbf{x}, t)$};
+
+    % Principal stress indicator
+    \draw[<->, thick, purple!80!black] (2.1,2.3) -- (3.1,2.3) node[midway, above, font=\footnotesize] {$\sigma_1 > \sigma_{\text{crit}}$};
+\end{tikzpicture}
+\caption{Schematic of a heterogeneous, anisotropic skin patch subjected to competing traction fields $\mathbf{t}^{(1)}$ and $\mathbf{t}^{(2)}$. Rupture ($d \to 1$) initiates when the maximum principal stress $\sigma_1$ exceeds the directional strength across the collagen fibers $\mathbf{a}_0$, decoupling the tissue and accelerating the left segment toward the dominant field $\mathbf{t}^{(1)}$.}
+\label{fig:skin_rupture}
+\end{figure}
+
+\subsection{Superposition of Competing Traction Fields}
+
+When $N$ distinct groups of forces act on a deformable domain $\Omega$ with boundary $\partial\Omega$, each group $k \in \{1, \dots, N\}$ generates a spatially and temporally varying \textbf{traction field} $\mathbf{t}^{(k)}(\mathbf{x}, t)$ on its contact patch $\Gamma_k \subseteq \partial\Omega$, and may also generate a distributed body-force field $\mathbf{b}^{(k)}(\mathbf{x}, t)$ within $\Omega$.
+
+On the traction-loaded (Neumann) boundary, let $\mathcal{A}(\mathbf{x}) = \{k : \mathbf{x} \in \Gamma_k\}$ denote the set of active traction fields. The prescribed traction is the sum of those fields and equals the Cauchy traction:
+
+\begin{equation}
+\mathbf{t}_{\text{net}}(\mathbf{x}, t)
+= \sum_{k \in \mathcal{A}(\mathbf{x})} \mathbf{t}^{(k)}(\mathbf{x}, t)
+= \symbf{\sigma}(\mathbf{x}, t)\,\mathbf{n}(\mathbf{x})
+\end{equation}
+
+While the tissue remains intact, the internal stress field redistributes these competing loads according to the dynamic momentum balance:
+
+\begin{equation}
+\nabla_{\mathbf{x}} \cdot \symbf{\sigma}(\mathbf{x}, t)
++ \sum_{k=1}^{N} \mathbf{b}^{(k)}(\mathbf{x}, t)
+= \rho(\mathbf{x}) \frac{D\mathbf{v}}{Dt}
+\end{equation}
+
+Here, $\mathbf{v}$ is the material velocity, $\rho$ is the mass density, and each $\mathbf{b}^{(k)}$ is a body-force density. Fracture degrades local stress transfer and redistributes the loads; the resulting motion follows from the coupled momentum and damage equations rather than one traction group literally "winning."
+
+\subsection{Tissue Anisotropy and Langer's Lines}
+
+Human skin is neither homogeneous nor isotropic; its mechanical resistance is dictated by a network of collagen and elastin fibers embedded within a hydrated ground substance. Anatomically, the predominant orientation of these collagen bundles defines \textbf{Langer's lines} (cleavage lines). 
+
+To formalize this directional stiffness, let $\mathbf{a}_0(\mathbf{x})$ be a unit vector field tangent to the local collagen fiber direction in the reference configuration ($\|\mathbf{a}_0\| = 1$). We define the second-order \textbf{structural tensor} $\mathbf{M}$ via the dyadic (outer) product:
+
+\begin{equation}
+\mathbf{M} = \mathbf{a}_0 \otimes \mathbf{a}_0
+\end{equation}
+
+Using the right Cauchy-Green deformation tensor $\mathbf{C} = \mathbf{F}^T \mathbf{F}$ (where $\mathbf{F} = \mathbf{I} + \nabla_{\mathbf{X}} \mathbf{u}$ is the deformation gradient), a simplified incompressible, one-family \textit{Holzapfel-Gasser-Ogden} strain-energy density $\Psi$ has an isotropic matrix contribution and a tension-only anisotropic fiber contribution:
+
+\begin{equation}
+\Psi(\mathbf{C}, \mathbf{M}) = \Psi_{\text{iso}}(I_1) + \Psi_{\text{aniso}}(I_4) = \frac{\mu}{2}(I_1 - 3) + \frac{k_1}{2k_2} \left( \exp\left[k_2 \left\langle I_4 - 1 \right\rangle_+^2\right] - 1 \right)
+\end{equation}
+
+where $\mu$ is the matrix shear modulus, $k_1, k_2 > 0$ are fiber stiffness parameters, $I_1 = \operatorname{tr}(\mathbf{C})$ is the first isotropic invariant, and $I_4 = \mathbf{C} : \mathbf{M} = \mathbf{a}_0 \cdot \mathbf{C} \mathbf{a}_0$ is the squared stretch along the collagen fibers. The Macaulay bracket is defined by $\langle q\rangle_+ = \max(q,0)$, so the fiber contribution is active only in tension ($I_4 > 1$).
+
+\subsection{Fracture Criterion and Phase-Field Damage}
+
+To model the transition from continuous stretching to macroscopic rupture without mathematical singularities at the crack tip, we introduce a continuous scalar \textbf{phase-field damage variable} $d(\mathbf{x}, t) \in [0, 1]$, where $d = 0$ denotes intact skin and $d = 1$ represents complete rupture.
+
+The effective strain energy is degraded by a quadratic function $g(d) = (1 - d)^2$, balanced against the critical fracture energy release rate $G_c(\theta)$ (which depends on the angle $\theta$ relative to Langer's lines):
+
+\begin{equation}
+\Psi_{\text{eff}}(\mathbf{C}, \mathbf{M}, d) = (1 - d)^2 \Psi(\mathbf{C}, \mathbf{M}) + G_c(\theta) \left( \frac{d^2}{2\ell} + \frac{\ell}{2} \|\nabla d\|^2 \right)
+\end{equation}
+
+Here, $\ell$ is a regularization length scale controlling the width of the diffuse fracture zone. Failure initiates when the maximum principal stress $\sigma_1$ (the largest eigenvalue of $\symbf{\sigma}$) exceeds the direction-dependent critical tensile strength $\sigma_{\text{crit}}(\theta)$. Once $d \to 1$ along a fracture surface $\Gamma_c$, the degraded Cauchy stress $\symbf{\sigma}_{\text{eff}} = (1 - d)^2 \symbf{\sigma} \to \mathbf{0}$, reducing stress transfer across the damaged region.
+
+\subsection{Numerical Example: Determining the Plane of Rupture}
+
+Suppose a planar patch of skin in the $xy$-plane has collagen fibers aligned along the $x$-axis, so $\mathbf{a}_0 = (1, 0)^T$. Experimental characterization shows that the tissue has a critical tensile strength of $\sigma_{\text{crit}}^{\parallel} = 18.0\text{ MPa}$ parallel to the fibers, but only $\sigma_{\text{crit}}^{\perp} = 6.5\text{ MPa}$ perpendicular to them.
+
+At a critical instant $t = t^*$, two competing traction groups generate a localized 2D Cauchy stress state at a central point $\mathbf{x}_0$ given by:
+
+\begin{equation}
+\symbf{\sigma}(\mathbf{x}_0, t^*) = \begin{bmatrix} 
+11.0 & 3.2 \\ 
+3.2 & 6.2 
+\end{bmatrix} \text{ MPa}
+\end{equation}
+
+\subsubsection*{Step 1: Compute Principal Stresses (Eigenvalues of $\symbf{\sigma}$)}
+We find the principal stresses $\sigma_{1,2}$ by solving the characteristic equation $\det(\symbf{\sigma} - \lambda \mathbf{I}) = 0$:
+
+\begin{equation}
+\lambda = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \tau_{xy}^2}
+\end{equation}
+
+Substituting the stress components:
+
+\begin{align}
+\lambda &= \frac{11.0 + 6.2}{2} \pm \sqrt{\left(\frac{11.0 - 6.2}{2}\right)^2 + (3.2)^2} \\
+\lambda &= 8.6 \pm \sqrt{(2.4)^2 + 10.24} = 8.6 \pm \sqrt{16.0} = 8.6 \pm 4.0
+\end{align}
+
+Thus, the principal stresses are $\sigma_1 = 12.6\text{ MPa}$ and $\sigma_2 = 4.6\text{ MPa}$.
+
+\subsubsection*{Step 2: Find the Principal Direction (Eigenvector for $\sigma_1$)}
+To determine the direction $\mathbf{v}_1 = (v_x, v_y)^T$ along which the maximum tensile stress acts, we solve $(\symbf{\sigma} - \sigma_1 \mathbf{I})\mathbf{v}_1 = \mathbf{0}$:
+
+\begin{equation}
+\begin{bmatrix}
+11.0 - 12.6 & 3.2 \\
+3.2 & 6.2 - 12.6
+\end{bmatrix}
+\begin{bmatrix}
+v_x \\ v_y
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 \\ 0
+\end{bmatrix}
+\end{equation}
+
+The first row gives $v_y = 0.5v_x$. Normalizing the eigenvector yields:
+
+\begin{equation}
+\mathbf{v}_1 = \frac{1}{\sqrt{5}}
+\begin{bmatrix}
+2 \\ 1
+\end{bmatrix}
+\approx
+\begin{bmatrix}
+0.894 \\ 0.447
+\end{bmatrix},
+\qquad
+\theta_1 = \tan^{-1}\left(\frac{v_y}{v_x}\right) \approx 26.6^\circ
+\end{equation}
+
+Thus, the maximum tensile direction is about $26.6^\circ$ from the collagen fibers. Under a maximum-principal-stress criterion, a candidate crack plane is perpendicular to $\mathbf{v}_1$, but anisotropy can alter the propagation direction. Since the given strengths specify only the parallel and perpendicular limits, the critical strength at $26.6^\circ$ cannot be determined without an interpolation law for $\sigma_{\text{crit}}(\theta)$. Therefore, these data alone do not establish whether rupture initiates at this stress state.

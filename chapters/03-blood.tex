@@ -1,0 +1,573 @@
+\chapter{Blood Flow as a Complex System}
+\label{chap:blood-flow}
+
+Blood flow in the human body exhibits complex behavior due to the intricate interactions between blood cells, plasma, and the vascular network. Understanding these dynamics is crucial for diagnosing and treating various cardiovascular diseases. In this chapter, we explore the fundamental principles governing blood flow, the role of hemodynamic forces, and the impact of pathological conditions on circulatory function.
+
+Blood is essentially a compound fluid of different cellular components at different cellular concentrations, suspended in plasma, which itself is a complex mixture of water, proteins, electrolytes, and other solutes. The interactions between these components give rise to non-Newtonian flow characteristics, where the viscosity of blood varies with shear rate, and contribute to the emergent behavior observed in the circulatory system.
+
+You can find in your blood the main particles:
+
+\begin{itemize}
+  \item Red blood cells (erythrocytes - responsible for oxygen transport): % show the chemical structure 
+    \ch{C_{2952}H_{4664}N_{812}O_{832}S_8Fe_4} at typical concentrations of around 45\% by volume in human blood.
+  \item White blood cells (leukocytes - part of the immune system): % show the chemical structure 
+    \ch{C_{2920}H_{4512}N_{780}O_{800}S_8Fe_4} at typical concentrations of around 1\% by volume in human blood.
+  \item Platelets (thrombocytes - involved in blood clotting): % show the chemical structure 
+    \ch{C_{2800}H_{4320}N_{750}O_{780}S_8Fe_4} at typical concentrations of around 0.1\% by volume in human blood.
+\end{itemize}
+
+If considering only the formed elements of blood, the concentration of red blood cells dominates, typically around 99\% by volume, with white blood cells and platelets making up the remaining 1\%. This highlights the critical role of erythrocytes in oxygen transport and the relatively minor but essential contributions of leukocytes and thrombocytes to immune defense and hemostasis, respectively. The plasma is mainly composed of water (around 90\%), with dissolved proteins, electrolytes, nutrients, hormones, and waste products making up the remaining 10\%, serving as the medium for transport and biochemical interactions within the circulatory system.
+
+\section{Composition of Blood}
+
+Blood is composed of fluid plasma, red cells, white cells, platelets and various dissolved substances such as proteins, electrolytes, nutrients, hormones and waste product. 
+
+\subsection{Plasma Component of Blood}
+
+The plasma is composed mainly of water, sugar, fat, protein, \ce{Na+, K+, Ca^{2+}, Mg^{2+}, Cl-, HCO3-} and other dissolved substances, which together facilitate the transport of nutrients, hormones, and waste products throughout the circulatory system.
+
+The water \ce{H2O} concentration in the plasma is about $[92\%]^{\ce{H2O}}$, making it the predominant component and providing the medium for the dissolution and transport of various solutes within the circulatory system. The total volume of plasma, given by $V_\text{plasma} = \frac{\text{total blood volume}}{1 - \text{hematocrit}}$, is fundamental to the \textbf{blood pressure control}, which we will see in subsequent sections as it directly influences the hemodynamic forces and overall circulatory efficiency.
+
+
+\begin{figure}[h!]
+  \centering
+  \begin{tikzpicture}[scale=2]
+  \def\L{5.0}   % total length
+  \def\Rx{0.40} % big pipe vertical radius right
+  \def\Ry{0.90} % big pipe vertical radius right
+  \def\v{1.3}   % velocity magnitude
+  \def\N{3}     % velocity magnitude
+  
+  % WATER
+  \draw[horizontal water,thick]
+    (0,\Ry) -- (0,-\Ry)  coordinate (A1) --++ (\L,0) arc(-90:90:{\Rx} and \Ry) -- cycle;
+  \draw[water]
+    (\L,0) ellipse({\Rx} and \Ry);
+  
+  \draw[water]
+    (0,0) ellipse({\Rx} and \Ry);
+  %\draw[horizontal water,line width=0.1] %draw=none
+  %  (0,-\Ry) rectangle (\L,\Ry);
+  \foreach \i [evaluate={\x=(\i-0.5)/(\N+0.5)}] in {1,...,\N}{
+    \draw[gray!90] %,line width=0.05
+      (0,0) ellipse({\x*\Rx} and \x*\Ry)
+      (\L,0) ellipse({\x*\Rx} and \x*\Ry);
+    \draw[gray!90] %,dashed]  %,line width=0.05
+      (0, \x*\Ry) --++ (\L,0)
+      (0,-\x*\Ry) --++ (\L,0); %arc(90:-90:{\x*\Rx} and \x*\Ry) --++ (-\L,0);
+  }
+  %\draw[horizontal water,draw=none]
+  %  (0,{-\N/(\N+1)*\Ry}) rectangle (\L,{\N/(\N+1)*\Ry});
+  \draw[water,thick]
+    (0,0) ellipse({\Rx} and \Ry);
+  \foreach \i [evaluate={\x=(\i-0.5)/(\N+0.5)}] in {1,...,\N}{
+    \draw[gray!90] (0,0) ellipse({\x*\Rx} and \x*\Ry);
+  }
+  %\draw[mydarkblue,thick]
+  %  (0,\Ry) arc(90:-90:{\Rx} and \Ry) coordinate (A1) --++ (\L,0) arc(-90:90:{\Rx} and \Ry) -- cycle;
+  \draw[vcol!70!black,dashed,samples=100,smooth,variable=\y,domain=-1:1]
+    plot({0.4*\L+\v*(1-0.7*\y*\y)},\y*\Ry);
+  \draw[vvec] (0.4*\L,0) --++ (\v,0);
+  \foreach \i [evaluate={\y=(\i)/(\N+0.5); \vy=\v*(1-0.7*\y^2);}] in {1,...,\N}{
+    \draw[vvec] (0.4*\L, \y*\Ry) --++ (\vy,0);
+    \draw[vvec] (0.4*\L,-\y*\Ry) --++ (\vy,0);
+  }
+  
+\end{tikzpicture}
+  \caption{Schematic representation of blood flow and velocity profile within a vessel.}
+  \end{figure}
+\subsection{Red Blood Cells and Erythrocytes}
+
+Red blood cells, also known as erythrocytes, are the most abundant cellular component of plasma, primarily responsible for the transport of oxygen throughout the body. It is composed by carbon $C$, hydrogen $H$, nitrogen $N$, oxygen $O$, sulfur $S$, and iron $Fe$ atoms; or, by globins, heme groups and \ce{Fe} atoms, forming the complex protein hemoglobin, which binds and carries oxygen molecules efficiently, with the molecular structure of \ce{C_{2952}H_{4664}N_{812}O_{832}S_8Fe_4}.
+
+The iron \ce{Fe_4} is governed by six coordination bonds with the nitrogen annels, with an histidin residue available for \ce{O2}. There is a cooperative binding effect when a molecule of \ce{O2} binds to an heme group, enhancing the affinity of the remaining heme groups for oxygen and facilitating efficient oxygen uptake and release in response to varying physiological demands.
+
+There are four types of hemoglobin under normal physiological conditions, for instance:
+
+\begin{itemize}
+    \item \textbf{Hemoglobin A (HbA)}: The most common type in adults, consisting of two alpha and two beta chains.
+    \item \textbf{Hemoglobin A2 (HbA2)}: A minor adult hemoglobin, composed of two alpha and two delta chains.
+    \item \textbf{Hemoglobin F (HbF)}: The fetal form of hemoglobin, consisting of two alpha and two gamma chains, which has a higher affinity for oxygen than adult hemoglobin.
+    \item \textbf{Hemoglobin S (HbS)}: An abnormal form of hemoglobin associated with sickle cell disease, where a mutation in the beta chain leads to the characteristic sickle-shaped red blood cells under low oxygen conditions.
+\end{itemize}
+
+A very known special case is the case of glycated hemoglobin - hemoglobin molecules that have glucose molecules covalently attached to their amino groups, particularly at the N-terminal valine of the beta chains. This form of hemoglobin, commonly referred to as HbA1c, serves as an important biomarker for long-term blood glucose levels and is widely used in \textbf{the monitoring and diagnosis of diabetes mellitus}, denoted by \ce{HbA1c}.
+
+$1~{\textmu}L$ of male blood contains $\approx \ 4.2-6.4 \times 10^6$ red blood cells, while female blood typically contains slightly fewer, ranging from $\approx \ 3.9-5.6 \times 10^6$ red blood cells per microliter. 
+
+A red blood cell (RBC) is biconcave and has a membrane in which hemoglobin molecules are binded. RBC carries oxygen to the lungs and return carbon dioxide from the tissues to the lungs for exhalation.
+
+The rate of creation of hemoglobin by RBCs is a compound rate of the rate of filling of RBCs at $\approx 90\%$ of limit, denoting a related rate by concept as a function of time and erytropoiesis. Therefore, we have:
+
+\begin{equation}
+  \frac{dH}{dt} = \alpha \cdot E(t) \cdot (0.90 \cdot M_{\text{dry}}(t) - H(t))
+\end{equation}
+where 
+\begin{itemize}
+  \item $H(t)$: The hemoglobin content of a red blood cell at time $t$.
+  \item $\alpha$: A proportionality constant representing the efficiency of hemoglobin synthesis.
+  \item $E(t)$: The erythropoiesis progression function, indicating the rate of red blood cell production at time $t$.
+  \item $M_{\text{dry}}(t)$: The dry weight of the red blood cell at time $t$, representing the total mass excluding water content.
+\end{itemize}
+The blood travels in the human body through a chain of blood vessels, arteries, capillaries, at different sites and organs. Some of them demands precise regulation of flow and pressure to ensure adequate delivery of oxygen and nutrients, while others require rapid response to changes in metabolic activity or injury. The complex interplay between vascular structure, blood rheology, and hemodynamic forces enables the circulatory system to meet the diverse physiological demands of the body efficiently.
+
+Importantly, RBCs are produced at a constant rate in the bone marrow through the process of erythropoiesis, which is tightly regulated by the body's oxygen needs and hormonal signals, particularly erythropoietin. After $\approx 120$ days of circulation, RBCs are removed from the bloodstream primarily by the spleen and liver, where they are broken down and their components recycled.
+The beginning of the blood circulation process occurs in the heart, which you can figure it as a pump. The heart has two sides and four chambers: a) the right atrium and right ventricle, responsible for the pulmonary circulation; and b) the left atrium and left ventricle, responsible for the systemic circulation. 
+
+\subsection{White Blood Cells - Lymphocytes}
+
+The white blood cells (WBCs), instead of biconcave, have a soft shape. Differently of RBCs, they have organelles such as a nuclei and a mitochondria. They have permeability to various tissues and can migrate through the endothelial lining of blood vessels to reach sites of infection of inflammation. They participate \textbf{on immune responses of the body} carrying antibodies.
+
+$1~\mu\text{L}$ of blood contains $\approx 6.000$ WBCs, which corresponds to $1\%$ of the total volume in blood. They are subdivided into two main groups: a) granulocytes; b) and agranulocytes. Then, they are further classified into specific cell types, accordingly:
+
+\begin{enumerate}
+\item Granulocytes: These WBCs contain granules in their cytoplasm and are involved in the body's defense against infections. They include:
+  \begin{itemize}
+  \item Neutrophils: The most abundant type of granulocytes, responsible for phagocytosing bacteria and fungi.
+  \item Eosinophils: Involved in combating parasitic infections and allergic reactions.
+  \item Basophils: Play a role in inflammatory responses and release histamine during allergic reactions.
+  \end{itemize}
+\item Agranulocytes: These WBCs lack visible granules and are primarily involved in adaptive immune responses. They include:
+  \begin{itemize}
+  \item Lymphocytes: Key players in the adaptive immune system, including B cells, T cells, and natural killer (NK) cells.
+  \item Monocytes: Differentiate into macrophages and dendritic cells, which are essential for phagocytosis and antigen presentation.
+  \end{itemize} 
+\end{enumerate}
+
+WBCs are produced in the bone marrow from hematopoietic stem cells. These stem cells differentiate into various progenitor cells, which then give rise to the different types of white blood cells. The production and release of WBCs are tightly regulated to maintain immune system homeostasis and respond to infections or inflammatory signals.
+
+Their production is a function of more than one variable, but we can model as a function of: a) regulatory signals concentration involved in disease processes; b) availability of hematopoietic stem cells; c) feedback from existing immune cells; and d) presence of inflammatory mediators or pathogens.
+
+Mathematically, we can represent the production rate of WBCs as a function of the aforementioned variables:
+
+\begin{equation}
+f(x,t,c,i) = f{e^x,t,c} + f(t) + f(e^x,c) + f(t,c,i) 
+\end{equation}
+where:
+\begin{itemize}
+\item $x$ represents the concentration of regulatory signals involved in disease processes.
+\item $t$ denotes the availability of hematopoietic stem cells.
+\item $c$ corresponds to feedback from existing immune cells.
+\item $i$ indicates the presence of inflammatory mediators or pathogens.
+\end{itemize}
+
+Therefore, to find the overall production rate of WBCs on a given indivual, we need to derive the function $f(x,t,c,i)$ with respect to each of its variables, and then combine these partial derivatives to obtain the total differential:
+
+\begin{equation}
+df = \frac{\partial f}{\partial x} dx + \frac{\partial f}{\partial t} dt + \frac{\partial f}{\partial c} dc + \frac{\partial f}{\partial i} di
+\end{equation}
+
+Which, the total differential $df$ given by Equation (108) represents the combined effect of changes in all the variables on the overall production rate of WBCs, in a nutshell.
+
+\textbf{Note: It can vary by subtypes of WBCs. This is a general abstraction.}
+
+\subsection{Platelets}
+
+The smallest part of blood is the platelet, also known as a thrombocyte, which plays a crucial role in blood clotting and wound healing.
+
+Platelets are produced in the bone marrow from megakaryocytes, which are large precursor cells. The production and regulation of platelets are influenced by various factors, including thrombopoietin levels, bone marrow health, and feedback from circulating platelets themselves. Understanding platelet dynamics is essential for studying hemostasis and related disorders.
+
+They characteristically are small - tipically ranging from $1~\mu\text{m}$ to $4~\mu\text{m}$ in diameter, which corresponds to $\frac{1}{3}$ of the size of a RBC. There is no nuclei. Instead, platelets contain granules that store clotting factors and other molecules essential for their function.
+
+\section{Fluid Mechanics and Biophysics Aspects of the Blood}
+
+If you consider the heart as a pump, you should also consider it transfers energy into the blood every each beat. A part of this energy is dissipated and other part is stored for blood cell rearrangement, orientation and deformation. To this, to understand the concepts of fluid mechanics and biophysics aspects of the blood, it is essential to analyze how energy is distributed, dissipated, and utilized within the circulatory system. 
+
+Basically, viscosity of the blood in its simplest interpretation refers the rate of energy dissipation due to cell deformation and sliding, whereas elasticity refers to the capacity of the blood to store and recover energy through reversible deformation of its cellular and plasma components, transforming the mechanical energy in kinetics energy.
+
+\subsection{Viscosity and Viscoelastic Properties of Blood}
+
+Blood exhibits complex rheological behavior due to its cellular composition and plasma properties. It is a non-Newtonian fluid, meaning its viscosity is not constant but varies with the shear rate. At low shear rates, red blood cells tend to aggregate, increasing the apparent viscosity, whereas at high shear rates, these aggregates are disrupted, leading to a decrease in viscosity. This shear-thinning behavior is crucial for efficient blood flow through vessels of varying diameters.
+
+Viscoelasticity in blood arises from the interplay between the deformable red blood cells and the plasma matrix. The elastic component allows the blood to store mechanical energy temporarily, which can be released to assist in the propulsion of blood through the circulatory system. The viscous component, on the other hand, dissipates energy as heat, contributing to the overall resistance to flow. Understanding these properties is essential for modeling blood flow in both physiological and pathological conditions.
+
+\textbf{Note: While whole blood presents both viscous and elastic characteristics, the blood plasma itself has an insignificant elastic component and behaves predominantly as a viscous fluid. This distinction is important when considering the overall viscoelastic behavior of blood, as the cellular elements, particularly red blood cells, contribute significantly to its elasticity.}
+
+\subsection{Blood Flow Viscosity Behavior}
+
+In a rheological point of view, viscosity of the blood can be interpreted as a function of: a) plasma viscosity; b) RBC concentration (i.e., hematocrit); c) RBC deformability properties; d) blood temperature.
+
+For each of those factors, particularly (b) and (c) contributes for the non-Newtonian profile of human blood.
+
+\begin{itemize}
+\item \textbf{Plasma viscosity:} Has a viscosity coefficient of plasma at $\mu = 1.2 \times 10^3 \ \text{Pa}\cdot\text{s}$. It is independent of the shear rate. It affects the overall blood viscosity particularly at high shear rates.
+\item \textbf{RBC concentration (hematocrit):} Their properties correlates with higher concentrations. It is the most important factor influencing blood viscosity as the most abundant in the blood. A normal hematocrit level in men is typically around 50\%, while in women it is around 40\%. Elevated hematocrit levels lead to increased blood viscosity, which can affect circulation and cardiovascular health.
+\item \textbf{RBC aggregation:} The number of RBCs bonding together affects blood viscosity. The aggregation breaks up at high shear rates, reducing viscosity.
+\item \textbf{RBC deformability:} It influences the general flow rate of the blood.
+\item \textbf{Blood temperature:} For each $1^\circ \text{C}$ increase in blood temperature, the viscosity decreases by approximately 2-3\%. At
+low temperatures, RBC reduced RBC deformability leads to increased blood viscosity.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.5]
+  \def\nuPi{3.1459265}
+  \foreach \i in {11,10,...,0}{% This one doesn't matter
+    \foreach \j in {5,4,...,0}{% This will crate a membrane
+                               % with the front lipids visible
+      % top layer
+      \pgfmathsetmacro{\dx}{rand*0.1}% A random variance in the x coordinate
+      \pgfmathsetmacro{\dy}{rand*0.1}% A random variance in the y coordinate,
+                                     % gives a hight fill to the lipid
+      \pgfmathsetmacro{\rot}{rand*0.1}% A random variance in the
+                                      % molecule orientation      
+      \shade[ball color=red] ({\i+\dx+\rot},{0.5*\j+\dy+0.4*sin(\i*\nuPi*10)}) circle(0.45);
+      \shade[ball color=gray] (\i+\dx,{0.5*\j+\dy+0.4*sin(\i*\nuPi*10)-0.9}) circle(0.45);
+      \shade[ball color=gray] (\i+\dx-\rot,{0.5*\j+\dy+0.4*sin(\i*\nuPi*10)-1.8}) circle(0.45);
+      % bottom layer
+      \pgfmathsetmacro{\dx}{rand*0.1}
+      \pgfmathsetmacro{\dy}{rand*0.1}
+      \pgfmathsetmacro{\rot}{rand*0.1}
+      \shade[ball color=gray] (\i+\dx+\rot,{0.5*\j+\dy+0.4*sin(\i*\nuPi*10)-2.8}) circle(0.45);
+      \shade[ball color=gray] (\i+\dx,{0.5*\j+\dy+0.4*sin(\i*\nuPi*10)-3.7}) circle(0.45);
+      \shade[ball color=red] (\i+\dx-\rot,{0.5*\j+\dy+0.4*sin(\i*\nuPi*10)-4.6}) circle(0.45);
+    }
+  }
+\end{tikzpicture}
+  \caption{Schematic representation of blood components at the microscopic level, illustrating the arrangement of red blood cells (red) and other cellular elements (gray) within the plasma matrix.}
+\end{figure}
+
+\subsection{Clinical Relevance of Blood Viscosity and Elasticity}
+
+Blood viscosity and elasticity have significant clinical implications. Abnormal blood viscosity can lead to impaired circulation, increased cardiac workload, and a higher risk of thrombotic events. Conditions such as polycythemia, where hematocrit levels are elevated, result in increased blood viscosity, potentially causing hypertension and vascular complications. Conversely, anemia, characterized by reduced red blood cell concentration, decreases blood viscosity, which can affect oxygen delivery to tissues.
+
+Also, people at risk of shock or experiencing hypovolemia are particularly sensitive to changes in blood viscosity. In such conditions, reduced blood volume can exacerbate the effects of high viscosity, impairing tissue perfusion and oxygen delivery, and potentially leading to organ dysfunction. Monitoring and managing blood viscosity is therefore crucial in critical care settings to ensure adequate circulation and prevent complications.
+
+\section{Constitutive Modeling of the Blood}
+
+Blood exhibits complex rheological behavior due to its composite nature, primarily consisting of plasma and suspended cellular elements, predominantly red blood cells (RBCs). The constitutive modeling of blood aims to capture its non-Newtonian characteristics, which include shear-thinning behavior, viscoelasticity, and yield stress phenomena. Various models have been proposed to describe blood flow, ranging from empirical formulations to mechanistic approaches that account for the microstructural interactions of RBCs.
+
+Shear-thinning behavior is characterized by a decrease in apparent viscosity with increasing shear rate, primarily due to the alignment and deformation of RBCs in the flow direction. Viscoelasticity arises from the elastic response of RBCs and their aggregates, which store and release energy during deformation. Yield stress represents the minimum stress required to initiate flow, reflecting the resistance of RBC aggregates to deformation at low shear rates.
+
+Common constitutive models for blood include the Casson model, the Carreau-Yasuda model, and the Herschel-Bulkley model. The Casson model captures the yield stress and shear-thinning behavior, making it suitable for describing blood flow in large vessels. The Carreau-Yasuda model provides a smooth transition between low and high shear rate regimes, accurately representing the shear-thinning nature of blood. The Herschel-Bulkley model generalizes the Casson model by incorporating a power-law dependence on shear rate, allowing for flexible fitting to experimental data.
+
+Mechanistic models, such as those based on the suspension theory, explicitly consider the interactions between RBCs and plasma, providing insights into the microstructural origins of blood rheology. These models are particularly useful for simulating blood flow in microcirculation, where the discrete nature of RBCs significantly influences the flow behavior.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      scale=0.075,
+    >=stealth,
+    font=\small
+]
+
+    % --- Moldura principal (0 a 120 em ambos os eixos) ---
+    \draw[thick] (0,0) rectangle (120,120);
+
+    % --- Título ---
+    \node[font=\large\itshape] at (60, 127) {Classification of Non-Newtonian Fluids};
+
+    % --- Rótulos dos eixos ---
+    \node[font=\normalsize\itshape] at (60, -14) {Shear rate ($\mathrm{s}^{-1}$)};
+    \node[font=\normalsize\itshape, rotate=90] at (-16, 60) {Stress (Pa)};
+
+    % --- Ticks principais (0, 20, ..., 120) e números ---
+    \foreach \x in {0, 20, 40, 60, 80, 100, 120} {
+        \draw[thick] (\x, 0) -- (\x, -2.5);
+        \node[below, font=\footnotesize\sffamily] at (\x, -3) {\x};
+    }
+    \foreach \y in {0, 20, 40, 60, 80, 100, 120} {
+        \draw[thick] (0, \y) -- (-2.5, \y);
+        \node[left, font=\footnotesize\sffamily] at (-3, \y) {\y};
+    }
+
+    % --- Ticks secundários (10, 30, ..., 110) ---
+    \foreach \x in {10, 30, 50, 70, 90, 110} {
+        \draw[thick] (\x, 0) -- (\x, -1.5);
+    }
+    \foreach \y in {10, 30, 50, 70, 90, 110} {
+        \draw[thick] (0, \y) -- (-1.5, \y);
+    }
+
+    % =========================================================
+    % CURVAS REOLÓGICAS
+    % =========================================================
+
+    % 1. Non-Newtonian Plastic
+    \draw[thick, black] (0, 15) .. controls (3, 75) and (20, 107) .. (58, 106.5);
+    \node[font=\scriptsize\bfseries, rotate=7, anchor=south] at (48, 107) {Non-Newtonian Plastic};
+
+    % 2. Ideal Bingham plastic
+    \draw[thick, black] (0, 73) -- (73, 95);
+    \node[font=\scriptsize\bfseries, rotate=17, anchor=south] at (65, 93.5) {Ideal Bingham plastic};
+
+    % 3. Non-Newtonian pseudoplastic / shear-thinning (n < 1)
+    \draw[thick, black] (0, 0) .. controls (18, 42) and (48, 70) .. (86, 72.8);
+    \node[font=\scriptsize\bfseries, rotate=25, align=left, anchor=south] at (41, 56) {
+        Non-Newtonian\\
+        pseudoplastic/shear-thinning (n$<$1)
+    };
+
+    % 4. Newtonian (n = 1) - Linha Azul
+    \draw[thick, blue!85!black] (0, 0) -- (94, 62);
+    \node[font=\scriptsize\bfseries, text=blue!85!black, rotate=33.4, anchor=south] at (55, 37) {
+        Newtonian (n=1)
+    };
+
+    % 5. Non-Newtonian dilatant / shear-thickening (n > 1)
+    \draw[thick, black] (0, 0) .. controls (45, 7) and (80, 28) .. (102, 52);
+    \node[font=\scriptsize\bfseries, rotate=29, align=left, anchor=north] at (78, 25) {
+        Non-Newtonian\\
+        dilatant/shear-thickening (n$>$1)
+    };
+
+\end{tikzpicture}
+\caption{Classification of non-Newtonian fluid behavior by shear stress and shear rate.}
+\label{fig:non-newtonian-fluid-classification}
+\end{figure}
+
+\subsection{What is a non-Newtonian Fluid?}
+
+Still nowadays, there is a question if the human blood should be classified as a Newtonian fluid or a Non-Newtonian fluid. 
+
+Newtonian fluids have a constant viscosity regardless of the applied shear rate, meaning their flow behavior is linear and predictable. In contrast, Non-Newtonian fluids exhibit a viscosity that varies with shear rate, often displaying complex flow characteristics such as shear-thinning, shear-thickening, viscoelasticity, or yield stress behavior. 
+
+Human blood, due to its cellular composition and the interactions between red blood cells and plasma, demonstrates Non-Newtonian behavior, particularly shear-thinning and viscoelastic properties, making it distinct from simple Newtonian fluids.
+
+In the Newtonian Fluid, the viscosity remains under the Newton's Law of Viscosity:
+
+\begin{equation}
+\tau = \mu \frac{du}{dy} = \mu \dot{\gamma}
+\end{equation}
+
+Examples of Newtonian fluids include water, air, motor oils, alcohol, glycerol, where the viscosity remains constant regardless of the applied shear rate.
+where \(\tau\) is the shear stress, \(\mu\) is the constant viscosity, and \(\dot{\gamma}\) is the shear rate.
+
+In the Non-Newtonian Fluids, the laws that govern the relationship between shear stress and shear rate are more complex and cannot be described by a simple linear equation like Newton's Law of Viscosity. Instead, the viscosity of Non-Newtonian fluids depends on the shear rate, time, or both, leading to behaviors such as shear-thinning, shear-thickening, viscoelasticity, and yield stress phenomena.
+
+For example, the Power-Law model is commonly used to describe shear-thinning and shear-thickening behavior in Non-Newtonian fluids. The relationship between shear stress and shear rate in the Power-Law model is given by:
+
+\begin{equation}
+\tau = K \dot{\gamma}^{n-1}
+\end{equation}
+where \(K\) is a measure of the fluid's consistency in $[m^2/s]$, \(\dot{\gamma}\) as $[s^{-1}]$ is the shear rate, and \(n\) characterizes the type of Non-Newtonian behavior exhibited by the fluid.
+
+If \(n < 1\), the fluid exhibits shear-thinning behavior, meaning its viscosity decreases with increasing shear rate. Conversely, if \(n > 1\), the fluid exhibits shear-thickening behavior, where its viscosity increases with increasing shear rate.
+
+Also, there is the Bird-Carreau model, which is commonly used to describe the shear-thinning behavior of Non-Newtonian fluids over a wide range of shear rates. This is commonly applied when a range of shear rates needs to be captured and there variations in the Power-Law model at very and low shear rates. Then, there is the need to incorporate values of viscosity at both the zero-shear and infinite-shear limits. 
+
+The Bird-Carreau model expresses the viscosity as a function of shear rate as follows:
+
+\begin{equation}
+\nu = \nu_\infty + (\nu_0 - \nu_\infty) \times \left[ 1 + (k \cdot {\dot{\gamma}})^a \right]^{\frac{n-1}{a}}
+\end{equation}
+where \(\nu\) is the shear-dependent kinematic viscosity, \(\nu_0\) is the zero-shear kinematic viscosity, \(\nu_\infty\) is the infinite-shear kinematic viscosity, \(k\) is a time constant, \(a\) is a model parameter, and \(n\) is the flow behavior index.
+
+To cover the entire shear rate change, the Cross-Power Law model, a four parameter function, is often employed, incorporating viscosity values at both the zero-shear and infinite-shear limits also. The model is expressed as:
+
+\begin{equation}
+\nu = \nu_\infty + \frac{\nu_0 - \nu_\infty}{1 + (m \cdot {\dot{\gamma}})^n}
+\end{equation}
+where \(\nu\) is the shear-dependent kinematic viscosity, \(\nu_0\) is the zero-shear kinematic viscosity, \(\nu_\infty\) is the infinite-shear kinematic viscosity, \(m\) is a time constant, and \(n\) is the flow behavior index.
+
+Finally, there is the Herschel-Bulkley model, which is used to describe yield stress fluids that behave as a solid below a certain stress threshold and flow as a Non-Newtonian fluid above it. It is a combination of Bingham's model and the Power-Law model, capturing both the yield stress behavior and the shear-thinning or shear-thickening characteristics of the fluid. The model is expressed as:
+
+\begin{equation}
+  \mu = min(\mu_0, \tau_0/\dot \gamma + k \cdot {\dot{\gamma}}^{n-1})
+\end{equation}
+where \(\mu\) is the apparent viscosity, \(\mu_0\) is the maximum viscosity, \(\tau_0\) is the yield stress, \(\dot{\gamma}\) is the shear rate, \(k\) is the consistency index, and \(n\) is the flow behavior index.
+
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[yscale=-1]
+\draw[fill=red!30!white](.456,3.236)
+    .. controls (.422,4.168) and (.408,5.095) .. (.461,6.046)
+    .. controls (.475,6.228) and (.365,6.400) .. (.379,6.601)
+    -- (.819,11.816)
+    .. controls (.843,12.194) and (.838,13.389) .. (.900,13.972)
+    .. controls (.943,14.340) and (2.870,14.340) .. (2.903,13.972)
+    .. controls (2.927,13.699) and (2.932,13.436) .. (2.903,13.169)
+    -- (1.847,5.401)
+    .. controls (1.914,4.627) and (2.033,3.924) .. (2.129,3.193)
+    .. controls (2.177,2.906) and (.441,2.863) .. (.456,3.236) ;
+\draw[fill=red!30!white] (.456,3.236)
+    .. controls (.422,4.168) and (.408,5.095) .. (.461,6.046)
+    .. controls (.475,6.228) and (.365,6.400) .. (.379,6.601)
+    -- (.819,11.816)
+    .. controls (.843,12.194) and (.838,13.389) .. (.900,13.972)
+    .. controls (.943,14.340) and (2.870,14.340) .. (2.903,13.972)
+    .. controls (2.927,13.699) and (2.932,13.436) .. (2.903,13.169)
+    -- (1.847,5.401)
+    .. controls (1.914,4.627) and (2.033,3.924) .. (2.129,3.193)
+    .. controls (2.177,2.906) and (.441,2.863) .. (.456,3.236) ;
+\draw[fill=red!60!white] (.303,6.697)
+    .. controls (-.161,7.442) and (-.022,9.641) .. (.484,11.118)
+    .. controls (.795,12.022) and (1.297,12.414) .. (2.062,12.801)
+    .. controls (3.429,13.513) and (5.112,13.714) .. (6.598,13.795)
+    .. controls (9.495,13.957) and (9.738,11.735) .. (8.974,8.967)
+    .. controls (8.744,8.126) and (8.123,7.815) .. (7.917,7.222)
+    .. controls (7.683,6.606) and (7.310,5.999) .. (6.598,5.420)
+    .. controls (5.570,4.579) and (1.230,5.210) .. (.303,6.697) ;
+\fill[fill=red!25!white] (2.540,6.405)
+    .. controls (2.296,6.257) and (1.890,6.300) .. (1.608,6.424)
+    .. controls (1.274,6.577) and (1.101,6.802) .. (1.001,7.151)
+    .. controls (.858,7.652) and (1.025,8.293) .. (1.106,8.795)
+    .. controls (1.149,9.072) and (1.149,9.402) .. (1.254,9.684)
+    .. controls (1.278,9.746) and (1.278,9.823) .. (1.360,9.870)
+    .. controls (1.426,9.909) and (1.412,9.732) .. (1.460,9.651)
+    .. controls (1.747,9.144) and (2.210,8.346) .. (2.502,7.834)
+    .. controls (2.602,7.657) and (2.631,7.437) .. (2.531,7.303)
+    .. controls (2.411,7.146) and (2.206,6.883) .. (2.306,6.768)
+    .. controls (2.382,6.682) and (2.621,6.453) .. (2.540,6.405) ;
+\fill[fill=red!25!white] (4.204,6.606)
+    .. controls (5.413,6.434) and (5.327,7.543) .. (5.466,7.796)
+    .. controls (5.599,8.054) and (6.350,8.785) .. (6.498,9.029)
+    .. controls (6.646,9.273) and (7.282,9.947) .. (7.067,10.616)
+    .. controls (6.847,11.290) and (5.776,11.582) .. (5.212,11.429)
+    .. controls (4.643,11.271) and (3.773,10.941) .. (3.166,11.113)
+    .. controls (2.559,11.280) and (1.350,10.793) .. (1.790,10.052)
+    .. controls (2.225,9.311) and (3.640,6.692) .. (4.204,6.606) ;
+\draw[fill=yellow] (1.307,3.107)
+    .. controls (1.675,3.107) and (1.976,3.169) .. (1.976,3.250)
+    .. controls (1.976,3.327) and (1.675,3.394) .. (1.307,3.394)
+    .. controls (.934,3.394) and (.633,3.327) .. (.633,3.250)
+    .. controls (.633,3.169) and (.934,3.107) .. (1.307,3.107) ;
+\draw[fill=blue!20!red!80!white] (1.307,3.107)
+    .. controls (1.675,3.107) and (1.976,3.169) .. (1.976,3.250)
+    .. controls (1.976,3.327) and (1.675,3.394) .. (1.307,3.394)
+    .. controls (.934,3.394) and (.633,3.327) .. (.633,3.250)
+    .. controls (.633,3.169) and (.934,3.107) .. (1.307,3.107) ;
+\fill[fill=red!10!white] (1.024,14.000)
+    .. controls (.991,13.929) and (.924,12.146) .. (1.039,12.323)
+    .. controls (1.120,12.452) and (1.498,12.753) .. (1.870,12.767)
+    .. controls (2.004,12.777) and (1.918,14.129) .. (1.875,14.163)
+    .. controls (1.789,14.230) and (1.110,14.173) .. (1.024,14.000) ;
+\fill[fill=red!10!white] (.618,3.432)
+    -- (.618,6.247)
+    .. controls (.852,5.941) and (1.086,5.745) .. (1.345,5.578)
+    .. controls (1.364,5.033) and (1.368,4.125) .. (1.345,3.556)
+    .. controls (1.096,3.556) and (.862,3.518) .. (.618,3.432) ;
+\draw[fill=white] (4.872,5.215)
+    .. controls (4.944,5.607) and (4.891,5.884) .. (4.595,6.061)
+    .. controls (4.389,6.185) and (3.749,6.013) .. (3.864,5.664)
+    .. controls (3.974,5.339) and (4.088,5.081) .. (4.346,4.923)
+    .. controls (4.533,4.813) and (4.858,5.119) .. (4.872,5.215) ;
+
+\draw[fill=red!80!blue] (5.662,5.665)
+    .. controls (5.643,5.732) and (5.624,5.803) .. (5.604,5.880)
+    .. controls (5.944,6.076) and (6.355,6.640) .. (6.522,7.314)
+    .. controls (6.699,8.031) and (6.336,8.284) .. (5.853,8.796)
+    .. controls (5.523,9.154) and (5.313,9.541) .. (5.303,10.014)
+    .. controls (5.485,9.106) and (5.844,8.958) .. (6.030,8.877)
+    .. controls (6.278,8.767) and (6.221,9.221) .. (6.159,10.029)
+    .. controls (6.341,9.412) and (6.298,8.944) .. (6.274,8.752)
+    .. controls (6.245,8.561) and (6.589,8.370) .. (6.685,8.093)
+    .. controls (6.799,7.777) and (6.924,8.069) .. (6.991,8.208)
+    .. controls (7.153,8.547) and (7.311,8.681) .. (7.263,8.987)
+    .. controls (7.096,10.033) and (6.780,10.387) .. (6.250,10.650)
+    .. controls (6.728,10.492) and (6.833,10.373) .. (6.976,10.230)
+    .. controls (6.991,10.440) and (6.900,10.870) .. (6.962,11.209)
+    .. controls (6.957,10.669) and (7.277,9.197) .. (7.469,9.044)
+    .. controls (7.579,8.953) and (8.296,9.632) .. (8.372,10.139)
+    .. controls (8.458,10.698) and (8.936,11.535) .. (8.716,12.213)
+    .. controls (8.970,11.458) and (8.535,10.636) .. (8.635,10.445)
+    .. controls (8.778,10.641) and (9.060,11.037) .. (9.027,11.257)
+    .. controls (8.994,11.477) and (9.170,11.874) .. (9.094,12.333)
+    .. controls (9.228,11.883) and (9.065,11.702) .. (9.118,11.377)
+    .. controls (9.166,11.052) and (8.979,10.626) .. (8.836,10.359)
+    .. controls (8.549,9.828) and (7.889,9.187) .. (7.373,8.595)
+    .. controls (7.708,8.796) and (8.535,9.077) .. (8.487,9.369)
+    .. controls (8.434,9.661) and (8.860,9.900) .. (9.027,10.306)
+    .. controls (8.903,9.928) and (8.587,9.656) .. (8.568,9.321)
+    .. controls (8.554,8.982) and (8.023,8.815) .. (7.889,8.762)
+    .. controls (7.995,8.752) and (8.253,8.748) .. (8.348,8.834)
+    .. controls (8.444,8.920) and (8.702,9.097) .. (8.912,9.044)
+    .. controls (8.539,9.044) and (8.463,8.671) .. (8.286,8.657)
+    .. controls (8.109,8.647) and (7.641,8.566) .. (7.531,8.470)
+    .. controls (7.015,8.016) and (6.599,7.223) .. (6.819,7.271)
+    .. controls (7.344,7.381) and (7.899,7.471) .. (8.377,7.988)
+    .. controls (8.023,7.567) and (7.999,7.562) .. (7.478,7.314)
+    .. controls (7.091,7.137) and (6.537,6.979) .. (6.355,6.511)
+    .. controls (6.250,6.229) and (5.887,5.789) .. (5.662,5.665) ;
+\draw[fill=red!80!blue] (3.387,5.951)
+    .. controls (3.779,7.003) and (2.665,8.600) .. (1.857,9.866)
+    .. controls (1.384,10.607) and (1.704,11.157) .. (2.364,11.305)
+    .. controls (2.842,11.410) and (4.515,11.004) .. (4.993,11.023)
+    .. controls (5.480,11.037) and (5.604,10.856) .. (5.882,10.559)
+    .. controls (5.815,10.894) and (5.256,11.305) .. (4.997,11.209)
+    .. controls (4.735,11.114) and (4.199,11.229) .. (3.975,11.338)
+    .. controls (4.280,11.425) and (4.787,11.401) .. (5.179,11.601)
+    .. controls (5.571,11.802) and (5.920,11.750) .. (6.159,11.300)
+    .. controls (6.140,11.730) and (5.538,11.955) .. (5.126,11.783)
+    .. controls (4.715,11.616) and (3.736,11.434) .. (3.401,11.434)
+    .. controls (3.176,11.429) and (3.009,11.468) .. (2.617,11.563)
+    .. controls (3.324,11.635) and (4.252,12.084) .. (5.165,12.304)
+    .. controls (5.863,12.471) and (6.680,12.452) .. (6.790,12.189)
+    .. controls (6.895,11.946) and (7.072,11.840) .. (7.473,11.793)
+    .. controls (7.000,12.008) and (6.866,12.156) .. (6.814,12.438)
+    .. controls (7.015,12.490) and (7.411,12.256) .. (7.626,12.457)
+    .. controls (7.846,12.658) and (8.439,12.653) .. (8.864,12.381)
+    .. controls (8.386,12.730) and (7.770,12.710) .. (7.607,12.557)
+    .. controls (7.445,12.405) and (7.077,12.553) .. (6.862,12.591)
+    .. controls (6.647,12.634) and (6.446,12.644) .. (5.891,12.548)
+    .. controls (5.714,12.620) and (5.657,12.715) .. (5.867,12.792)
+    .. controls (6.082,12.835) and (6.537,12.806) .. (7.014,12.806)
+    .. controls (7.258,12.806) and (7.430,12.935) .. (7.631,12.811)
+    .. controls (7.832,12.682) and (8.033,12.873) .. (8.324,13.016)
+    .. controls (7.999,12.906) and (7.746,12.768) .. (7.660,12.897)
+    .. controls (7.574,13.031) and (7.263,12.916) .. (7.163,12.940)
+    .. controls (7.292,12.992) and (7.493,12.935) .. (7.507,13.136)
+    .. controls (7.526,13.337) and (8.057,13.284) .. (7.999,13.652)
+    .. controls (7.923,13.294) and (7.540,13.423) .. (7.406,13.179)
+    .. controls (7.277,12.940) and (6.885,13.055) .. (6.680,13.031)
+    .. controls (6.250,12.973) and (5.557,13.074) .. (5.461,12.639)
+    .. controls (5.217,12.600) and (4.921,12.514) .. (4.682,12.419)
+    .. controls (4.687,12.538) and (5.103,13.026) .. (5.461,13.102)
+    .. controls (5.815,13.174) and (6.532,13.155) .. (6.699,13.681)
+    .. controls (6.345,13.174) and (5.614,13.356) .. (5.294,13.260)
+    .. controls (4.978,13.160) and (4.213,12.285) .. (3.898,12.189)
+    .. controls (3.583,12.099) and (3.272,11.922) .. (3.157,11.989)
+    .. controls (3.062,12.084) and (3.119,12.600) .. (3.583,12.581)
+    .. controls (4.046,12.562) and (4.362,12.882) .. (4.620,13.356)
+    .. controls (4.271,12.897) and (3.721,12.615) .. (3.358,12.744)
+    .. controls (2.990,12.868) and (2.823,11.936) .. (2.598,11.812)
+    .. controls (2.373,11.683) and (1.594,11.377) .. (1.503,11.042)
+    .. controls (1.465,11.377) and (2.106,11.903) .. (2.043,12.677)
+    .. controls (1.953,11.922) and (1.522,11.783) .. (1.317,11.377)
+    .. controls (1.111,10.966) and (1.212,10.555) .. (1.417,9.991)
+    .. controls (1.422,9.971) and (3.836,6.267) .. (2.588,5.985)
+    .. controls (2.235,5.904) and (1.981,5.813) .. (1.757,5.660)
+    .. controls (1.871,4.489) and (2.187,2.481) .. (2.650,2.405)
+    .. controls (3.176,2.314) and (4.185,2.878) .. (4.175,3.289)
+    .. controls (4.166,3.724) and (3.817,4.766) .. (3.994,5.201)
+    .. controls (3.759,5.397) and (3.277,5.617) .. (3.387,5.951) ;
+\fill[fill=red!90!blue!70!white] (2.942,5.378)
+    .. controls (2.875,5.339) and (2.736,5.378) .. (2.722,5.459)
+    .. controls (2.712,5.535) and (2.741,5.583) .. (2.779,5.674)
+    .. controls (3.013,6.066) and (3.200,6.716) .. (2.980,7.266)
+    .. controls (2.803,7.720) and (2.564,8.226) .. (2.296,8.661)
+    .. controls (2.048,9.068) and (1.627,9.670) .. (1.565,10.363)
+    .. controls (1.579,10.105) and (1.837,9.737) .. (1.952,9.512)
+    .. controls (2.263,8.905) and (3.071,7.815) .. (3.214,7.180)
+    .. controls (3.362,6.534) and (3.243,5.875) .. (3.071,5.597)
+    .. controls (3.066,5.540) and (3.028,5.425) .. (2.942,5.378) ;
+\fill[fill=red!90!blue!70!white] (2.793,2.424)
+    .. controls (2.253,3.542) and (2.115,3.948) .. (2.014,5.712)
+    .. controls (2.019,5.784) and (2.349,5.903) .. (2.339,5.841)
+    .. controls (2.301,4.665) and (2.650,3.289) .. (3.138,2.486)
+    .. controls (3.032,2.447) and (2.870,2.419) .. (2.793,2.424) ;
+\draw (2.526,6.104)
+    .. controls (2.990,5.937) and (2.541,6.688) .. (2.545,6.673)
+    .. controls (2.454,6.831) and (2.521,6.869) .. (2.564,6.922)
+    .. controls (2.717,7.123) and (2.932,7.165) .. (2.660,7.471) ;
+\draw (.461,3.241)
+    .. controls (.576,3.657) and (2.187,3.657) .. (2.129,3.198) ;
+\draw[fill=red!30!white] (3.687,5.731)
+    .. controls (3.520,6.229) and (5.541,6.616) .. (5.556,6.214)
+    .. controls (5.570,5.827) and (5.790,5.325) .. (5.800,4.919)
+    .. controls (5.809,4.584) and (4.480,4.250) .. (4.308,4.517)
+    .. controls (4.084,4.866) and (3.854,5.249) .. (3.687,5.731) ;
+\draw (4.299,4.531)
+    .. controls (4.189,4.885) and (5.752,5.315) .. (5.800,4.961) ;
+\draw[fill=blue!20!red!80!white] (5.097,4.594)
+    .. controls (5.436,4.694) and (5.699,4.823) .. (5.680,4.919)
+    .. controls (5.656,5.009) and (5.360,5.000) .. (5.020,4.899)
+    .. controls (4.681,4.799) and (4.428,4.675) .. (4.452,4.584)
+    .. controls (4.475,4.493) and (4.757,4.493) .. (5.097,4.594) ;
+\end{tikzpicture}
+\caption{Anatomical placement of the human heart in the thoracic cavity. Figure from Andrew Kepert, 2013.}
+\label{fig:heart_anatomy}
+\end{figure}
+
